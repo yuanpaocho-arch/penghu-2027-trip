@@ -294,12 +294,12 @@ def sync_to_drive(repo_dir: Path, args: argparse.Namespace) -> None:
             for src_rel, arc_name in ZIP_ENTRIES:
                 zf.write(repo_dir / src_rel, arc_name)
 
+        local_sync = project_root / "sync-progress.py"
         if args.sync_script:
             sync_script = Path(args.sync_script).resolve()
             if not sync_script.is_file():
                 raise PublishError(f"找不到指定的 sync-progress.py：{sync_script}")
         else:
-            local_sync = project_root / "sync-progress.py"
             if local_sync.is_file():
                 sync_script = local_sync
             else:
@@ -321,8 +321,16 @@ def sync_to_drive(repo_dir: Path, args: argparse.Namespace) -> None:
             "--upload",
             f"{zip_path}:root",
         ]
+        if local_sync.is_file():
+            push_cmd.extend(["--upload", f"{local_sync}:root"])
         if args.phase:
             push_cmd.extend(["--phase", args.phase])
+        if args.clear_blockers:
+            push_cmd.append("--clear-blockers")
+        if args.next:
+            push_cmd.append("--replace-next")
+            for nxt in args.next:
+                push_cmd.extend(["--next", nxt])
 
         for draft_file in sorted(draft_dir.glob("*")):
             if draft_file.is_file():
@@ -364,6 +372,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--summary", help="同步至 Google Drive 的進度摘要（未加 --skip-drive 時必填）")
     parser.add_argument("--message", help="Git commit 訊息（預設同 --summary）")
     parser.add_argument("--phase", default="v1_verified_site_published", help="更新階段代號")
+    parser.add_argument("--clear-blockers", action="store_true", help="清除現有卡點")
+    parser.add_argument("--next", action="append", default=[], help="覆蓋更新待接續下一步（可重複）")
     parser.add_argument("--done", action="append", default=[], help="新增已完成里程碑（可重複）")
     parser.add_argument("--actor", default="antigravity", help="Drive 同步執行者名稱")
     parser.add_argument(
