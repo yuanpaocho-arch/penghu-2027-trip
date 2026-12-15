@@ -4062,6 +4062,1670 @@
           }
         ]
       }
+    },
+    "winE": {
+      "3d2n": {
+        "sunny": [
+          {
+            "dayNum": 1,
+            "date": "2027-01-26",
+            "weekdayZh": "二",
+            "title": "Day 1｜CYI 直飛馬公取車 → 入住 → 鮮食堂蒸鍋暖胃",
+            "summary": "16:25 嘉義 CYI 起飛 → 17:00 抵馬公 MZG 取車入住；週二避開阿華週二公休，改吃鮮食堂海鮮蒸鍋配檸檬汁。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "mzg_airport",
+                "timeSlot": "17:00–17:35",
+                "duration": "35分",
+                "note": "立榮 B7-8661 落地領行李，致電租車行接駁取車（雙手抓緊車門錄影檢查）",
+                "indoorAltNote": "航廈內等候車行專員"
+              },
+              {
+                "order": 2,
+                "nodeId": "stay_s01",
+                "timeSlot": "17:50–18:20",
+                "duration": "30分",
+                "note": "先回下榻旅宿 Check-in 卸行李（可依實際訂房替換為 S05 好漫行旅或 S06 朗朗山水）",
+                "indoorAltNote": "旅宿大廳避風休息"
+              },
+              {
+                "order": 3,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:30–20:00",
+                "duration": "90分",
+                "note": "18:30 鮮食堂海鮮蒸鍋（週二營業，熱湯蒸氣暖胃）",
+                "indoorAltNote": "全室內暖桌用餐"
+              },
+              {
+                "order": 4,
+                "nodeId": "liuzhenggang_lemon",
+                "timeSlot": "20:10–20:40",
+                "duration": "25分",
+                "note": "20:10 劉正港檸檬汁（外帶回旅宿喝）",
+                "indoorAltNote": "外帶回旅宿客廳享用"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568788%2C119.629009&destination=23.566242%2C119.565339&waypoints=23.566992%2C119.572001%7C23.565622%2C119.56475&travelmode=driving"
+          },
+          {
+            "dayNum": 2,
+            "date": "2027-01-27",
+            "weekdayZh": "三",
+            "title": "Day 2｜奎壁山早場分海(08:00–10:00) → 林投咖啡 → 北環清心午餐＆二崁大菓葉",
+            "summary": "01/27(三) 避開週三休館（澎博館/二崁杏仁茶/鮮食堂），上午趁 08:00–10:00 退潮走奎壁山，接及林春咖啡後進北環與清心午餐。",
+            "driveMinutesEst": 115,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "07:00–07:50",
+                "duration": "50分",
+                "note": "文康早餐街北新橋牛雜湯／鐘記燒餅暖胃（不吃牛改點肉包）",
+                "indoorAltNote": "室內早餐店"
+              },
+              {
+                "order": 2,
+                "nodeId": "kuibishan",
+                "timeSlot": "08:15–09:45",
+                "duration": "90分",
+                "note": "奎壁山摩西分海（01/27 官方通行 08:00–10:00，停車場前 2h NT$40）",
+                "indoorAltNote": "亮紅旗時改逛北寮或林投避風林"
+              },
+              {
+                "order": 3,
+                "nodeId": "jilinchun_cafe",
+                "timeSlot": "10:00–11:00",
+                "duration": "60分",
+                "note": "及林春咖啡館（10:00 開門，週三營業）躲海風喝熱拿鐵",
+                "indoorAltNote": "全室內玻璃屋海景咖啡"
+              },
+              {
+                "order": 4,
+                "nodeId": "qingxin_seafood",
+                "timeSlot": "11:45–13:05",
+                "duration": "80分",
+                "note": "西嶼清心飲食店午餐（週三僅供午餐 11:00–14:00，僅收現金）",
+                "indoorAltNote": "全室內合菜"
+              },
+              {
+                "order": 5,
+                "nodeId": "daguoye_basalt",
+                "timeSlot": "13:15–13:50",
+                "duration": "35分",
+                "note": "大菓葉柱狀玄武岩速拍",
+                "indoorAltNote": "強風縮短為 10 分鐘即上車"
+              },
+              {
+                "order": 6,
+                "nodeId": "erkan_village",
+                "timeSlot": "14:05–15:10",
+                "duration": "65分",
+                "note": "二崁聚落古厝巷弄散步避風（週三二崁杏仁茶公休，改逛陳家古厝）",
+                "indoorAltNote": "古厝室內展館避風"
+              },
+              {
+                "order": 7,
+                "nodeId": "cross_sea_bridge",
+                "timeSlot": "15:25–15:50",
+                "duration": "25分",
+                "note": "跨海大橋白沙端停車場地標拍照",
+                "indoorAltNote": "強風不下車改車窗遠眺"
+              },
+              {
+                "order": 8,
+                "nodeId": "ahua_seafood",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "阿華漁村無菜單海鮮晚餐（週三營業，LINE @733bhsme 預約）",
+                "indoorAltNote": "全室內暖桌用餐"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565106%2C119.567122&waypoints=23.596808%2C119.671826%7C23.559343%2C119.64281%7C23.600319%2C119.509608%7C23.595212%2C119.516232%7C23.604944%2C119.518881%7C23.656907%2C119.553692&travelmode=driving"
+          },
+          {
+            "dayNum": 3,
+            "date": "2027-01-28",
+            "weekdayZh": "四",
+            "title": "Day 3｜市區停車場步行串遊古蹟 → 伴手禮 → 15:10 返嘉義",
+            "summary": "車停中正國小／縣府前廣場地下停車場（上限 NT$80）步行老街古蹟，14:00 還車搭 B7-8662 返 CYI。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "pkg_county",
+                "timeSlot": "08:45–09:00",
+                "duration": "15分",
+                "note": "車停縣府前廣場或中正國小地下停車場（NT$20/hr，當次上限 NT$80）",
+                "indoorAltNote": "地下室內停車場遮風避雨"
+              },
+              {
+                "order": 2,
+                "nodeId": "duxing_10",
+                "timeSlot": "09:00–10:15",
+                "duration": "75分",
+                "note": "篤行十村文化園區＋張雨生故事館／潘安邦紀念館（08:00–12:00 免費室內）",
+                "indoorAltNote": "直接進張雨生／潘安邦室內展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "shuncheng_gate",
+                "timeSlot": "10:20–10:45",
+                "duration": "25分",
+                "note": "順承門媽宮古城遠眺馬公港",
+                "indoorAltNote": "若風強縮短為 5 分鐘速拍"
+              },
+              {
+                "order": 4,
+                "nodeId": "zhongyang_street",
+                "timeSlot": "10:50–11:45",
+                "duration": "55分",
+                "note": "中央老街、四眼井與天后宮采買伴手禮（乾貨寄宅／黑糖糕今日取貨）",
+                "indoorAltNote": "逛街採買注意 10kg 託運上限"
+              },
+              {
+                "order": 5,
+                "nodeId": "maluyi",
+                "timeSlot": "11:50–12:50",
+                "duration": "60分",
+                "note": "馬路益燒肉飯（11:00 起營業，避開週二休）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 6,
+                "nodeId": "ziyu_xiancao",
+                "timeSlot": "13:00–13:35",
+                "duration": "35分",
+                "note": "紫玉仙草吃熱甜品（12:30 開門）→ 取行李準備赴機場",
+                "indoorAltNote": "外帶至機場前享用"
+              },
+              {
+                "order": 7,
+                "nodeId": "mzg_airport",
+                "timeSlot": "14:00–15:10",
+                "duration": "70分",
+                "note": "14:00 前還車＋抵達 MZG 報到，15:10 B7-8662 飛回 CYI（15:45 抵）",
+                "indoorAltNote": "航廈室內候機"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.569531%2C119.567303&destination=23.568788%2C119.629009&waypoints=23.56362%2C119.560835%7C23.563113%2C119.562307%7C23.564727%2C119.564824%7C23.566059%2C119.566444%7C23.574526%2C119.578516&travelmode=driving"
+          }
+        ],
+        "windy": [
+          {
+            "dayNum": 1,
+            "date": "2027-01-26",
+            "weekdayZh": "二",
+            "title": "Day 1｜CYI 直飛馬公取車 → 入住 → 室內蒸鍋＋商場",
+            "summary": "17:00 落地後取車直奔下榻處，週二改享鮮食堂蒸鍋並逛室內 Pier3 三號港。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "mzg_airport",
+                "timeSlot": "17:00–17:35",
+                "duration": "35分",
+                "note": "立榮 B7-8661 落地，於航廈內等候車行取車",
+                "indoorAltNote": "航廈室內等候"
+              },
+              {
+                "order": 2,
+                "nodeId": "stay_s01",
+                "timeSlot": "17:50–18:20",
+                "duration": "30分",
+                "note": "入住卸行李並確認房內暖氣運作正常",
+                "indoorAltNote": "旅宿室內"
+              },
+              {
+                "order": 3,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:30–20:00",
+                "duration": "90分",
+                "note": "18:30 鮮食堂海鮮蒸鍋熱湯暖身（週二營業）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 4,
+                "nodeId": "pier3",
+                "timeSlot": "20:10–21:00",
+                "duration": "50分",
+                "note": "Pier3 三號港室內逛街買補品（營業至 21:00，地下免費停車折抵）",
+                "indoorAltNote": "室內商場"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568788%2C119.629009&destination=23.567111%2C119.572237&waypoints=23.566992%2C119.572001%7C23.565622%2C119.56475&travelmode=driving"
+          },
+          {
+            "dayNum": 2,
+            "date": "2027-01-27",
+            "weekdayZh": "三",
+            "title": "Day 2｜全室內地質館＋及林春咖啡＋澎湖水族館＋美東芳",
+            "summary": "01/27(三) 避開澎博館＆鮮食堂週三休：上午改看海洋地質公園中心＋及林春咖啡，午後走澎湖水族館全室內看餵食秀。",
+            "driveMinutesEst": 95,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "07:30–08:25",
+                "duration": "55分",
+                "note": "文康早餐街吃熱湯燒餅",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "geopark_center",
+                "timeSlot": "08:45–09:50",
+                "duration": "65分",
+                "note": "澎湖海洋地質公園中心（週三營業，免費看玄武岩室內展館）",
+                "indoorAltNote": "全室內空調展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "jilinchun_cafe",
+                "timeSlot": "10:10–11:20",
+                "duration": "70分",
+                "note": "及林春咖啡館（10:00 開門）海景室內喝熱拿鐵",
+                "indoorAltNote": "全室內咖啡"
+              },
+              {
+                "order": 4,
+                "nodeId": "aquarium",
+                "timeSlot": "11:50–13:20",
+                "duration": "90分",
+                "note": "澎湖水族館（週三營業，全室內恆溫看海底隧道）",
+                "indoorAltNote": "全室內水族館"
+              },
+              {
+                "order": 5,
+                "nodeId": "meidongfang",
+                "timeSlot": "13:30–14:30",
+                "duration": "60分",
+                "note": "美東芳牛肉麵（有暖氣，不吃牛者可改回馬公吃來福）",
+                "indoorAltNote": "室內暖氣餐廳"
+              },
+              {
+                "order": 6,
+                "nodeId": "erkan_village",
+                "timeSlot": "14:45–15:45",
+                "duration": "60分",
+                "note": "二崁聚落陳家古厝室內避風",
+                "indoorAltNote": "古厝室內"
+              },
+              {
+                "order": 7,
+                "nodeId": "ahua_seafood",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "阿華漁村無菜單海鮮晚餐（週三營業，LINE @733bhsme）",
+                "indoorAltNote": "全室內用餐"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565106%2C119.567122&waypoints=23.566446%2C119.579016%7C23.559343%2C119.64281%7C23.650069%2C119.604386%7C23.648444%2C119.599167%7C23.604944%2C119.518881&travelmode=driving"
+          },
+          {
+            "dayNum": 3,
+            "date": "2027-01-28",
+            "weekdayZh": "四",
+            "title": "Day 3｜全室內博物館避風 → 室內海鮮午餐 → 15:10 返嘉義",
+            "summary": "強風雨天完全不走戶外老街，上午看室內展館＋三號港補買伴手禮，14:00 準時還車返嘉義。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "duxing_10",
+                "timeSlot": "08:45–09:45",
+                "duration": "60分",
+                "note": "篤行十村張雨生／潘安邦室內紀念館避風（08:00–12:00）",
+                "indoorAltNote": "全室內老宅展館"
+              },
+              {
+                "order": 2,
+                "nodeId": "living_museum",
+                "timeSlot": "10:00–11:45",
+                "duration": "105分",
+                "note": "澎湖生活博物館（09:00–17:00，避開週三休）看澎湖人文地景展",
+                "indoorAltNote": "全室內空調展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "12:00–13:10",
+                "duration": "70分",
+                "note": "來福海鮮餐廳暖胃午餐（11:00–13:30，全年無休）",
+                "indoorAltNote": "全室內合菜"
+              },
+              {
+                "order": 4,
+                "nodeId": "pier3",
+                "timeSlot": "13:15–13:45",
+                "duration": "30分",
+                "note": "Pier3 三號港最後補買免稅品／乾燥伴手禮",
+                "indoorAltNote": "全室內商場"
+              },
+              {
+                "order": 5,
+                "nodeId": "mzg_airport",
+                "timeSlot": "14:00–15:10",
+                "duration": "70分",
+                "note": "14:00 機場旁還車，15:10 B7-8662 返嘉義",
+                "indoorAltNote": "航廈室內候機"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.56362%2C119.560835&destination=23.568788%2C119.629009&waypoints=23.56717%2C119.57954%7C23.57%2C119.569485%7C23.567111%2C119.572237&travelmode=driving"
+          }
+        ]
+      },
+      "4d3n": {
+        "sunny": [
+          {
+            "dayNum": 1,
+            "date": "2027-01-26",
+            "weekdayZh": "二",
+            "title": "Day 1｜CYI 直飛馬公取車 → 入住 → 鮮食堂蒸鍋暖胃",
+            "summary": "16:25 嘉義 CYI 起飛 → 17:00 抵馬公 MZG 取車入住；週二避開阿華週二公休，改吃鮮食堂海鮮蒸鍋配檸檬汁。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "mzg_airport",
+                "timeSlot": "17:00–17:35",
+                "duration": "35分",
+                "note": "立榮 B7-8661 落地領行李，致電租車行接駁取車（雙手抓緊車門錄影檢查）",
+                "indoorAltNote": "航廈內等候車行專員"
+              },
+              {
+                "order": 2,
+                "nodeId": "stay_s01",
+                "timeSlot": "17:50–18:20",
+                "duration": "30分",
+                "note": "先回下榻旅宿 Check-in 卸行李（可依實際訂房替換為 S05 好漫行旅或 S06 朗朗山水）",
+                "indoorAltNote": "旅宿大廳避風休息"
+              },
+              {
+                "order": 3,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:30–20:00",
+                "duration": "90分",
+                "note": "18:30 鮮食堂海鮮蒸鍋（週二營業，熱湯蒸氣暖胃）",
+                "indoorAltNote": "全室內暖桌用餐"
+              },
+              {
+                "order": 4,
+                "nodeId": "liuzhenggang_lemon",
+                "timeSlot": "20:10–20:40",
+                "duration": "25分",
+                "note": "20:10 劉正港檸檬汁（外帶回旅宿喝）",
+                "indoorAltNote": "外帶回旅宿客廳享用"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568788%2C119.629009&destination=23.566242%2C119.565339&waypoints=23.566992%2C119.572001%7C23.565622%2C119.56475&travelmode=driving"
+          },
+          {
+            "dayNum": 2,
+            "date": "2027-01-27",
+            "weekdayZh": "三",
+            "title": "Day 2｜奎壁山早場(08:00–10:00) → 林投咖啡 → 南環山水＆風櫃聽濤",
+            "summary": "01/27(三) 避開週三休點：上午走奎壁山分海＋及林春，午後走南環山水沙灘與風櫃洞聽大浪。",
+            "driveMinutesEst": 70,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "07:00–07:50",
+                "duration": "50分",
+                "note": "文康早餐街吃熱湯與燒餅",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "kuibishan",
+                "timeSlot": "08:15–09:45",
+                "duration": "90分",
+                "note": "奎壁山摩西分海（01/27 官方通行 08:00–10:00）",
+                "indoorAltNote": "亮紅旗時改去地質公園中心"
+              },
+              {
+                "order": 3,
+                "nodeId": "jilinchun_cafe",
+                "timeSlot": "10:00–11:10",
+                "duration": "70分",
+                "note": "及林春咖啡館（10:00 開門，週三營業）躲風喝咖啡",
+                "indoorAltNote": "室內避風咖啡"
+              },
+              {
+                "order": 4,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "11:45–13:15",
+                "duration": "90分",
+                "note": "來福海鮮餐廳豐盛午餐（11:00–13:30，全年無休）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 5,
+                "nodeId": "shanshui_beach",
+                "timeSlot": "13:45–14:30",
+                "duration": "45分",
+                "note": "山水沙灘黃金海岸散步（近 S06 朗朗山水）",
+                "indoorAltNote": "強風改進 S06 或咖啡館"
+              },
+              {
+                "order": 6,
+                "nodeId": "fenggui_cave",
+                "timeSlot": "14:45–15:20",
+                "duration": "35分",
+                "note": "風櫃洞聽濤幽浮涼亭（站護欄內、戴毛帽防強風）",
+                "indoorAltNote": "強風縮短為 10 分鐘"
+              },
+              {
+                "order": 7,
+                "nodeId": "ahua_seafood",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "阿華漁村無菜單海鮮晚餐（週三營業，LINE @733bhsme）",
+                "indoorAltNote": "全室內暖桌用餐"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565106%2C119.567122&waypoints=23.596808%2C119.671826%7C23.559343%2C119.64281%7C23.57%2C119.569485%7C23.512555%2C119.595106%7C23.537664%2C119.543754&travelmode=driving"
+          },
+          {
+            "dayNum": 3,
+            "date": "2027-01-28",
+            "weekdayZh": "四",
+            "title": "Day 3｜北環＋西嶼深度慢遊（週四全線開放！）",
+            "summary": "01/28(四) 水族館、清心午餐、二崁杏仁茶與漁翁島燈塔全部營業，慢玩北環西嶼全線。",
+            "driveMinutesEst": 125,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "07:30–08:30",
+                "duration": "60分",
+                "note": "二信飯糰外帶或文康街用早餐",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "zhongtun_wind",
+                "timeSlot": "08:50–09:10",
+                "duration": "20分",
+                "note": "中屯風力園區風車遠眺",
+                "indoorAltNote": "風強改車上拍"
+              },
+              {
+                "order": 3,
+                "nodeId": "aquarium",
+                "timeSlot": "09:20–11:15",
+                "duration": "115分",
+                "note": "澎湖水族館（週四營業，11:00 大洋池餵食秀）",
+                "indoorAltNote": "全室內恆溫館"
+              },
+              {
+                "order": 4,
+                "nodeId": "cross_sea_bridge",
+                "timeSlot": "11:30–12:00",
+                "duration": "30分",
+                "note": "跨海大橋白沙端停車場地標＋易家仙人掌冰",
+                "indoorAltNote": "強風速拍上車"
+              },
+              {
+                "order": 5,
+                "nodeId": "qingxin_seafood",
+                "timeSlot": "12:15–13:35",
+                "duration": "80分",
+                "note": "西嶼清心飲食店（週四僅供午餐 11:00–14:00，僅收現金）",
+                "indoorAltNote": "全室內海鮮午餐"
+              },
+              {
+                "order": 6,
+                "nodeId": "erkan_almond_tea",
+                "timeSlot": "13:50–14:50",
+                "duration": "60分",
+                "note": "二崁聚落古厝＋喝熱二崁杏仁茶（週四營業）",
+                "indoorAltNote": "古厝室內避風"
+              },
+              {
+                "order": 7,
+                "nodeId": "daguoye_basalt",
+                "timeSlot": "15:00–15:30",
+                "duration": "30分",
+                "note": "大菓葉柱狀玄武岩拍照",
+                "indoorAltNote": "強風 10 分鐘上車"
+              },
+              {
+                "order": 8,
+                "nodeId": "yuwengdao_lighthouse",
+                "timeSlot": "15:50–16:40",
+                "duration": "50分",
+                "note": "漁翁島燈塔（冬令開放至 17:00，週四營業；營區路段禁拍）",
+                "indoorAltNote": "太冷提早返市區喝咖啡"
+              },
+              {
+                "order": 9,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:15–19:45",
+                "duration": "90分",
+                "note": "鮮食堂海鮮蒸鍋（週四營業）",
+                "indoorAltNote": "全室內暖鍋晚餐"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565622%2C119.56475&waypoints=23.620028%2C119.610222%7C23.650069%2C119.604386%7C23.656907%2C119.553692%7C23.600319%2C119.509608%7C23.60488%2C119.51895%7C23.595212%2C119.516232%7C23.562555%2C119.469083&travelmode=driving"
+          },
+          {
+            "dayNum": 4,
+            "date": "2027-01-29",
+            "weekdayZh": "五",
+            "title": "Day 4｜市區停車場步行串遊古蹟 → 伴手禮 → 15:10 返嘉義",
+            "summary": "車停中正國小／縣府前廣場地下停車場（上限 NT$80）步行老街古蹟，14:00 還車搭 B7-8662 返 CYI。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "pkg_county",
+                "timeSlot": "08:45–09:00",
+                "duration": "15分",
+                "note": "車停縣府前廣場或中正國小地下停車場（NT$20/hr，當次上限 NT$80）",
+                "indoorAltNote": "地下室內停車場遮風避雨"
+              },
+              {
+                "order": 2,
+                "nodeId": "duxing_10",
+                "timeSlot": "09:00–10:15",
+                "duration": "75分",
+                "note": "篤行十村文化園區＋張雨生故事館／潘安邦紀念館（08:00–12:00 免費室內）",
+                "indoorAltNote": "直接進張雨生／潘安邦室內展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "shuncheng_gate",
+                "timeSlot": "10:20–10:45",
+                "duration": "25分",
+                "note": "順承門媽宮古城遠眺馬公港",
+                "indoorAltNote": "若風強縮短為 5 分鐘速拍"
+              },
+              {
+                "order": 4,
+                "nodeId": "zhongyang_street",
+                "timeSlot": "10:50–11:45",
+                "duration": "55分",
+                "note": "中央老街、四眼井與天后宮采買伴手禮（乾貨寄宅／黑糖糕今日取貨）",
+                "indoorAltNote": "逛街採買注意 10kg 託運上限"
+              },
+              {
+                "order": 5,
+                "nodeId": "maluyi",
+                "timeSlot": "11:50–12:50",
+                "duration": "60分",
+                "note": "馬路益燒肉飯（11:00 起營業，避開週二休）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 6,
+                "nodeId": "ziyu_xiancao",
+                "timeSlot": "13:00–13:35",
+                "duration": "35分",
+                "note": "紫玉仙草吃熱甜品（12:30 開門）→ 取行李準備赴機場",
+                "indoorAltNote": "外帶至機場前享用"
+              },
+              {
+                "order": 7,
+                "nodeId": "mzg_airport",
+                "timeSlot": "14:00–15:10",
+                "duration": "70分",
+                "note": "14:00 前還車＋抵達 MZG 報到，15:10 B7-8662 飛回 CYI（15:45 抵）",
+                "indoorAltNote": "航廈室內候機"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.569531%2C119.567303&destination=23.568788%2C119.629009&waypoints=23.56362%2C119.560835%7C23.563113%2C119.562307%7C23.564727%2C119.564824%7C23.566059%2C119.566444%7C23.574526%2C119.578516&travelmode=driving"
+          }
+        ],
+        "windy": [
+          {
+            "dayNum": 1,
+            "date": "2027-01-26",
+            "weekdayZh": "二",
+            "title": "Day 1｜CYI 直飛馬公取車 → 入住 → 室內蒸鍋＋商場",
+            "summary": "17:00 落地後取車直奔下榻處，週二改享鮮食堂蒸鍋並逛室內 Pier3 三號港。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "mzg_airport",
+                "timeSlot": "17:00–17:35",
+                "duration": "35分",
+                "note": "立榮 B7-8661 落地，於航廈內等候車行取車",
+                "indoorAltNote": "航廈室內等候"
+              },
+              {
+                "order": 2,
+                "nodeId": "stay_s01",
+                "timeSlot": "17:50–18:20",
+                "duration": "30分",
+                "note": "入住卸行李並確認房內暖氣運作正常",
+                "indoorAltNote": "旅宿室內"
+              },
+              {
+                "order": 3,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:30–20:00",
+                "duration": "90分",
+                "note": "18:30 鮮食堂海鮮蒸鍋熱湯暖身（週二營業）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 4,
+                "nodeId": "pier3",
+                "timeSlot": "20:10–21:00",
+                "duration": "50分",
+                "note": "Pier3 三號港室內逛街買補品（營業至 21:00，地下免費停車折抵）",
+                "indoorAltNote": "室內商場"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568788%2C119.629009&destination=23.567111%2C119.572237&waypoints=23.566992%2C119.572001%7C23.565622%2C119.56475&travelmode=driving"
+          },
+          {
+            "dayNum": 2,
+            "date": "2027-01-27",
+            "weekdayZh": "三",
+            "title": "Day 2｜地質館＋及林春避風咖啡＋三號港＋阿華晚餐",
+            "summary": "01/27(三) 強風避開週三休館（澎博館/鮮食堂）：全天串遊地質中心、林投室內咖啡與 Pier3 三號港。",
+            "driveMinutesEst": 55,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "08:00–08:50",
+                "duration": "50分",
+                "note": "文康早餐街熱湯暖胃",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "geopark_center",
+                "timeSlot": "09:05–10:15",
+                "duration": "70分",
+                "note": "澎湖海洋地質公園中心（週三營業，免費看玄武岩室內展）",
+                "indoorAltNote": "全室內展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "jilinchun_cafe",
+                "timeSlot": "10:35–11:50",
+                "duration": "75分",
+                "note": "及林春咖啡館（週三營業）躲海風看白沙海景",
+                "indoorAltNote": "全室內咖啡"
+              },
+              {
+                "order": 4,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "12:15–13:45",
+                "duration": "90分",
+                "note": "來福海鮮餐廳室內午餐",
+                "indoorAltNote": "全室內合菜"
+              },
+              {
+                "order": 5,
+                "nodeId": "chuichui_pier",
+                "timeSlot": "14:15–16:00",
+                "duration": "105分",
+                "note": "吹吹風精品咖啡館碼頭館喝熱拿鐵（週三營業）",
+                "indoorAltNote": "全室內咖啡廳"
+              },
+              {
+                "order": 6,
+                "nodeId": "ahua_seafood",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "阿華漁村無菜單海鮮（週三營業，LINE @733bhsme）",
+                "indoorAltNote": "全室內用餐"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565106%2C119.567122&waypoints=23.566446%2C119.579016%7C23.559343%2C119.64281%7C23.57%2C119.569485%7C23.5624%2C119.5685&travelmode=driving"
+          },
+          {
+            "dayNum": 3,
+            "date": "2027-01-28",
+            "weekdayZh": "四",
+            "title": "Day 3｜澎湖水族館＋美東芳暖氣牛肉麵＋二崁古厝＋鮮食堂",
+            "summary": "01/28(四) 週四全線開放：全程室內展館與避風古厝，不吹冷風也能逛足北環。",
+            "driveMinutesEst": 90,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "08:00–08:50",
+                "duration": "50分",
+                "note": "文康早餐街吃熱食",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "aquarium",
+                "timeSlot": "09:20–11:30",
+                "duration": "130分",
+                "note": "澎湖水族館（週四營業，11:00 大洋池餵食秀）",
+                "indoorAltNote": "全室內恆溫水族館"
+              },
+              {
+                "order": 3,
+                "nodeId": "meidongfang",
+                "timeSlot": "11:45–12:50",
+                "duration": "65分",
+                "note": "美東芳牛肉麵（有暖氣；不吃牛者改往清心午餐）",
+                "indoorAltNote": "室內暖氣"
+              },
+              {
+                "order": 4,
+                "nodeId": "erkan_almond_tea",
+                "timeSlot": "13:15–14:30",
+                "duration": "75分",
+                "note": "二崁聚落古厝內喝熱杏仁茶躲風（週四營業）",
+                "indoorAltNote": "古厝室內避風"
+              },
+              {
+                "order": 5,
+                "nodeId": "living_museum",
+                "timeSlot": "15:10–16:50",
+                "duration": "100分",
+                "note": "澎湖生活博物館（週四營業，17:00 閉館）",
+                "indoorAltNote": "全室內展館"
+              },
+              {
+                "order": 6,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "鮮食堂海鮮蒸鍋（週四營業）",
+                "indoorAltNote": "全室內暖鍋"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565622%2C119.56475&waypoints=23.650069%2C119.604386%7C23.648444%2C119.599167%7C23.60488%2C119.51895%7C23.56717%2C119.57954&travelmode=driving"
+          },
+          {
+            "dayNum": 4,
+            "date": "2027-01-29",
+            "weekdayZh": "五",
+            "title": "Day 4｜全室內博物館避風 → 室內海鮮午餐 → 15:10 返嘉義",
+            "summary": "強風雨天完全不走戶外老街，上午看室內展館＋三號港補買伴手禮，14:00 準時還車返嘉義。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "duxing_10",
+                "timeSlot": "08:45–09:45",
+                "duration": "60分",
+                "note": "篤行十村張雨生／潘安邦室內紀念館避風（08:00–12:00）",
+                "indoorAltNote": "全室內老宅展館"
+              },
+              {
+                "order": 2,
+                "nodeId": "living_museum",
+                "timeSlot": "10:00–11:45",
+                "duration": "105分",
+                "note": "澎湖生活博物館（09:00–17:00，避開週三休）看澎湖人文地景展",
+                "indoorAltNote": "全室內空調展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "12:00–13:10",
+                "duration": "70分",
+                "note": "來福海鮮餐廳暖胃午餐（11:00–13:30，全年無休）",
+                "indoorAltNote": "全室內合菜"
+              },
+              {
+                "order": 4,
+                "nodeId": "pier3",
+                "timeSlot": "13:15–13:45",
+                "duration": "30分",
+                "note": "Pier3 三號港最後補買免稅品／乾燥伴手禮",
+                "indoorAltNote": "全室內商場"
+              },
+              {
+                "order": 5,
+                "nodeId": "mzg_airport",
+                "timeSlot": "14:00–15:10",
+                "duration": "70分",
+                "note": "14:00 機場旁還車，15:10 B7-8662 返嘉義",
+                "indoorAltNote": "航廈室內候機"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.56362%2C119.560835&destination=23.568788%2C119.629009&waypoints=23.56717%2C119.57954%7C23.57%2C119.569485%7C23.567111%2C119.572237&travelmode=driving"
+          }
+        ]
+      }
+    },
+    "winF": {
+      "3d2n": {
+        "sunny": [
+          {
+            "dayNum": 1,
+            "date": "2027-01-29",
+            "weekdayZh": "五",
+            "title": "Day 1｜CYI 直飛馬公取車 → 入住 → 阿華漁村＆紫玉仙草",
+            "summary": "16:25 嘉義 CYI 起飛 → 17:00 抵馬公 MZG 領車入住，晚間享阿華漁村無菜單海鮮與冬季熱燒仙草。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "mzg_airport",
+                "timeSlot": "17:00–17:35",
+                "duration": "35分",
+                "note": "立榮 B7-8661 落地領行李，致電租車行接駁取車（雙手抓緊車門錄影檢查）",
+                "indoorAltNote": "航廈內等候車行專員"
+              },
+              {
+                "order": 2,
+                "nodeId": "stay_s01",
+                "timeSlot": "17:50–18:20",
+                "duration": "30分",
+                "note": "先回下榻旅宿 Check-in 卸行李（可依實際訂房替換為 S05 好漫行旅或 S06 朗朗山水）",
+                "indoorAltNote": "旅宿大廳避風休息"
+              },
+              {
+                "order": 3,
+                "nodeId": "ahua_seafood",
+                "timeSlot": "18:30–20:00",
+                "duration": "90分",
+                "note": "18:30 阿華漁村無菜單海鮮（須提前 LINE @733bhsme 預約，可註明全熟）",
+                "indoorAltNote": "全室內暖桌用餐"
+              },
+              {
+                "order": 4,
+                "nodeId": "ziyu_xiancao",
+                "timeSlot": "20:10–21:00",
+                "duration": "45分",
+                "note": "20:15 紫玉仙草熱燒仙草（冬季實營替代冬休的玉冠）",
+                "indoorAltNote": "外帶回旅宿客廳／房間享用"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568788%2C119.629009&destination=23.574526%2C119.578516&waypoints=23.566992%2C119.572001%7C23.565106%2C119.567122&travelmode=driving"
+          },
+          {
+            "dayNum": 2,
+            "date": "2027-01-30",
+            "weekdayZh": "六",
+            "title": "Day 2｜奎壁山黃金早場(08:00–12:30) → 林投咖啡 → 北環西嶼＆清心",
+            "summary": "01/30(六) 週末餐廳全開！上午 08:30 走超寬裕奎壁山摩西分海，接及林春喝咖啡後順走北環與清心。",
+            "driveMinutesEst": 115,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "07:15–08:05",
+                "duration": "50分",
+                "note": "文康早餐街北新橋牛雜湯／鐘記燒餅暖胃（不吃牛改點肉包）",
+                "indoorAltNote": "室內早餐店"
+              },
+              {
+                "order": 2,
+                "nodeId": "kuibishan",
+                "timeSlot": "08:30–10:00",
+                "duration": "90分",
+                "note": "奎壁山摩西分海（01/30 官方通行 08:00–12:30，停車場前 2h NT$40）",
+                "indoorAltNote": "亮紅旗時改逛林投避風林"
+              },
+              {
+                "order": 3,
+                "nodeId": "jilinchun_cafe",
+                "timeSlot": "10:15–11:15",
+                "duration": "60分",
+                "note": "及林春咖啡館（10:00 開門，週六營業）躲海風喝熱拿鐵",
+                "indoorAltNote": "全室內玻璃屋海景咖啡"
+              },
+              {
+                "order": 4,
+                "nodeId": "qingxin_seafood",
+                "timeSlot": "12:00–13:20",
+                "duration": "80分",
+                "note": "西嶼清心飲食店午餐（週六午晚餐皆開，僅收現金）",
+                "indoorAltNote": "全室內合菜"
+              },
+              {
+                "order": 5,
+                "nodeId": "daguoye_basalt",
+                "timeSlot": "13:30–14:05",
+                "duration": "35分",
+                "note": "大菓葉柱狀玄武岩速拍",
+                "indoorAltNote": "強風縮短為 10 分鐘即上車"
+              },
+              {
+                "order": 6,
+                "nodeId": "erkan_almond_tea",
+                "timeSlot": "14:20–15:25",
+                "duration": "65分",
+                "note": "二崁聚落古厝散步＋二崁杏仁茶暖手（週六營業）",
+                "indoorAltNote": "古厝室內展館避風"
+              },
+              {
+                "order": 7,
+                "nodeId": "cross_sea_bridge",
+                "timeSlot": "15:40–16:05",
+                "duration": "25分",
+                "note": "跨海大橋白沙端停車場地標拍照",
+                "indoorAltNote": "強風不下車改車窗遠眺"
+              },
+              {
+                "order": 8,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "來福海鮮餐廳晚餐（全年無休）",
+                "indoorAltNote": "全室內海鮮合菜"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.57%2C119.569485&waypoints=23.596808%2C119.671826%7C23.559343%2C119.64281%7C23.600319%2C119.509608%7C23.595212%2C119.516232%7C23.60488%2C119.51895%7C23.656907%2C119.553692&travelmode=driving"
+          },
+          {
+            "dayNum": 3,
+            "date": "2027-01-31",
+            "weekdayZh": "日",
+            "title": "Day 3｜市區停車場步行串遊古蹟 → 伴手禮 → 15:10 返嘉義",
+            "summary": "車停中正國小／縣府前廣場地下停車場（上限 NT$80）步行老街古蹟，14:00 還車搭 B7-8662 返 CYI。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "pkg_county",
+                "timeSlot": "08:45–09:00",
+                "duration": "15分",
+                "note": "車停縣府前廣場或中正國小地下停車場（NT$20/hr，當次上限 NT$80）",
+                "indoorAltNote": "地下室內停車場遮風避雨"
+              },
+              {
+                "order": 2,
+                "nodeId": "duxing_10",
+                "timeSlot": "09:00–10:15",
+                "duration": "75分",
+                "note": "篤行十村文化園區＋張雨生故事館／潘安邦紀念館（08:00–12:00 免費室內）",
+                "indoorAltNote": "直接進張雨生／潘安邦室內展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "shuncheng_gate",
+                "timeSlot": "10:20–10:45",
+                "duration": "25分",
+                "note": "順承門媽宮古城遠眺馬公港",
+                "indoorAltNote": "若風強縮短為 5 分鐘速拍"
+              },
+              {
+                "order": 4,
+                "nodeId": "zhongyang_street",
+                "timeSlot": "10:50–11:45",
+                "duration": "55分",
+                "note": "中央老街、四眼井與天后宮采買伴手禮（乾貨寄宅／黑糖糕今日取貨）",
+                "indoorAltNote": "逛街採買注意 10kg 託運上限"
+              },
+              {
+                "order": 5,
+                "nodeId": "maluyi",
+                "timeSlot": "11:50–12:50",
+                "duration": "60分",
+                "note": "馬路益燒肉飯（11:00 起營業，避開週二休）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 6,
+                "nodeId": "ziyu_xiancao",
+                "timeSlot": "13:00–13:35",
+                "duration": "35分",
+                "note": "紫玉仙草吃熱甜品（12:30 開門）→ 取行李準備赴機場",
+                "indoorAltNote": "外帶至機場前享用"
+              },
+              {
+                "order": 7,
+                "nodeId": "mzg_airport",
+                "timeSlot": "14:00–15:10",
+                "duration": "70分",
+                "note": "14:00 前還車＋抵達 MZG 報到，15:10 B7-8662 飛回 CYI（15:45 抵）",
+                "indoorAltNote": "航廈室內候機"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.569531%2C119.567303&destination=23.568788%2C119.629009&waypoints=23.56362%2C119.560835%7C23.563113%2C119.562307%7C23.564727%2C119.564824%7C23.566059%2C119.566444%7C23.574526%2C119.578516&travelmode=driving"
+          }
+        ],
+        "windy": [
+          {
+            "dayNum": 1,
+            "date": "2027-01-29",
+            "weekdayZh": "五",
+            "title": "Day 1｜CYI 直飛馬公取車 → 入住 → 室內蒸鍋＋三號港",
+            "summary": "17:00 落地後全程汽車移動，先入住再開暖氣車直奔室內蒸鍋晚餐與三號港商場。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "mzg_airport",
+                "timeSlot": "17:00–17:35",
+                "duration": "35分",
+                "note": "立榮 B7-8661 落地，於航廈內等候車行取車",
+                "indoorAltNote": "航廈室內等候"
+              },
+              {
+                "order": 2,
+                "nodeId": "stay_s01",
+                "timeSlot": "17:50–18:20",
+                "duration": "30分",
+                "note": "入住卸行李並確認房內暖氣運作正常",
+                "indoorAltNote": "旅宿室內"
+              },
+              {
+                "order": 3,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:30–20:00",
+                "duration": "90分",
+                "note": "18:30 鮮食堂海鮮蒸鍋熱湯暖身（週五營業）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 4,
+                "nodeId": "pier3",
+                "timeSlot": "20:10–21:00",
+                "duration": "50分",
+                "note": "Pier3 三號港室內逛街買補品（營業至 21:00，地下免費停車折抵）",
+                "indoorAltNote": "室內商場"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568788%2C119.629009&destination=23.567111%2C119.572237&waypoints=23.566992%2C119.572001%7C23.565622%2C119.56475&travelmode=driving"
+          },
+          {
+            "dayNum": 2,
+            "date": "2027-01-30",
+            "weekdayZh": "六",
+            "title": "Day 2｜生活博物館＋及林春咖啡＋澎湖水族館＋美東芳",
+            "summary": "01/30(六) 週末全館營業：上午看生活博物館＆林投咖啡躲風，午後進澎湖水族館看 15:00 餵食秀。",
+            "driveMinutesEst": 95,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "07:45–08:40",
+                "duration": "55分",
+                "note": "文康早餐街吃熱湯燒餅",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "living_museum",
+                "timeSlot": "09:00–10:30",
+                "duration": "90分",
+                "note": "澎湖生活博物館（09:00 開館，週六營業）",
+                "indoorAltNote": "全室內空調展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "jilinchun_cafe",
+                "timeSlot": "10:50–12:00",
+                "duration": "70分",
+                "note": "及林春咖啡館海景室內喝熱拿鐵",
+                "indoorAltNote": "全室內咖啡"
+              },
+              {
+                "order": 4,
+                "nodeId": "aquarium",
+                "timeSlot": "12:35–14:15",
+                "duration": "100分",
+                "note": "澎湖水族館（週六營業，全室內恆溫看海底隧道）",
+                "indoorAltNote": "全室內水族館"
+              },
+              {
+                "order": 5,
+                "nodeId": "meidongfang",
+                "timeSlot": "14:25–15:20",
+                "duration": "55分",
+                "note": "美東芳牛肉麵（有暖氣，不吃牛者改往清心）",
+                "indoorAltNote": "室內暖氣餐廳"
+              },
+              {
+                "order": 6,
+                "nodeId": "erkan_almond_tea",
+                "timeSlot": "15:40–16:35",
+                "duration": "55分",
+                "note": "二崁聚落室內古厝＋喝熱杏仁茶",
+                "indoorAltNote": "古厝室內"
+              },
+              {
+                "order": 7,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "鮮食堂海鮮蒸鍋暖胃晚餐（週六營業）",
+                "indoorAltNote": "全室內暖桌用餐"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565622%2C119.56475&waypoints=23.56717%2C119.57954%7C23.559343%2C119.64281%7C23.650069%2C119.604386%7C23.648444%2C119.599167%7C23.60488%2C119.51895&travelmode=driving"
+          },
+          {
+            "dayNum": 3,
+            "date": "2027-01-31",
+            "weekdayZh": "日",
+            "title": "Day 3｜全室內博物館避風 → 室內海鮮午餐 → 15:10 返嘉義",
+            "summary": "強風雨天完全不走戶外老街，上午看室內展館＋三號港補買伴手禮，14:00 準時還車返嘉義。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "duxing_10",
+                "timeSlot": "08:45–09:45",
+                "duration": "60分",
+                "note": "篤行十村張雨生／潘安邦室內紀念館避風（08:00–12:00）",
+                "indoorAltNote": "全室內老宅展館"
+              },
+              {
+                "order": 2,
+                "nodeId": "living_museum",
+                "timeSlot": "10:00–11:45",
+                "duration": "105分",
+                "note": "澎湖生活博物館（09:00–17:00，避開週三休）看澎湖人文地景展",
+                "indoorAltNote": "全室內空調展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "12:00–13:10",
+                "duration": "70分",
+                "note": "來福海鮮餐廳暖胃午餐（11:00–13:30，全年無休）",
+                "indoorAltNote": "全室內合菜"
+              },
+              {
+                "order": 4,
+                "nodeId": "pier3",
+                "timeSlot": "13:15–13:45",
+                "duration": "30分",
+                "note": "Pier3 三號港最後補買免稅品／乾燥伴手禮",
+                "indoorAltNote": "全室內商場"
+              },
+              {
+                "order": 5,
+                "nodeId": "mzg_airport",
+                "timeSlot": "14:00–15:10",
+                "duration": "70分",
+                "note": "14:00 機場旁還車，15:10 B7-8662 返嘉義",
+                "indoorAltNote": "航廈室內候機"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.56362%2C119.560835&destination=23.568788%2C119.629009&waypoints=23.56717%2C119.57954%7C23.57%2C119.569485%7C23.567111%2C119.572237&travelmode=driving"
+          }
+        ]
+      },
+      "4d3n": {
+        "sunny": [
+          {
+            "dayNum": 1,
+            "date": "2027-01-29",
+            "weekdayZh": "五",
+            "title": "Day 1｜CYI 直飛馬公取車 → 入住 → 阿華漁村＆紫玉仙草",
+            "summary": "16:25 嘉義 CYI 起飛 → 17:00 抵馬公 MZG 領車入住，晚間享阿華漁村無菜單海鮮與冬季熱燒仙草。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "mzg_airport",
+                "timeSlot": "17:00–17:35",
+                "duration": "35分",
+                "note": "立榮 B7-8661 落地領行李，致電租車行接駁取車（雙手抓緊車門錄影檢查）",
+                "indoorAltNote": "航廈內等候車行專員"
+              },
+              {
+                "order": 2,
+                "nodeId": "stay_s01",
+                "timeSlot": "17:50–18:20",
+                "duration": "30分",
+                "note": "先回下榻旅宿 Check-in 卸行李（可依實際訂房替換為 S05 好漫行旅或 S06 朗朗山水）",
+                "indoorAltNote": "旅宿大廳避風休息"
+              },
+              {
+                "order": 3,
+                "nodeId": "ahua_seafood",
+                "timeSlot": "18:30–20:00",
+                "duration": "90分",
+                "note": "18:30 阿華漁村無菜單海鮮（須提前 LINE @733bhsme 預約，可註明全熟）",
+                "indoorAltNote": "全室內暖桌用餐"
+              },
+              {
+                "order": 4,
+                "nodeId": "ziyu_xiancao",
+                "timeSlot": "20:10–21:00",
+                "duration": "45分",
+                "note": "20:15 紫玉仙草熱燒仙草（冬季實營替代冬休的玉冠）",
+                "indoorAltNote": "外帶回旅宿客廳／房間享用"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568788%2C119.629009&destination=23.574526%2C119.578516&waypoints=23.566992%2C119.572001%7C23.565106%2C119.567122&travelmode=driving"
+          },
+          {
+            "dayNum": 2,
+            "date": "2027-01-30",
+            "weekdayZh": "六",
+            "title": "Day 2｜奎壁山黃金上午(08:00–12:30) → 及林春 → 南環山水＆風櫃洞",
+            "summary": "01/30(六) 週末全開！上午走奎壁山分海＋及林春咖啡，午後接南環山水沙灘與風櫃洞聽濤。",
+            "driveMinutesEst": 70,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "07:15–08:05",
+                "duration": "50分",
+                "note": "文康早餐街吃熱湯與燒餅",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "kuibishan",
+                "timeSlot": "08:30–10:00",
+                "duration": "90分",
+                "note": "奎壁山摩西分海（01/30 官方通行 08:00–12:30）",
+                "indoorAltNote": "亮紅旗時改去地質公園中心"
+              },
+              {
+                "order": 3,
+                "nodeId": "jilinchun_cafe",
+                "timeSlot": "10:15–11:25",
+                "duration": "70分",
+                "note": "及林春咖啡館（10:00 開門，週六營業）躲風喝咖啡",
+                "indoorAltNote": "室內避風咖啡"
+              },
+              {
+                "order": 4,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "11:55–13:20",
+                "duration": "85分",
+                "note": "來福海鮮餐廳豐盛午餐（11:00–13:30，全年無休）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 5,
+                "nodeId": "shanshui_beach",
+                "timeSlot": "13:45–14:30",
+                "duration": "45分",
+                "note": "山水沙灘黃金海岸散步（近 S06 朗朗山水）",
+                "indoorAltNote": "強風改進 S06 或咖啡館"
+              },
+              {
+                "order": 6,
+                "nodeId": "fenggui_cave",
+                "timeSlot": "14:45–15:20",
+                "duration": "35分",
+                "note": "風櫃洞聽濤幽浮涼亭（站護欄內、戴毛帽防強風）",
+                "indoorAltNote": "強風縮短為 10 分鐘"
+              },
+              {
+                "order": 7,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "鮮食堂海鮮蒸鍋晚餐（週六營業）",
+                "indoorAltNote": "全室內暖桌用餐"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565622%2C119.56475&waypoints=23.596808%2C119.671826%7C23.559343%2C119.64281%7C23.57%2C119.569485%7C23.512555%2C119.595106%7C23.537664%2C119.543754&travelmode=driving"
+          },
+          {
+            "dayNum": 3,
+            "date": "2027-01-31",
+            "weekdayZh": "日",
+            "title": "Day 3｜北環＋西嶼深度慢遊（週日全線營業＋清心週日有開！）",
+            "summary": "01/31(日) 週日全部景點與餐廳皆營業，從中屯風車、水族館一路慢玩至大菓葉與漁翁島燈塔。",
+            "driveMinutesEst": 125,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "07:30–08:30",
+                "duration": "60分",
+                "note": "二信飯糰外帶或文康街用早餐",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "zhongtun_wind",
+                "timeSlot": "08:50–09:10",
+                "duration": "20分",
+                "note": "中屯風力園區風車遠眺",
+                "indoorAltNote": "風強改車上拍"
+              },
+              {
+                "order": 3,
+                "nodeId": "aquarium",
+                "timeSlot": "09:20–11:15",
+                "duration": "115分",
+                "note": "澎湖水族館（週日營業，11:00 大洋池餵食秀）",
+                "indoorAltNote": "全室內恆溫館"
+              },
+              {
+                "order": 4,
+                "nodeId": "cross_sea_bridge",
+                "timeSlot": "11:30–12:00",
+                "duration": "30分",
+                "note": "跨海大橋白沙端停車場地標＋易家仙人掌冰",
+                "indoorAltNote": "強風速拍上車"
+              },
+              {
+                "order": 5,
+                "nodeId": "qingxin_seafood",
+                "timeSlot": "12:15–13:35",
+                "duration": "80分",
+                "note": "西嶼清心飲食店（週日午晚餐皆開，僅收現金）",
+                "indoorAltNote": "全室內海鮮午餐"
+              },
+              {
+                "order": 6,
+                "nodeId": "erkan_almond_tea",
+                "timeSlot": "13:50–14:50",
+                "duration": "60分",
+                "note": "二崁聚落古厝＋喝熱二崁杏仁茶",
+                "indoorAltNote": "古厝室內避風"
+              },
+              {
+                "order": 7,
+                "nodeId": "daguoye_basalt",
+                "timeSlot": "15:00–15:30",
+                "duration": "30分",
+                "note": "大菓葉柱狀玄武岩拍照",
+                "indoorAltNote": "強風 10 分鐘上車"
+              },
+              {
+                "order": 8,
+                "nodeId": "yuwengdao_lighthouse",
+                "timeSlot": "15:50–16:40",
+                "duration": "50分",
+                "note": "漁翁島燈塔（冬令開放至 17:00，週日營業；營區路段禁拍）",
+                "indoorAltNote": "太冷提早返市區喝咖啡"
+              },
+              {
+                "order": 9,
+                "nodeId": "ahua_seafood",
+                "timeSlot": "18:15–19:45",
+                "duration": "90分",
+                "note": "阿華漁村無菜單海鮮晚餐（週日營業，LINE @733bhsme）",
+                "indoorAltNote": "全室內暖桌"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565106%2C119.567122&waypoints=23.620028%2C119.610222%7C23.650069%2C119.604386%7C23.656907%2C119.553692%7C23.600319%2C119.509608%7C23.60488%2C119.51895%7C23.595212%2C119.516232%7C23.562555%2C119.469083&travelmode=driving"
+          },
+          {
+            "dayNum": 4,
+            "date": "2027-02-01",
+            "weekdayZh": "一",
+            "title": "Day 4｜市區停車場步行串遊古蹟 → 伴手禮 → 15:10 返嘉義",
+            "summary": "車停中正國小／縣府前廣場地下停車場（上限 NT$80）步行老街古蹟，14:00 還車搭 B7-8662 返 CYI。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "pkg_county",
+                "timeSlot": "08:45–09:00",
+                "duration": "15分",
+                "note": "車停縣府前廣場或中正國小地下停車場（NT$20/hr，當次上限 NT$80）",
+                "indoorAltNote": "地下室內停車場遮風避雨"
+              },
+              {
+                "order": 2,
+                "nodeId": "duxing_10",
+                "timeSlot": "09:00–10:15",
+                "duration": "75分",
+                "note": "篤行十村文化園區＋張雨生故事館／潘安邦紀念館（08:00–12:00 免費室內）",
+                "indoorAltNote": "直接進張雨生／潘安邦室內展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "shuncheng_gate",
+                "timeSlot": "10:20–10:45",
+                "duration": "25分",
+                "note": "順承門媽宮古城遠眺馬公港",
+                "indoorAltNote": "若風強縮短為 5 分鐘速拍"
+              },
+              {
+                "order": 4,
+                "nodeId": "zhongyang_street",
+                "timeSlot": "10:50–11:45",
+                "duration": "55分",
+                "note": "中央老街、四眼井與天后宮采買伴手禮（乾貨寄宅／黑糖糕今日取貨）",
+                "indoorAltNote": "逛街採買注意 10kg 託運上限"
+              },
+              {
+                "order": 5,
+                "nodeId": "maluyi",
+                "timeSlot": "11:50–12:50",
+                "duration": "60分",
+                "note": "馬路益燒肉飯（11:00 起營業，避開週二休）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 6,
+                "nodeId": "ziyu_xiancao",
+                "timeSlot": "13:00–13:35",
+                "duration": "35分",
+                "note": "紫玉仙草吃熱甜品（12:30 開門）→ 取行李準備赴機場",
+                "indoorAltNote": "外帶至機場前享用"
+              },
+              {
+                "order": 7,
+                "nodeId": "mzg_airport",
+                "timeSlot": "14:00–15:10",
+                "duration": "70分",
+                "note": "14:00 前還車＋抵達 MZG 報到，15:10 B7-8662 飛回 CYI（15:45 抵）",
+                "indoorAltNote": "航廈室內候機"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.569531%2C119.567303&destination=23.568788%2C119.629009&waypoints=23.56362%2C119.560835%7C23.563113%2C119.562307%7C23.564727%2C119.564824%7C23.566059%2C119.566444%7C23.574526%2C119.578516&travelmode=driving"
+          }
+        ],
+        "windy": [
+          {
+            "dayNum": 1,
+            "date": "2027-01-29",
+            "weekdayZh": "五",
+            "title": "Day 1｜CYI 直飛馬公取車 → 入住 → 室內蒸鍋＋三號港",
+            "summary": "17:00 落地後全程汽車移動，先入住再開暖氣車直奔室內蒸鍋晚餐與三號港商場。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "mzg_airport",
+                "timeSlot": "17:00–17:35",
+                "duration": "35分",
+                "note": "立榮 B7-8661 落地，於航廈內等候車行取車",
+                "indoorAltNote": "航廈室內等候"
+              },
+              {
+                "order": 2,
+                "nodeId": "stay_s01",
+                "timeSlot": "17:50–18:20",
+                "duration": "30分",
+                "note": "入住卸行李並確認房內暖氣運作正常",
+                "indoorAltNote": "旅宿室內"
+              },
+              {
+                "order": 3,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:30–20:00",
+                "duration": "90分",
+                "note": "18:30 鮮食堂海鮮蒸鍋熱湯暖身（週五營業）",
+                "indoorAltNote": "全室內用餐"
+              },
+              {
+                "order": 4,
+                "nodeId": "pier3",
+                "timeSlot": "20:10–21:00",
+                "duration": "50分",
+                "note": "Pier3 三號港室內逛街買補品（營業至 21:00，地下免費停車折抵）",
+                "indoorAltNote": "室內商場"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568788%2C119.629009&destination=23.567111%2C119.572237&waypoints=23.566992%2C119.572001%7C23.565622%2C119.56475&travelmode=driving"
+          },
+          {
+            "dayNum": 2,
+            "date": "2027-01-30",
+            "weekdayZh": "六",
+            "title": "Day 2｜地質館＋生活博物館＋及林春咖啡室內避風線",
+            "summary": "01/30(六) 週末全館營業：上午雙館看展覽，午後及林春室內喝熱咖啡看浪。",
+            "driveMinutesEst": 55,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "08:00–08:50",
+                "duration": "50分",
+                "note": "文康早餐街熱湯暖胃",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "geopark_center",
+                "timeSlot": "09:00–10:15",
+                "duration": "75分",
+                "note": "澎湖海洋地質公園中心（週六營業，免費室內展）",
+                "indoorAltNote": "全室內展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "living_museum",
+                "timeSlot": "10:25–12:00",
+                "duration": "95分",
+                "note": "澎湖生活博物館（週六營業）",
+                "indoorAltNote": "全室內展館"
+              },
+              {
+                "order": 4,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "12:15–13:35",
+                "duration": "80分",
+                "note": "來福海鮮餐廳室內午餐",
+                "indoorAltNote": "全室內合菜"
+              },
+              {
+                "order": 5,
+                "nodeId": "jilinchun_cafe",
+                "timeSlot": "14:00–16:00",
+                "duration": "120分",
+                "note": "及林春咖啡館（週六營業）看海躲冬風",
+                "indoorAltNote": "全室內咖啡"
+              },
+              {
+                "order": 6,
+                "nodeId": "xianshitang",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "鮮食堂海鮮蒸鍋晚餐（週六營業）",
+                "indoorAltNote": "全室內暖鍋"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565622%2C119.56475&waypoints=23.566446%2C119.579016%7C23.56717%2C119.57954%7C23.57%2C119.569485%7C23.559343%2C119.64281&travelmode=driving"
+          },
+          {
+            "dayNum": 3,
+            "date": "2027-01-31",
+            "weekdayZh": "日",
+            "title": "Day 3｜澎湖水族館＋美東芳＋二崁＋吹吹風咖啡（週日全開）",
+            "summary": "01/31(日) 週日北環室內線，全程恆溫空間免受海風直吹。",
+            "driveMinutesEst": 90,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "wenkang_beixinqiao",
+                "timeSlot": "08:00–08:50",
+                "duration": "50分",
+                "note": "文康早餐街吃熱食",
+                "indoorAltNote": "室內早餐"
+              },
+              {
+                "order": 2,
+                "nodeId": "aquarium",
+                "timeSlot": "09:20–11:30",
+                "duration": "130分",
+                "note": "澎湖水族館（週日營業，11:00 大洋池餵食秀）",
+                "indoorAltNote": "全室內恆溫水族館"
+              },
+              {
+                "order": 3,
+                "nodeId": "meidongfang",
+                "timeSlot": "11:45–12:50",
+                "duration": "65分",
+                "note": "美東芳牛肉麵（有暖氣；不吃牛者改往清心）",
+                "indoorAltNote": "室內暖氣"
+              },
+              {
+                "order": 4,
+                "nodeId": "erkan_almond_tea",
+                "timeSlot": "13:15–14:30",
+                "duration": "75分",
+                "note": "二崁聚落古厝內喝熱杏仁茶躲風",
+                "indoorAltNote": "古厝室內避風"
+              },
+              {
+                "order": 5,
+                "nodeId": "chuichui_pier",
+                "timeSlot": "15:10–17:00",
+                "duration": "110分",
+                "note": "吹吹風精品咖啡館碼頭館喝咖啡避風（週日營業）",
+                "indoorAltNote": "全室內咖啡廳"
+              },
+              {
+                "order": 6,
+                "nodeId": "ahua_seafood",
+                "timeSlot": "18:00–19:30",
+                "duration": "90分",
+                "note": "阿華漁村無菜單海鮮（週日營業，LINE @733bhsme）",
+                "indoorAltNote": "全室內用餐"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.568375%2C119.567266&destination=23.565106%2C119.567122&waypoints=23.650069%2C119.604386%7C23.648444%2C119.599167%7C23.60488%2C119.51895%7C23.5624%2C119.5685&travelmode=driving"
+          },
+          {
+            "dayNum": 4,
+            "date": "2027-02-01",
+            "weekdayZh": "一",
+            "title": "Day 4｜全室內博物館避風 → 室內海鮮午餐 → 15:10 返嘉義",
+            "summary": "強風雨天完全不走戶外老街，上午看室內展館＋三號港補買伴手禮，14:00 準時還車返嘉義。",
+            "driveMinutesEst": 25,
+            "stops": [
+              {
+                "order": 1,
+                "nodeId": "duxing_10",
+                "timeSlot": "08:45–09:45",
+                "duration": "60分",
+                "note": "篤行十村張雨生／潘安邦室內紀念館避風（08:00–12:00）",
+                "indoorAltNote": "全室內老宅展館"
+              },
+              {
+                "order": 2,
+                "nodeId": "living_museum",
+                "timeSlot": "10:00–11:45",
+                "duration": "105分",
+                "note": "澎湖生活博物館（09:00–17:00，避開週三休）看澎湖人文地景展",
+                "indoorAltNote": "全室內空調展館"
+              },
+              {
+                "order": 3,
+                "nodeId": "laifu_seafood",
+                "timeSlot": "12:00–13:10",
+                "duration": "70分",
+                "note": "來福海鮮餐廳暖胃午餐（11:00–13:30，全年無休）",
+                "indoorAltNote": "全室內合菜"
+              },
+              {
+                "order": 4,
+                "nodeId": "pier3",
+                "timeSlot": "13:15–13:45",
+                "duration": "30分",
+                "note": "Pier3 三號港最後補買免稅品／乾燥伴手禮",
+                "indoorAltNote": "全室內商場"
+              },
+              {
+                "order": 5,
+                "nodeId": "mzg_airport",
+                "timeSlot": "14:00–15:10",
+                "duration": "70分",
+                "note": "14:00 機場旁還車，15:10 B7-8662 返嘉義",
+                "indoorAltNote": "航廈室內候機"
+              }
+            ],
+            "multiStopGmapsUrl": "https://www.google.com/maps/dir/?api=1&origin=23.56362%2C119.560835&destination=23.568788%2C119.629009&waypoints=23.56717%2C119.57954%7C23.57%2C119.569485%7C23.567111%2C119.572237&travelmode=driving"
+          }
+        ]
+      }
     }
   },
   "v16Highlights": {

@@ -2282,7 +2282,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     <!-- PANEL 1: OVERVIEW & LIVE CALCULATOR -->
     <section id="panel-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview">
       <div class="alert-box">
-        <strong>冬季澎湖規劃紅線已鎖定：</strong>① 每年 10 月中～3 月底<strong>嘉義布袋港客輪全面停航</strong>，全案採<strong>嘉義機場（CYI）立榮航空直飛（16:25 去 / 15:10 回）</strong>，台中（RMQ）/ 高雄（KHH）作 4–6 人餘位備援；② 避開 <code>02/03–02/11</code> 春節管制期並錯開屏東海生館候選梯次；③ 寒假東北季風強（體感 10–13°C），島內<strong>優先推薦租汽車</strong>保暖（試算與投票亦提供機車選項，點選可見完整冬風安全與行李限制說明）。
+        <strong>冬季澎湖規劃紅線已鎖定：</strong>① 每年 10 月中～3 月底<strong>嘉義布袋港客輪全面停航</strong>，全案採<strong>嘉義機場（CYI）立榮航空直飛（16:25 去 / 15:10 回）</strong>，台中（RMQ）/ 高雄（KHH）作 4–6 人餘位備援；② 避開 <code>02/03–02/11</code> 春節管制期（不用錯開海生館，1 月底 <code>01/26–02/01</code> 黃金梯次全面開放）；③ 寒假東北季風強（體感 10–13°C），島內<strong>優先推薦租汽車</strong>保暖（試算與投票亦提供機車選項，點選可見完整冬風安全與行李限制說明）。
       </div>
 
       <article class="card" id="calc-card">
@@ -2877,7 +2877,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       document.getElementById('tide-window-summary').innerHTML =
         '<strong>' + w.label + '（' + (dur === '3d2n' ? w.spanText3d2n : w.spanText4d3n) + '）</strong><br>' +
         '訂位狀態：' + w.bookingStatus + '｜奎壁山最佳時段：<strong>' + w.bestKuibishanDay + '</strong><br>' +
-        '<span style="color:var(--ink-muted)">海生館撞期檢核：' + w.kentingConflict + '</span>';
+        '<span style="color:var(--ink-muted)">檔期與公休提醒：' + w.kentingConflict + '</span>';
 
       var tBody = document.getElementById('tide-table-body');
       tBody.innerHTML = dates.map(function (dIso, idx) {{
