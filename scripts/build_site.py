@@ -1941,10 +1941,23 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
                 f'<span>{html.escape(opt["label"])}</span>'
                 f'</label>'
             )
+        scooter_warn = ""
+        if q["id"] == "q_party":
+            scooter_warn = (
+                '<div id="vote-scooter-warning" class="alert-box alert-danger" style="margin:10px 0 0" hidden>'
+                '<strong>⚠️ 選擇「改租機車」前請先確認這 4 件事：</strong>'
+                '<ul style="margin:6px 0 0;padding-left:20px">'
+                '<li><strong>強側風風險：</strong>1–2 月東北季風常態 4–6 級、陣風 7–9 級，騎經<strong>跨海大橋、白沙海堤、西嶼、風櫃洞</strong>側風極強，雙載易飄移。</li>'
+                '<li><strong>風寒體感僅 10–12°C：</strong>馬公→西嶼單程 45–50 分鐘，寒風吹拂手腳易凍僵，遇冷雨也無法像汽車直接進暖氣車內。</li>'
+                '<li><strong>行李無處載＋5 人須 1 人獨騎：</strong>4–6 人冬衣行李箱無法用機車載，機場往返＆退房後必須另找民宿接駁寄放；5 人團第 3 台機車須有 1 人單獨騎乘。</li>'
+                '<li><strong>整趟其實沒省多少：</strong>雙載 2–3 台每人整趟約 NT$400–600，只比租汽車（約 NT$988–1,008/人）省約 <strong>NT$450–600</strong>；僅建議「只待馬公市區＋湖西近郊」時考慮。</li>'
+                '</ul></div>'
+            )
         block_html = (
             f'<fieldset class="vote-q" data-qid="{q_id}">'
             f'<legend>{html.escape(q["title"])}</legend>'
             f'<div class="vote-opts">{"".join(opts_html)}</div>'
+            f'{scooter_warn}'
             f'</fieldset>'
         )
         if q["id"] in CORE_QIDS:
@@ -2269,7 +2282,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     <!-- PANEL 1: OVERVIEW & LIVE CALCULATOR -->
     <section id="panel-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview">
       <div class="alert-box">
-        <strong>冬季澎湖規劃紅線已鎖定：</strong>① 每年 10 月中～3 月底<strong>嘉義布袋港客輪全面停航</strong>，全案採<strong>嘉義機場（CYI）立榮航空直飛（16:25 去 / 15:10 回）</strong>，台中（RMQ）/ 高雄（KHH）作 4–6 人餘位備援；② 避開 <code>02/03–02/11</code> 春節管制期並錯開屏東海生館候選梯次；③ 寒假東北季風強（體感 10–13°C），島內一律<strong>租汽車</strong>保暖。
+        <strong>冬季澎湖規劃紅線已鎖定：</strong>① 每年 10 月中～3 月底<strong>嘉義布袋港客輪全面停航</strong>，全案採<strong>嘉義機場（CYI）立榮航空直飛（16:25 去 / 15:10 回）</strong>，台中（RMQ）/ 高雄（KHH）作 4–6 人餘位備援；② 避開 <code>02/03–02/11</code> 春節管制期並錯開屏東海生館候選梯次；③ 寒假東北季風強（體感 10–13°C），島內<strong>優先推薦租汽車</strong>保暖（試算與投票亦提供機車選項，點選可見完整冬風安全與行李限制說明）。
       </div>
 
       <article class="card" id="calc-card">
@@ -2732,7 +2745,10 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       var cSel = document.getElementById('calc-car-select');
       DATA.carConfigs.forEach(function (c) {{
         var o = document.createElement('option');
-        o.value = c.id; o.textContent = c.shortLabel + '（' + fmtNtd(c.dailyRate) + '/日）';
+        o.value = c.id;
+        o.textContent = c.isScooter
+          ? (c.name + '（' + fmtNtd(c.dailyRatePerScooter || c.dailyRate) + '/日/台）')
+          : (c.shortLabel + '（' + fmtNtd(c.dailyRate) + '/日）');
         cSel.appendChild(o);
       }});
       var sSel = document.getElementById('calc-stay-select');
@@ -2766,8 +2782,41 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       document.getElementById('calc-car-select').value = car.id;
       document.getElementById('calc-stay-select').value = stay.id;
 
+      var nights = dur === '3d2n' ? 2 : 3;
+      var calDays = dur === '3d2n' ? 3 : 4;
+      var carDays = flight.carDaysByDuration[dur];
+      var flightPer = flight.roundTripFare;
+      var isScooter = Boolean(car.isScooter);
+      var scooterCount = isScooter ? Math.ceil(sz / 2) : 0;
+      var mainlandCars = isScooter ? (sz <= 4 ? 1 : 2) : car.mainlandCars;
+      var mainlandTotal = mainlandCars * (calDays * flight.mainlandParkingPerCarPerDay + flight.mainlandFuelPerCar);
+      var mainlandPer = mainlandTotal / sz;
+      var phCarTotal = isScooter
+        ? scooterCount * (carDays * (car.dailyRatePerScooter || car.dailyRate) + ((car.fuelPerScooterByCarDays && car.fuelPerScooterByCarDays[String(carDays)]) || 100))
+        : (carDays * car.dailyRate + (car.fuelByCarDays[String(carDays)] || 500));
+      var phCarPer = phCarTotal / sz;
+      var stayTotal = stay.nightlyTotalBySize[String(sz)] * nights;
+      var stayPer = stayTotal / sz;
+      var diningPer = DATA.meta.diningTotalByDuration[dur];
+      var totalPer = Math.round(flightPer + mainlandPer + phCarPer + stayPer + diningPer);
+      var groupTotal = totalPer * sz;
+
       var warnBox = document.getElementById('calc-car-warning');
-      if (car.fitSizes.indexOf(sz) === -1) {{
+      if (isScooter) {{
+        var recCarId = sz <= 4 ? 'c1_suv4' : 'c2_mpv9';
+        var recCar = DATA.carConfigs.find(function (x) {{ return x.id === recCarId; }}) || DATA.carConfigs[0];
+        var recCarTotal = carDays * recCar.dailyRate + (recCar.fuelByCarDays[String(carDays)] || 500);
+        var savePer = Math.round((recCarTotal - phCarTotal) / sz);
+        warnBox.hidden = false;
+        warnBox.innerHTML =
+          '<strong>⚠️ 冬季租機車必讀（為何不建議跑全島？）：</strong>' +
+          '<ul style="margin:6px 0 0;padding-left:20px">' +
+          '<li><strong>強側風危險：</strong>1–2 月東北季風常態 4–6 級、陣風 7–9 級，騎過<strong>跨海大橋、白沙海堤、西嶼、風櫃洞</strong>側風極強，雙載車身易飄移。</li>' +
+          '<li><strong>風寒體感僅 10–12°C：</strong>馬公→西嶼單程 45–50 分鐘手腳易凍僵，遇冷雨也無法在車內開暖氣避寒。</li>' +
+          '<li><strong>行李無處載：</strong>' + sz + ' 人冬季厚衣行李箱無法用機車載（須另安排民宿機場接駁＋退房寄放' + (sz === 5 ? '；且 5 人須有 1 人獨騎第 3 台' : '') + '）。</li>' +
+          '<li><strong>整趟其實沒省多少：</strong>目前 ' + sz + ' 人租 ' + scooterCount + ' 台機車每人約 <strong>' + fmtNtd(Math.round(phCarPer)) + '</strong>，只比「' + escapeUi(recCar.shortLabel) + '」<strong>每人省約 ' + fmtNtd(savePer) + '</strong>，僅建議「只待馬公市區＋湖西近郊」時考慮。</li>' +
+          '</ul>';
+      }} else if (car.fitSizes.indexOf(sz) === -1) {{
         warnBox.hidden = false;
         warnBox.textContent = sz >= 5
           ? '⚠️ 5–6 人同行無法擠進 1 台 5 人座車（且 7 人座 Sienta 滿載無行李箱空間），請切換為「1 台 9 人座商旅」或「2 台 5 人座雙車」。'
@@ -2775,20 +2824,6 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       }} else {{
         warnBox.hidden = true;
       }}
-
-      var nights = dur === '3d2n' ? 2 : 3;
-      var calDays = dur === '3d2n' ? 3 : 4;
-      var carDays = flight.carDaysByDuration[dur];
-      var flightPer = flight.roundTripFare;
-      var mainlandTotal = car.mainlandCars * (calDays * flight.mainlandParkingPerCarPerDay + flight.mainlandFuelPerCar);
-      var mainlandPer = mainlandTotal / sz;
-      var phCarTotal = carDays * car.dailyRate + (car.fuelByCarDays[String(carDays)] || 500);
-      var phCarPer = phCarTotal / sz;
-      var stayTotal = stay.nightlyTotalBySize[String(sz)] * nights;
-      var stayPer = stayTotal / sz;
-      var diningPer = DATA.meta.diningTotalByDuration[dur];
-      var totalPer = Math.round(flightPer + mainlandPer + phCarPer + stayPer + diningPer);
-      var groupTotal = totalPer * sz;
 
       document.getElementById('calc-summary-tag').textContent =
         sz + ' 人團 × ' + (dur === '3d2n' ? '3天2夜（' + nights + '晚）' : '4天3夜（' + nights + '晚）') + ' × ' + flight.shortLabel;
@@ -2798,8 +2833,12 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
 
       var rows = [
         ['機票來回（' + flight.shortLabel + '）', flight.outbound + ' / ' + flight.inbound, fmtNtd(flightPer)],
-        ['台灣本島車資＋機場停車', car.mainlandCars + ' 車共 ' + calDays + ' 日停車＋虎尾嘉義油資 ' + fmtNtd(mainlandTotal), fmtNtd(Math.round(mainlandPer))],
-        ['澎湖租汽車＋油資', car.shortLabel + '（計 ' + carDays + ' 日）合計 ' + fmtNtd(phCarTotal), fmtNtd(Math.round(phCarPer))],
+        ['台灣本島車資＋機場停車', mainlandCars + ' 車共 ' + calDays + ' 日停車＋虎尾嘉義油資 ' + fmtNtd(mainlandTotal), fmtNtd(Math.round(mainlandPer))],
+        [isScooter ? '澎湖租機車＋油資（⚠️ 冬季慎選）' : '澎湖租汽車＋油資',
+          isScooter
+            ? (scooterCount + ' 台 125cc（計 ' + carDays + ' 日，另須處理行李接駁）合計 ' + fmtNtd(phCarTotal))
+            : (car.shortLabel + '（計 ' + carDays + ' 日）合計 ' + fmtNtd(phCarTotal)),
+          fmtNtd(Math.round(phCarPer))],
         ['住宿（' + stay.name + '）', stay.roomConfigBySize[String(sz)] + ' × ' + nights + ' 晚 = ' + fmtNtd(stayTotal), fmtNtd(Math.round(stayPer))],
         ['澎湖餐飲咖啡＆小吃抓估', dur === '3d2n' ? '3天2夜美食＋咖啡抓估' : '4天3夜美食＋咖啡抓估', fmtNtd(diningPer)]
       ];
@@ -2975,6 +3014,10 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       if (optBadge) {{
         optBadge.textContent = optCount > 0 ? '已填 ' + optCount + ' 題' : '選填';
         optBadge.classList.toggle('has-picks', optCount > 0);
+      }}
+      var vScooterWarn = document.getElementById('vote-scooter-warning');
+      if (vScooterWarn) {{
+        vScooterWarn.hidden = !(v.votes && v.votes.q_party === 'scooter_budget');
       }}
     }}
 
