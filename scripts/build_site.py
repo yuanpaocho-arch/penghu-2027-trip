@@ -1022,6 +1022,653 @@ SYNC_JS_BLOCK = r"""(function (global) {
 })(typeof window !== 'undefined' ? window : globalThis);
 """
 
+V17_CSS_BLOCK = r"""
+    .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+    .stay-card.is-top3 { border-color: #99F6E4; background: linear-gradient(180deg, #FFFFFF 0%, #F7FCFB 100%); }
+    .badge-top3 { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .stay-tagline { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--teal); }
+    .stay-v16-box {
+      background: var(--surface-alt); border-radius: 10px; padding: 9px 11px;
+      font-size: 12.8px; color: var(--ink); line-height: 1.5; display: grid; gap: 4px;
+    }
+    .stay-v16-box strong { color: var(--slate); }
+    .v16-details { padding: 14px 18px; }
+    .v16-details > summary {
+      list-style: none; display: flex; align-items: center; gap: 10px;
+      font-size: 1.06rem; font-weight: 800; color: var(--ink); min-height: 44px; cursor: pointer;
+    }
+    .v16-details > summary::-webkit-details-marker { display: none; }
+    .v16-details > summary::before {
+      content: "▸"; display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 999px; background: var(--teal-soft); color: var(--teal);
+      font-size: 14px; flex-shrink: 0; transition: transform 0.2s ease;
+    }
+    .v16-details[open] > summary::before { transform: rotate(90deg); }
+    .v16-details-body { padding-top: 12px; border-top: 1px solid var(--border); margin-top: 10px; display: grid; gap: 12px; }
+    .v16-mini-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      background: #fff; display: grid; gap: 5px; font-size: 13.5px;
+    }
+    .v16-mini-card h3 { margin: 0; font-size: 1rem; color: var(--slate); }
+    .v16-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .v16-chip {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600;
+    }
+    .route-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .weather-toggle {
+      display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px;
+      background: var(--surface-alt); border-radius: 12px; border: 1px solid var(--border);
+    }
+    .weather-btn {
+      min-height: 44px; padding: 8px 14px; border-radius: 9px; border: 0;
+      background: transparent; color: var(--ink); font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .weather-btn.active[data-weather-mode="sunny"] { background: #D97706; color: #fff; }
+    .weather-btn.active[data-weather-mode="windy"] { background: #1E293B; color: #fff; }
+    .day-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .day-pill {
+      min-height: 44px; padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .day-pill.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .zone-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12.5px; align-items: center; }
+    .zone-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      border-radius: 999px; font-weight: 700; border: 1px solid rgba(24,34,48,0.1);
+    }
+    .zone-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .route-map-stage {
+      position: relative; isolation: isolate; z-index: 1;
+      width: 100%; height: clamp(360px, 56vh, 520px);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      background: #E0F2FE;
+    }
+    #route-leaflet-map { width: 100%; height: 100%; }
+    .svg-map-wrap {
+      width: 100%; height: 100%; position: relative; display: flex;
+      align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #E0F2FE 0%, #ECFEFF 100%);
+    }
+    .svg-map-wrap[hidden], #route-leaflet-map[hidden] { display: none; }
+    .route-svg { width: 100%; height: 100%; display: block; touch-action: manipulation; }
+    .svg-stop-btn { cursor: pointer; }
+    .svg-popup-card {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 20;
+      background: rgba(255,255,255,0.97); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(15,23,42,0.16);
+      font-size: 13.5px; max-height: 55%; overflow-y: auto;
+    }
+    .svg-popup-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+    .svg-popup-close {
+      min-width: 36px; min-height: 36px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .leaflet-div-pin { background: transparent; border: 0; }
+    .map-pin-badge {
+      width: 28px; height: 28px; border-radius: 999px; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.35);
+    }
+    .map-pin-hub {
+      padding: 2px 7px; border-radius: 999px; background: #1E293B; color: #fff;
+      font-size: 11px; font-weight: 700; border: 2px solid #fff; white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.3); display: inline-flex; align-items: center; gap: 3px;
+    }
+    .map-pin-hub-sm {
+      width: 24px; height: 24px; border-radius: 999px; background: #334155; color: #fff;
+      font-size: 12px; font-weight: 700; border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.3); display: flex; align-items: center; justify-content: center;
+    }
+    .map-day-bar {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .timeline-day-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 6px;
+    }
+    .stop-list { display: grid; gap: 8px; margin-top: 10px; }
+    .stop-item {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: space-between;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+    }
+    .stop-main { display: flex; gap: 10px; align-items: flex-start; flex: 1; min-width: min(100%, 220px); }
+    .stop-num-badge {
+      width: 28px; height: 28px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .stop-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .mini-btn {
+      min-height: 38px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--ink); text-decoration: none;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .sticky-nav { z-index: 100; }
+    a, button, summary, input, select { outline-offset: 2px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #D97706;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    @media (prefers-reduced-motion: reduce) {
+      .v16-details > summary::before { transition: none; }
+    }
+    @media (max-width: 640px) {
+      .v16-details { padding: 12px 14px; }
+      .route-map-stage { height: 360px; }
+      .weather-toggle { width: 100%; }
+      .weather-btn { flex: 1; text-align: center; padding: 8px 8px; font-size: 13px; }
+    }
+"""
+
+ROUTE_MAP_JS_BLOCK = r"""(function (global) {
+  'use strict';
+
+  var CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫'];
+  var WEEKDAY_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+  var SVG_W = 680;
+  var SVG_H = 540;
+  var COS_LAT = Math.cos(23.59 * Math.PI / 180);
+  var FULL_BOUNDS = { minLat: 23.504, maxLat: 23.682, minLng: 119.462, maxLng: 119.702 };
+
+  function hasReducedMotion() {
+    try {
+      return Boolean(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) { return false; }
+  }
+
+  function escapeHtml(s) {
+    return String(s === null || typeof s === 'undefined' ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function numLabel(n) {
+    return (n >= 1 && n <= CIRCLED_NUMS.length) ? CIRCLED_NUMS[n - 1] : String(n);
+  }
+
+  function projectFull(lat, lng) {
+    var pad = 26;
+    var spanLng = (FULL_BOUNDS.maxLng - FULL_BOUNDS.minLng) * COS_LAT;
+    var spanLat = FULL_BOUNDS.maxLat - FULL_BOUNDS.minLat;
+    var scale = Math.min((SVG_W - pad * 2) / spanLng, (SVG_H - pad * 2) / spanLat);
+    var drawW = spanLng * scale;
+    var drawH = spanLat * scale;
+    var ox = (SVG_W - drawW) / 2;
+    var oy = (SVG_H - drawH) / 2;
+    var x = ox + (lng - FULL_BOUNDS.minLng) * COS_LAT * scale;
+    var y = oy + (FULL_BOUNDS.maxLat - lat) * scale;
+    return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+  }
+
+  function createRouteMapController(opts) {
+    var routeData = opts.routeData;
+    var canonicalData = opts.canonicalData;
+    var leafletEl = document.getElementById('route-leaflet-map');
+    var svgWrapEl = document.getElementById('route-svg-map');
+    var enginePillEl = document.getElementById('map-engine-pill');
+    var engineToggleBtn = document.getElementById('map-engine-toggle-btn');
+    var dayBarEl = document.getElementById('map-day-action-bar');
+
+    var leafletMap = null;
+    var leafletLayer = null;
+    var markerByKey = {};
+    var tileLoadedCount = 0;
+    var tileErrorCount = 0;
+    var forceSvgFallback = false;
+    var preferSvg = false;
+    var lastOpts = null;
+
+    function isLeafletAvailable() {
+      return !forceSvgFallback && !preferSvg && typeof global.L !== 'undefined' && typeof global.L.map === 'function';
+    }
+
+    function getZoneColor(zone) {
+      var zc = routeData.zoneColors || {};
+      return (zc[zone] && zc[zone].color) ? zc[zone].color : '#475569';
+    }
+
+    function getZoneLabel(zone) {
+      var zc = routeData.zoneColors || {};
+      return (zc[zone] && zc[zone].label) ? zc[zone].label : '澎湖據點';
+    }
+
+    function getClosedWarning(node, activeDates) {
+      var closed = Array.isArray(node.closedDays) ? node.closedDays : [];
+      var hits = [];
+      (activeDates || []).forEach(function (dIso) {
+        var t = canonicalData.tides && canonicalData.tides[dIso];
+        if (t && closed.indexOf(t.weekday) !== -1) {
+          hits.push(dIso.slice(5) + '(週' + t.weekdayZh + ')');
+        }
+      });
+      var msgs = [];
+      if (hits.length) {
+        msgs.push('⚠️ 本梯次撞公休：' + hits.join('、'));
+      } else if (closed.length) {
+        msgs.push('固定公休：週' + closed.map(function (wd) { return WEEKDAY_ZH[wd]; }).join('、'));
+      }
+      if (node.id === 'qingxin_seafood') {
+        msgs.push('⚠️ 週一～五僅供午餐（11:00–14:00），只收現金');
+      }
+      return { isHit: hits.length > 0, text: msgs.join(' ｜ ') };
+    }
+
+    function buildPopupHtml(node, stopInfo, activeDates) {
+      var zColor = getZoneColor(node.zone);
+      var warn = getClosedWarning(node, activeDates);
+      var warnHtml = warn.text
+        ? '<div style="margin-top:6px;padding:5px 8px;border-radius:6px;font-size:12px;font-weight:700;' +
+          (warn.isHit ? 'background:#FFE4E6;color:#BE123C;' : 'background:#FEF3C7;color:#92400E;') + '">' +
+          escapeHtml(warn.text) + '</div>'
+        : '';
+      var timeLine = stopInfo
+        ? '<div style="font-size:12.5px;font-weight:700;color:#0F766E;margin-top:3px">Day ' +
+          stopInfo.dayNum + ' ' + numLabel(stopInfo.order) + ' ｜ ' + escapeHtml(stopInfo.timeSlot) +
+          '（' + escapeHtml(stopInfo.duration) + '）</div>'
+        : '';
+      var tipLine = stopInfo && stopInfo.note ? stopInfo.note : (node.tip || '');
+      return '<div style="min-width:210px;max-width:270px;line-height:1.45">' +
+        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:' + zColor + '">' +
+        escapeHtml(getZoneLabel(node.zone)) + '</span></div>' +
+        '<strong style="display:block;font-size:14px;margin-top:4px">' + escapeHtml(node.name) + '</strong>' +
+        timeLine +
+        '<div style="font-size:12px;color:#475569;margin-top:4px">🕒 ' + escapeHtml(node.winterHours || '') + '</div>' +
+        (node.parkingNote ? '<div style="font-size:12px;color:#475569;margin-top:2px">🅿️ ' + escapeHtml(node.parkingNote) + '</div>' : '') +
+        (tipLine ? '<div style="font-size:12px;color:#182230;margin-top:4px">' + escapeHtml(tipLine) + '</div>' : '') +
+        warnHtml +
+        '<div style="margin-top:8px"><a href="' + escapeHtml(node.gmapsUrl) + '" target="_blank" rel="noopener noreferrer" ' +
+        'style="display:inline-block;padding:5px 10px;border-radius:8px;background:#0F766E;color:#fff;text-decoration:none;font-size:12px;font-weight:700">📍 開啟 Google 單點地圖</a></div>' +
+        '</div>';
+    }
+
+    function ensureLeaflet() {
+      if (!isLeafletAvailable() || !leafletEl) return false;
+      if (leafletMap) return true;
+      try {
+        leafletMap = global.L.map(leafletEl, {
+          center: [23.585, 119.575],
+          zoom: 12,
+          zoomControl: true,
+          scrollWheelZoom: false
+        });
+        var tiles = global.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '&copy; OpenStreetMap'
+        });
+        tiles.on('tileload', function () { tileLoadedCount += 1; });
+        tiles.on('tileerror', function () {
+          tileErrorCount += 1;
+          if (tileLoadedCount === 0 && tileErrorCount >= 4 && !forceSvgFallback) {
+            forceSvgFallback = true;
+            if (lastOpts) render(lastOpts);
+          }
+        });
+        tiles.addTo(leafletMap);
+        leafletLayer = global.L.layerGroup().addTo(leafletMap);
+        return true;
+      } catch (e) {
+        forceSvgFallback = true;
+        return false;
+      }
+    }
+
+    function renderDayActionBar(days, activeDays, selectedDay, weatherMode) {
+      if (!dayBarEl) return;
+      var modeTag = weatherMode === 'windy' ? '💨 強風／雨天備案' : '☀️ 晴天戶外版';
+      if (selectedDay !== 'all' && activeDays.length === 1) {
+        var d = activeDays[0];
+        dayBarEl.innerHTML =
+          '<div style="flex:1;min-width:min(100%,240px)">' +
+          '<strong>' + escapeHtml(d.title) + '</strong>' +
+          '<div style="font-size:13px;color:var(--ink-muted)">' + escapeHtml(modeTag) + ' ｜ 🚗 預估車程約 ' + d.driveMinutesEst + ' 分鐘 ｜ 共 ' + d.stops.length + ' 站</div>' +
+          '</div>' +
+          '<a class="action-btn primary" href="' + escapeHtml(d.multiStopGmapsUrl) + '" target="_blank" rel="noopener noreferrer">🗺️ 一鍵開啟當日 Google Maps 多點導航</a>';
+      } else {
+        dayBarEl.innerHTML =
+          '<div style="flex:1;min-width:min(100%,220px)">' +
+          '<strong>全行程總覽（' + escapeHtml(modeTag) + '）</strong>' +
+          '<div style="font-size:13px;color:var(--ink-muted)">點選上方 Day 1–Day ' + days.length + ' 可聚焦縮放該日路線並開啟單日導航：</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px">' +
+          days.map(function (d) {
+            return '<a class="mini-btn" href="' + escapeHtml(d.multiStopGmapsUrl) + '" target="_blank" rel="noopener noreferrer">🗺️ Day ' + d.dayNum + ' 導航</a>';
+          }).join('') +
+          '</div>';
+      }
+    }
+
+    function renderLeaflet(days, activeDays, activeDates, selectedDay, focusNodeId) {
+      leafletEl.hidden = false;
+      svgWrapEl.hidden = true;
+      leafletLayer.clearLayers();
+      markerByKey = {};
+      var fitPts = [];
+
+      // Always render MZG + 3 city parkings as reference hubs
+      var activeNodeSet = {};
+      activeDays.forEach(function (d) {
+        d.stops.forEach(function (st) { activeNodeSet[st.nodeId] = true; });
+      });
+      var hubIds = ['mzg_airport', 'pkg_zhongzheng', 'pkg_county', 'pkg_wenguang'];
+      hubIds.forEach(function (hid) {
+        var node = routeData.nodes[hid];
+        if (!node) return;
+        var isMzg = hid === 'mzg_airport';
+        var icon = isMzg
+          ? global.L.divIcon({
+              className: 'leaflet-div-pin',
+              html: '<div class="map-pin-hub" title="' + escapeHtml(node.name) + '">✈️ MZG</div>',
+              iconSize: [68, 22],
+              iconAnchor: activeNodeSet[hid] ? [34, 34] : [34, 11]
+            })
+          : global.L.divIcon({
+              className: 'leaflet-div-pin',
+              html: '<div class="map-pin-hub-sm" title="' + escapeHtml(node.name) + '">🅿️</div>',
+              iconSize: [24, 24],
+              iconAnchor: [12, 12]
+            });
+        var m = global.L.marker([node.lat, node.lng], { icon: icon, zIndexOffset: isMzg ? 250 : 80 });
+        m.bindPopup(buildPopupHtml(node, null, activeDates));
+        m.addTo(leafletLayer);
+        markerByKey['hub:' + hid] = m;
+        if (selectedDay === 'all') fitPts.push([node.lat, node.lng]);
+      });
+
+      // Draw day polylines & numbered stops
+      activeDays.forEach(function (day) {
+        var latlngs = [];
+        day.stops.forEach(function (st) {
+          var node = routeData.nodes[st.nodeId];
+          if (!node) return;
+          latlngs.push([node.lat, node.lng]);
+          fitPts.push([node.lat, node.lng]);
+        });
+        if (latlngs.length >= 2) {
+          var firstZone = routeData.nodes[day.stops[0].nodeId] ? routeData.nodes[day.stops[0].nodeId].zone : 'A';
+          var lineColor = getZoneColor(firstZone);
+          global.L.polyline(latlngs, {
+            color: lineColor,
+            weight: selectedDay === 'all' ? 3.5 : 5,
+            opacity: 0.85,
+            dashArray: selectedDay === 'all' ? '6 6' : null
+          }).addTo(leafletLayer);
+        }
+        day.stops.forEach(function (st) {
+          var node = routeData.nodes[st.nodeId];
+          if (!node) return;
+          var color = getZoneColor(node.zone);
+          var badgeHtml = '<div class="map-pin-badge" style="background:' + color + '">' + escapeHtml(numLabel(st.order)) + '</div>';
+          var icon = global.L.divIcon({
+            className: 'leaflet-div-pin',
+            html: badgeHtml,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+          });
+          var m = global.L.marker([node.lat, node.lng], { icon: icon, zIndexOffset: 300 + st.order });
+          var stopInfo = { dayNum: day.dayNum, order: st.order, timeSlot: st.timeSlot, duration: st.duration, note: st.note };
+          m.bindPopup(buildPopupHtml(node, stopInfo, [day.date]));
+          m.addTo(leafletLayer);
+          markerByKey['d' + day.dayNum + ':' + node.id] = m;
+          markerByKey[node.id] = m;
+        });
+      });
+
+      if (fitPts.length) {
+        try {
+          leafletMap.fitBounds(fitPts, { padding: [36, 36], maxZoom: 15, animate: !hasReducedMotion() });
+        } catch (e) {}
+      }
+      if (focusNodeId) {
+        var key = (selectedDay !== 'all' ? 'd' + selectedDay + ':' + focusNodeId : focusNodeId);
+        var targetM = markerByKey[key] || markerByKey[focusNodeId] || markerByKey['hub:' + focusNodeId];
+        if (targetM) {
+          try {
+            leafletMap.setView(targetM.getLatLng(), 15, { animate: !hasReducedMotion() });
+            targetM.openPopup();
+          } catch (e) {}
+        }
+      }
+    }
+
+    function renderSvgFallback(days, activeDays, activeDates, selectedDay, focusNodeId) {
+      leafletEl.hidden = true;
+      svgWrapEl.hidden = false;
+
+      var zoomPts = [];
+      activeDays.forEach(function (day) {
+        day.stops.forEach(function (st) {
+          var n = routeData.nodes[st.nodeId];
+          if (n) zoomPts.push(projectFull(n.lat, n.lng));
+        });
+      });
+      var vbX = 0, vbY = 0, vbW = SVG_W, vbH = SVG_H;
+      if (selectedDay !== 'all' && zoomPts.length >= 1) {
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        zoomPts.forEach(function (p) {
+          if (p[0] < minX) minX = p[0];
+          if (p[0] > maxX) maxX = p[0];
+          if (p[1] < minY) minY = p[1];
+          if (p[1] > maxY) maxY = p[1];
+        });
+        var pad = 55;
+        minX -= pad; maxX += pad; minY -= pad; maxY += pad;
+        var w = Math.max(220, maxX - minX);
+        var h = Math.max(180, maxY - minY);
+        var targetRatio = SVG_W / SVG_H;
+        if (w / h > targetRatio) h = w / targetRatio;
+        else w = h * targetRatio;
+        var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+        vbX = Math.max(0, Math.min(SVG_W - w, cx - w / 2));
+        vbY = Math.max(0, Math.min(SVG_H - h, cy - h / 2));
+        vbW = Math.min(SVG_W, w);
+        vbH = Math.min(SVG_H, h);
+      }
+      var zFactor = vbW / SVG_W;
+      var rStop = Math.max(6.5, 11.5 * zFactor);
+      var fontStop = Math.max(5.5, 9.5 * zFactor);
+      var strokeLine = Math.max(1.8, 3.2 * zFactor);
+
+      var svgParts = [
+        '<svg class="route-svg" viewBox="' + vbX.toFixed(1) + ' ' + vbY.toFixed(1) + ' ' + vbW.toFixed(1) + ' ' + vbH.toFixed(1) + '" role="img" aria-label="澎湖冬日慢旅互動向量路線地圖">',
+        '<defs><linearGradient id="phSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#CCFBF1"/></linearGradient></defs>',
+        '<rect x="0" y="0" width="' + SVG_W + '" height="' + SVG_H + '" fill="url(#phSea)"/>'
+      ];
+
+      // Coastline polygons
+      var outline = routeData.penghuOutline || {};
+      Object.keys(outline).forEach(function (islandKey) {
+        var pts = (outline[islandKey] || []).map(function (ll) {
+          var p = projectFull(ll[0], ll[1]);
+          return p[0] + ',' + p[1];
+        }).join(' ');
+        if (pts) {
+          svgParts.push('<polygon points="' + pts + '" fill="#FAF7F2" stroke="#94A3B8" stroke-width="' + (1.4 * zFactor).toFixed(2) + '" stroke-linejoin="round"/>');
+        }
+      });
+
+      // Region watermarks
+      var labels = [
+        [23.605, 119.515, '西嶼'],
+        [23.655, 119.585, '白沙'],
+        [23.585, 119.655, '湖西'],
+        [23.562, 119.567, '馬公'],
+        [23.522, 119.582, '南環']
+      ];
+      labels.forEach(function (lb) {
+        var lp = projectFull(lb[0], lb[1]);
+        svgParts.push('<text x="' + lp[0] + '" y="' + lp[1] + '" font-size="' + (11 * zFactor).toFixed(1) + '" font-weight="700" fill="#64748B" text-anchor="middle" opacity="0.65">' + lb[2] + '</text>');
+      });
+
+      // Polylines
+      activeDays.forEach(function (day) {
+        var polyPts = [];
+        day.stops.forEach(function (st) {
+          var n = routeData.nodes[st.nodeId];
+          if (n) {
+            var p = projectFull(n.lat, n.lng);
+            polyPts.push(p[0] + ',' + p[1]);
+          }
+        });
+        if (polyPts.length >= 2) {
+          var fz = routeData.nodes[day.stops[0].nodeId] ? routeData.nodes[day.stops[0].nodeId].zone : 'A';
+          svgParts.push('<polyline points="' + polyPts.join(' ') + '" fill="none" stroke="' + getZoneColor(fz) + '" stroke-width="' + strokeLine.toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round" ' + (selectedDay === 'all' ? 'stroke-dasharray="' + (5 * zFactor).toFixed(1) + ' ' + (4 * zFactor).toFixed(1) + '"' : '') + ' opacity="0.88"/>');
+        }
+      });
+
+      var popupPayloads = {};
+      var activeSvgNodeSet = {};
+      activeDays.forEach(function (d) {
+        d.stops.forEach(function (st) { activeSvgNodeSet[st.nodeId] = true; });
+      });
+      // Reference hubs
+      ['mzg_airport', 'pkg_zhongzheng', 'pkg_county', 'pkg_wenguang'].forEach(function (hid) {
+        var node = routeData.nodes[hid];
+        if (!node) return;
+        var p = projectFull(node.lat, node.lng);
+        var key = 'hub:' + hid;
+        popupPayloads[key] = buildPopupHtml(node, null, activeDates);
+        var isMzg = hid === 'mzg_airport';
+        var badge = isMzg ? '✈️ MZG' : '🅿️';
+        var bw = (isMzg ? 46 : 20) * zFactor;
+        var bh = 18 * zFactor;
+        var py = (isMzg && activeSvgNodeSet[hid]) ? (p[1] - 20 * zFactor) : p[1];
+        if (isMzg && activeSvgNodeSet[hid]) {
+          svgParts.push('<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[0] + '" y2="' + py.toFixed(1) + '" stroke="#1E293B" stroke-width="' + (1.2 * zFactor).toFixed(2) + '"/>');
+        }
+        svgParts.push(
+          '<g class="svg-stop-btn" tabindex="0" role="button" aria-label="' + escapeHtml(node.name) + '" data-svg-pin="' + escapeHtml(key) + '">' +
+          '<rect x="' + (p[0] - bw / 2).toFixed(1) + '" y="' + (py - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="' + (bh / 2).toFixed(1) + '" fill="#1E293B" stroke="#FFFFFF" stroke-width="' + (1.4 * zFactor).toFixed(2) + '"/>' +
+          '<text x="' + p[0] + '" y="' + (py + 3.2 * zFactor).toFixed(1) + '" font-size="' + (9.2 * zFactor).toFixed(1) + '" font-weight="700" fill="#FFFFFF" text-anchor="middle">' + badge + '</text>' +
+          '</g>'
+        );
+      });
+
+      // Numbered stops
+      activeDays.forEach(function (day) {
+        day.stops.forEach(function (st) {
+          var node = routeData.nodes[st.nodeId];
+          if (!node) return;
+          var p = projectFull(node.lat, node.lng);
+          var zc = getZoneColor(node.zone);
+          var key = 'd' + day.dayNum + ':' + node.id;
+          popupPayloads[key] = buildPopupHtml(node, {
+            dayNum: day.dayNum, order: st.order, timeSlot: st.timeSlot, duration: st.duration, note: st.note
+          }, [day.date]);
+          popupPayloads[node.id] = popupPayloads[key];
+          svgParts.push(
+            '<g class="svg-stop-btn" tabindex="0" role="button" aria-label="Day ' + day.dayNum + ' ' + escapeHtml(node.name) + '" data-svg-pin="' + escapeHtml(key) + '">' +
+            '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + rStop.toFixed(1) + '" fill="' + zc + '" stroke="#FFFFFF" stroke-width="' + (2 * zFactor).toFixed(2) + '"/>' +
+            '<text x="' + p[0] + '" y="' + (p[1] + fontStop * 0.36).toFixed(1) + '" font-size="' + fontStop.toFixed(1) + '" font-weight="800" fill="#FFFFFF" text-anchor="middle">' + escapeHtml(numLabel(st.order)) + '</text>' +
+            '</g>'
+          );
+        });
+      });
+
+      svgParts.push('</svg><div id="map-svg-popup" class="svg-popup-card" hidden></div>');
+      svgWrapEl.innerHTML = svgParts.join('');
+
+      var popEl = document.getElementById('map-svg-popup');
+      function openSvgPopup(key) {
+        var html = popupPayloads[key];
+        if (!html || !popEl) return;
+        popEl.hidden = false;
+        popEl.innerHTML = '<div class="svg-popup-head"><span>點位詳情</span><button type="button" class="svg-popup-close" aria-label="關閉詳情">✕</button></div>' + html;
+        popEl.querySelector('.svg-popup-close').addEventListener('click', function () { popEl.hidden = true; });
+      }
+      svgWrapEl.querySelectorAll('[data-svg-pin]').forEach(function (el) {
+        el.addEventListener('click', function () { openSvgPopup(el.getAttribute('data-svg-pin')); });
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openSvgPopup(el.getAttribute('data-svg-pin')); }
+        });
+      });
+      if (focusNodeId) {
+        var fk = (selectedDay !== 'all' ? 'd' + selectedDay + ':' + focusNodeId : focusNodeId);
+        if (popupPayloads[fk]) openSvgPopup(fk);
+        else if (popupPayloads[focusNodeId]) openSvgPopup(focusNodeId);
+      }
+    }
+
+    function render(renderOpts) {
+      lastOpts = renderOpts;
+      var windowId = renderOpts.windowId;
+      var duration = renderOpts.duration;
+      var weatherMode = renderOpts.weatherMode || 'sunny';
+      var selectedDay = renderOpts.selectedDay || 'all';
+      var focusNodeId = renderOpts.focusNodeId || null;
+
+      var itinWin = routeData.itineraries[windowId] || routeData.itineraries.winA;
+      var days = (itinWin[duration] && itinWin[duration][weatherMode]) ? itinWin[duration][weatherMode] : [];
+      if (selectedDay !== 'all' && Number(selectedDay) > days.length) selectedDay = 'all';
+
+      var activeDays = selectedDay === 'all' ? days : days.filter(function (d) { return d.dayNum === Number(selectedDay); });
+      var activeDates = activeDays.map(function (d) { return d.date; });
+
+      var day4Btn = document.querySelector('[data-map-day="4"]');
+      if (day4Btn) day4Btn.hidden = (days.length < 4);
+      document.querySelectorAll('[data-map-day]').forEach(function (b) {
+        var isActive = b.getAttribute('data-map-day') === String(selectedDay);
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
+      });
+      document.querySelectorAll('[data-weather-mode]').forEach(function (b) {
+        var isActive = b.getAttribute('data-weather-mode') === weatherMode;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
+      });
+
+      renderDayActionBar(days, activeDays, selectedDay, weatherMode);
+
+      var hasLeafletLib = typeof global.L !== 'undefined' && typeof global.L.map === 'function';
+      if (engineToggleBtn) {
+        engineToggleBtn.hidden = !hasLeafletLib || forceSvgFallback;
+        engineToggleBtn.textContent = preferSvg ? '🗺️ 切回實景圖磚' : '🧭 切換離線向量圖';
+      }
+
+      if (ensureLeaflet()) {
+        if (enginePillEl) {
+          enginePillEl.textContent = '🌐 Leaflet 實景路線圖（離線自動降級向量圖）';
+          enginePillEl.className = 'sync-badge';
+        }
+        renderLeaflet(days, activeDays, activeDates, selectedDay, focusNodeId);
+      } else {
+        if (enginePillEl) {
+          enginePillEl.textContent = hasLeafletLib ? '🧭 離線向量路線圖模式' : '🧭 離線向量路線圖（無需網路）';
+          enginePillEl.className = 'sync-badge offline';
+        }
+        renderSvgFallback(days, activeDays, activeDates, selectedDay, focusNodeId);
+      }
+    }
+
+    function invalidateSize() {
+      if (leafletMap && isLeafletAvailable()) {
+        try {
+          leafletMap.invalidateSize();
+          if (lastOpts) render(lastOpts);
+        } catch (e) {}
+      }
+    }
+
+    function toggleEngine() {
+      preferSvg = !preferSvg;
+      if (lastOpts) render(lastOpts);
+    }
+
+    return { render: render, invalidateSize: invalidateSize, toggleEngine: toggleEngine };
+  }
+
+  global.PenghuRouteMap = { createRouteMapController: createRouteMapController };
+})(typeof window !== 'undefined' ? window : globalThis);
+"""
+
 
 def load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     path = FONT_BOLD if (bold and FONT_BOLD.is_file()) else FONT_REG
@@ -1067,7 +1714,7 @@ def generate_images(out_dir: Path, canonical: dict[str, Any]) -> None:
     draw.text((98, 84), badge_txt, font=f_badge, fill="#FAF7F2")
 
     draw.text((72, 162), "澎湖冬日慢旅決策網", font=f_title, fill="#FAF7F2")
-    draw.text((72, 258), "3天2夜 vs 4天3夜｜互動試算 × 奎壁山潮汐 × 雲端投票", font=f_sub, fill="#FDE68A")
+    draw.text((72, 258), "3天2夜 vs 4天3夜｜互動路線地圖 × 晴雨切換 × 雲端投票", font=f_sub, fill="#FDE68A")
     draw.text((72, 336), "嘉義 CYI 立榮直飛（布袋港冬季停航）｜租汽車避東北季風", font=f_meta, fill="#CBD5E1")
     draw.text((72, 382), "11 家冬日實營旅宿三賽道・週一～週日公休引擎・room=penghu2027", font=f_meta, fill="#94A3B8")
     draw.text((72, 578), canonical["meta"]["siteUrl"], font=f_meta, fill="#182230")
@@ -1192,34 +1839,90 @@ def build_static_ics(canonical: dict[str, Any], duration_id: str) -> str:
     return "\r\n".join(lines) + "\r\n"
 
 
-def render_html(canonical: dict[str, Any]) -> str:
+def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     meta = canonical["meta"]
     site_url = html.escape(meta["siteUrl"])
     endpoint = html.escape(meta["appsScriptEndpoint"])
     room = html.escape(meta["defaultRoom"])
     canonical_json = json.dumps(canonical, ensure_ascii=False).replace("</", "<\\/")
+    route_json = json.dumps(route_data, ensure_ascii=False).replace("</", "<\\/")
+
+    v16 = route_data.get("v16Highlights", {})
+    top3_map = {item["id"]: item for item in v16.get("top3Stays", [])}
 
     # Pre-render static fallback stay list & vote form HTML so even no-JS readers see complete content
     stays_static_cards = []
     for s in canonical["stays"]:
+        sid = s["id"]
+        t3 = top3_map.get(sid)
         elev = "有電梯" if s["elevator"] else "無電梯"
         p4 = round(s["nightlyTotalBySize"]["4"] / 4)
         p5 = round(s["nightlyTotalBySize"]["5"] / 5)
         p6 = round(s["nightlyTotalBySize"]["6"] / 6)
+        top3_badge = f'<span class="badge badge-top3">{html.escape(t3["badge"])}</span>' if t3 else ""
+        top3_extra = ""
+        if t3:
+            top3_extra = (
+                f'<p class="stay-tagline">{html.escape(t3["tagline"])}</p>'
+                f'<div class="stay-v16-box">'
+                f'<div><strong>🛏️ 分房床型：</strong>{html.escape(t3["bedSummary"])}</div>'
+                f'<div><strong>🔥 暖氣與設施：</strong>{html.escape(t3["heatingSummary"])}</div>'
+                f'<div><strong>📞 訂前確認：</strong>{html.escape(t3["phoneCheckTips"])}</div>'
+                f'</div>'
+            )
+        else:
+            top3_extra = (
+                f'<div class="stay-v16-box">'
+                f'<div><strong>🛏️ 建議房型：</strong>4人 {html.escape(s["roomConfigBySize"]["4"])}｜6人 {html.escape(s["roomConfigBySize"]["6"])}</div>'
+                f'<div><strong>🔥 暖氣與停車：</strong>{html.escape(s["heating"])}・{elev}・{html.escape(s["parking"])}</div>'
+                f'</div>'
+            )
+        card_cls = "stay-card is-top3" if t3 else "stay-card"
         stays_static_cards.append(
-            f'<article class="stay-card" data-track="{html.escape(s["track"])}" data-stay-id="{html.escape(s["id"])}">'
-            f'<div class="stay-head"><span class="badge badge-track">{html.escape(s["trackLabel"])}</span>'
+            f'<article class="{card_cls}" data-track="{html.escape(s["track"])}" data-stay-id="{html.escape(sid)}" data-top3="{"true" if t3 else "false"}">'
+            f'<div class="stay-head">{top3_badge}<span class="badge badge-track">{html.escape(s["trackLabel"])}</span>'
             f'<span class="badge badge-tier">{html.escape(s["tier"])}</span></div>'
             f'<h3>{html.escape(s["name"])}</h3>'
             f'<p class="stay-meta">{html.escape(s["heating"])} ・ {elev} ・ {html.escape(s["parking"])}</p>'
             f'<p class="stay-price tabular">4人 <strong>NT${p4:,}</strong> / 5人 <strong>NT${p5:,}</strong> / 6人 <strong>NT${p6:,}</strong> <small>人/晚</small></p>'
+            f'{top3_extra}'
             f'<p class="stay-note">{html.escape(s["note"])}</p>'
             f'<div class="stay-links">'
             f'<a href="{html.escape(s["mapsUrl"])}" target="_blank" rel="noopener">地圖</a>'
             f'<a href="tel:{html.escape(s["phone"])}">電話 {html.escape(s["phone"])}</a>'
-            f'<button type="button" class="btn-pick-stay" data-pick-stay="{html.escape(s["id"])}">套用至試算器</button>'
+            f'<button type="button" class="btn-pick-stay" data-pick-stay="{html.escape(sid)}">套用至試算器</button>'
             f'</div></article>'
         )
+
+    car_v = v16.get("carVendors", {})
+    car_rate_chips = "".join(
+        f'<span class="v16-chip">{html.escape(lbl)}</span>'
+        for lbl in car_v.get("ssotRates", {}).values()
+    )
+    car_vendor_cards = []
+    for v in car_v.get("vendors", []):
+        car_vendor_cards.append(
+            f'<div class="v16-mini-card">'
+            f'<h3>{html.escape(v["name"])}</h3>'
+            f'<div><strong>聯絡：</strong>{html.escape(v["phone"])}</div>'
+            f'<div><strong>冬日營業：</strong>{html.escape(v["winterHours"])}</div>'
+            f'<div><strong>5 人座 SUV：</strong>{html.escape(v["suvRate"])}</div>'
+            f'<div><strong>9 人座商旅：</strong>{html.escape(v["mpv9Rate"])}</div>'
+            f'<div><strong>CYI 17:00 接機：</strong>{html.escape(v["cyi1700Fit"])}</div>'
+            f'<div style="color:var(--teal);font-weight:700">✨ {html.escape(v["highlight"])}</div>'
+            f'</div>'
+        )
+
+    bag_v = v16.get("baggageAndSouvenirs", {})
+    bag_rules_li = "".join(f'<li>{html.escape(r)}</li>' for r in bag_v.get("packingRules", []))
+    souvenir_cards = "".join(
+        f'<div class="v16-mini-card">'
+        f'<h3>{html.escape(sv["item"])}</h3>'
+        f'<div><strong>保存期限：</strong>{html.escape(sv["shelfLife"])}</div>'
+        f'<div><strong>帶回攻略：</strong>{html.escape(sv["strategy"])}</div>'
+        f'</div>'
+        for sv in bag_v.get("souvenirStrategy", [])
+    )
 
     vote_blocks = []
     for q in canonical["voteQuestions"]:
@@ -1272,6 +1975,7 @@ def render_html(canonical: dict[str, Any]) -> str:
   <meta property="og:url" content="{site_url}" />
   <meta property="og:image" content="{site_url}og-cover.jpg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" crossorigin="" />
   <style>
     :root {{
       --bg: #FAF7F2;
@@ -1455,6 +2159,7 @@ def render_html(canonical: dict[str, Any]) -> str:
       .tab-bar {{ display: grid; grid-template-columns: 1fr 1fr; width: 100%; overflow: visible; }}
       .tab-btn {{ text-align: center; padding: 8px 6px; font-size: 13px; }}
     }}
+    {V17_CSS_BLOCK}
   </style>
 </head>
 <body>
@@ -1543,17 +2248,20 @@ def render_html(canonical: dict[str, Any]) -> str:
           </div>
         </div>
 
-        <table class="budget-table tabular">
-          <thead><tr><th>費用項目</th><th>明細說明</th><th style="text-align:right">每人金額</th></tr></thead>
-          <tbody id="calc-breakdown-body"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="budget-table tabular">
+            <thead><tr><th>費用項目</th><th>明細說明</th><th style="text-align:right">每人金額</th></tr></thead>
+            <tbody id="calc-breakdown-body"></tbody>
+          </table>
+        </div>
       </article>
 
       <article class="card">
         <h2>三大住宿賽道實查總覽（11 家冬季實營）</h2>
-        <p class="section-desc">所有旅宿皆已排除冬季停業店家；5–6 人推薦特別留意「好漫行旅包棟」客廳防風聚會或市區大金暖氣電梯旅宿。</p>
+        <p class="section-desc">所有旅宿皆已排除冬季停業店家；已整合 v1.6 Top 3 秒選（<strong>S05 好漫行旅／S01 澎澄飯店／S06 朗朗山水</strong>）與各家床型、暖氣及訂前電話檢核。</p>
         <div class="seg-row" id="stay-track-filters" style="margin-bottom:14px">
-          <button type="button" class="filter-btn active" data-track-filter="all">全部 11 家</button>
+          <button type="button" class="filter-btn active" data-track-filter="all">顯示全部 11 家</button>
+          <button type="button" class="filter-btn" data-track-filter="top3">🏆 只看 Top 3 秒選</button>
           <button type="button" class="filter-btn" data-track-filter="city">賽道 1｜馬公市區</button>
           <button type="button" class="filter-btn" data-track-filter="south">賽道 2｜山水南環＆包棟</button>
           <button type="button" class="filter-btn" data-track-filter="north">賽道 3｜湖西白沙西嶼</button>
@@ -1562,6 +2270,37 @@ def render_html(canonical: dict[str, Any]) -> str:
           {"".join(stays_static_cards)}
         </div>
       </article>
+
+      <details class="card v16-details" id="v16-car-rental-details">
+        <summary>🚗 4 家馬公機場車行比價（祥發／博明／六合／中興樂夏＋AVIS 備援・排除 7 人座 Sienta）</summary>
+        <div class="v16-details-body">
+          <div class="alert-box alert-danger" style="margin:0">
+            <strong>⚠️ 車型紅線：</strong>{html.escape(car_v.get("exclusionWarning", ""))}
+          </div>
+          <div class="alert-box" style="margin:0">
+            <strong>🛡️ 保險與冬風提醒：</strong>{html.escape(car_v.get("insuranceTip", ""))}
+          </div>
+          <div class="v16-chip-row">{car_rate_chips}</div>
+          <div class="grid-2">{"".join(car_vendor_cards)}</div>
+        </div>
+      </details>
+
+      <details class="card v16-details" id="v16-baggage-details">
+        <summary>🧳 立榮 10kg 託運＋7kg 手提＆伴手禮不超重攻略（黑糖糕 vs 干貝醬宅配）</summary>
+        <div class="v16-details-body">
+          <div class="v16-mini-card">
+            <div><strong>✈️ 執飛機型：</strong>{html.escape(bag_v.get("aircraft", ""))}</div>
+            <div><strong>🧳 免費託運：</strong>{html.escape(bag_v.get("checkedLimit", ""))}</div>
+            <div><strong>🎒 免費手提：</strong>{html.escape(bag_v.get("carryOnLimit", ""))}</div>
+            <div><strong>⚖️ 超重費率：</strong>{html.escape(bag_v.get("excessFee", ""))}</div>
+          </div>
+          <div class="alert-box" style="margin:0">
+            <strong>打包不超重守則：</strong>
+            <ul style="margin:6px 0 0;padding-left:20px">{bag_rules_li}</ul>
+          </div>
+          <div class="grid-3">{"".join(souvenir_cards)}</div>
+        </div>
+      </details>
     </section>
 
     <!-- PANEL 2: TIDES, CLOSURES & ITINERARY -->
@@ -1591,8 +2330,55 @@ def render_html(canonical: dict[str, Any]) -> str:
         </div>
       </article>
 
-      <article class="card">
-        <h2 id="itinerary-title">動態慢旅時間軸（依所選梯次潮汐自動編排）</h2>
+      <article class="card" id="route-map-card">
+        <div class="route-toolbar">
+          <div>
+            <h2 style="margin:0 0 4px">互動路線地圖＆晴雨切換</h2>
+            <p class="section-desc" style="margin:0">依所選梯次與天數繪製分區動線（<code>✈️ MZG</code>、<code>🅿️</code> 市區停車場、<code>①②③④</code> 順序站點），離線或無網路時自動切換為向量澎湖地圖。</p>
+          </div>
+          <div id="map-engine-pill" class="sync-badge offline">🧭 載入路線地圖中...</div>
+        </div>
+
+        <div class="route-toolbar">
+          <div class="weather-toggle" id="weather-mode-toggle" role="group" aria-label="晴雨行程模式切換">
+            <button type="button" class="weather-btn active" data-weather-mode="sunny" aria-pressed="true">☀️ 晴天戶外版</button>
+            <button type="button" class="weather-btn" data-weather-mode="windy" aria-pressed="false">💨 強風／雨天備案</button>
+          </div>
+          <button type="button" id="map-engine-toggle-btn" class="mini-btn" hidden>🧭 切換離線向量圖</button>
+        </div>
+
+        <div class="day-pills" id="map-day-pills" role="group" aria-label="地圖天數篩選">
+          <button type="button" class="day-pill active" data-map-day="all" aria-pressed="true">全部天數</button>
+          <button type="button" class="day-pill" data-map-day="1" aria-pressed="false">Day 1</button>
+          <button type="button" class="day-pill" data-map-day="2" aria-pressed="false">Day 2</button>
+          <button type="button" class="day-pill" data-map-day="3" aria-pressed="false">Day 3</button>
+          <button type="button" class="day-pill" data-map-day="4" aria-pressed="false" hidden>Day 4</button>
+        </div>
+
+        <div class="zone-legend" aria-label="分區圖例">
+          <span class="zone-pill" style="background:#CCFBF1;color:#0F766E"><span class="zone-dot" style="background:#0D9488"></span>A 馬公市區</span>
+          <span class="zone-pill" style="background:#FEF3C7;color:#92400E"><span class="zone-dot" style="background:#D97706"></span>B 湖西奎壁山</span>
+          <span class="zone-pill" style="background:#DBEAFE;color:#1D4ED8"><span class="zone-dot" style="background:#2563EB"></span>C 北環西嶼</span>
+          <span class="zone-pill" style="background:#FFE4E6;color:#BE123C"><span class="zone-dot" style="background:#E11D48"></span>D 南環山水</span>
+          <span class="zone-pill" style="background:#F1F5F9;color:#334155">✈️ MZG ／ 🅿️ 市區停車場</span>
+        </div>
+
+        <div class="route-map-stage">
+          <div id="route-leaflet-map" hidden></div>
+          <div id="route-svg-map" class="svg-map-wrap"></div>
+        </div>
+
+        <div id="map-day-action-bar" class="map-day-bar"></div>
+      </article>
+
+      <article class="card" id="itinerary-card">
+        <div class="route-toolbar" style="margin-bottom:8px">
+          <h2 id="itinerary-title" style="margin:0">動態慢旅時間軸（依所選梯次潮汐自動編排）</h2>
+          <div class="weather-toggle" role="group" aria-label="時間軸晴雨切換">
+            <button type="button" class="weather-btn active" data-weather-mode="sunny" aria-pressed="true">☀️ 晴天戶外版</button>
+            <button type="button" class="weather-btn" data-weather-mode="windy" aria-pressed="false">💨 強風／雨天備案</button>
+          </div>
+        </div>
         <div id="itinerary-body"></div>
       </article>
 
@@ -1695,18 +2481,24 @@ def render_html(canonical: dict[str, Any]) -> str:
   </main>
 
   <script id="canonical-data" type="application/json">{canonical_json}</script>
+  <script id="route-map-data" type="application/json">{route_json}</script>
   <script>{QR_JS_BLOCK}</script>
   <script>{SYNC_JS_BLOCK}</script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js" crossorigin=""></script>
+  <script>{ROUTE_MAP_JS_BLOCK}</script>
   <script>(function () {{
     'use strict';
     document.documentElement.classList.add('js-ready');
     var DATA = JSON.parse(document.getElementById('canonical-data').textContent);
+    var ROUTE_DATA = JSON.parse(document.getElementById('route-map-data').textContent);
+    var routeMapCtrl = window.PenghuRouteMap.createRouteMapController({{ routeData: ROUTE_DATA, canonicalData: DATA }});
     var DEFAULT_ENDPOINT = DATA.meta.appsScriptEndpoint;
     var DEFAULT_ROOM = DATA.meta.defaultRoom || 'penghu2027';
     var LOCAL_STATE_KEY = 'penghu_2027_app_state_v1';
     var VOTER_IDS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
     var DEFAULT_NAMES = {{ v1: '成員 1', v2: '成員 2', v3: '成員 3', v4: '成員 4', v5: '成員 5', v6: '成員 6' }};
     var WEEKDAY_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+    var CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫'];
 
     var app = {{
       activeTab: 'overview',
@@ -1714,7 +2506,9 @@ def render_html(canonical: dict[str, Any]) -> str:
       calc: {{ size: 4, duration: '3d2n', flightId: 'cyi', carId: 'c1_suv4', stayId: 'S03', windowId: 'winA' }},
       voters: {{}},
       checklist: {{}},
-      trackFilter: 'all'
+      trackFilter: 'all',
+      weatherMode: 'sunny',
+      mapDay: 'all'
     }};
 
     function loadLocal() {{
@@ -1885,15 +2679,23 @@ def render_html(canonical: dict[str, Any]) -> str:
       document.querySelectorAll('.stay-card').forEach(function (el) {{
         var sid = el.getAttribute('data-stay-id');
         var tr = el.getAttribute('data-track');
+        var isTop3 = el.getAttribute('data-top3') === 'true';
         el.classList.toggle('selected', sid === stay.id);
-        el.style.display = (app.trackFilter === 'all' || app.trackFilter === tr) ? '' : 'none';
+        var show = (app.trackFilter === 'all') || (app.trackFilter === 'top3' ? isTop3 : app.trackFilter === tr);
+        el.style.display = show ? '' : 'none';
       }});
       document.querySelectorAll('[data-track-filter]').forEach(function (b) {{
         b.classList.toggle('active', b.getAttribute('data-track-filter') === app.trackFilter);
       }});
     }}
 
-    function renderTidesAndClosures() {{
+    function escapeUi(s) {{
+      return String(s === null || typeof s === 'undefined' ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }}
+
+    function renderTidesAndClosures(focusNodeId) {{
       var w = DATA.windows.find(function (x) {{ return x.id === app.calc.windowId; }}) || DATA.windows[0];
       var dur = app.calc.duration;
       var dates = dur === '3d2n' ? w.dates3d2n : w.dates4d3n;
@@ -1917,33 +2719,68 @@ def render_html(canonical: dict[str, Any]) -> str:
           '<td><strong>' + t.openWindow + '</strong></td><td>' + t.cyiNote + '</td></tr>';
       }}).join('');
 
+      routeMapCtrl.render({{
+        windowId: w.id,
+        duration: dur,
+        weatherMode: app.weatherMode,
+        selectedDay: app.mapDay,
+        focusNodeId: focusNodeId || null
+      }});
+
       var itTitle = document.getElementById('itinerary-title');
       var itBody = document.getElementById('itinerary-body');
-      itTitle.textContent = (dur === '3d2n' ? '3 天 2 夜' : '4 天 3 夜') + ' 慢旅時間軸（' + (w.kuibishanPeriod === 'morning' ? '上午場分海動線' : '下午場分海動線') + '）';
+      var modeTitle = app.weatherMode === 'windy' ? '💨 強風／雨天備案動線' : '☀️ 晴天戶外動線';
+      itTitle.textContent = (dur === '3d2n' ? '3 天 2 夜' : '4 天 3 夜') + ' 慢旅時間軸（' + modeTitle + '）';
 
-      var daysHtml = [];
-      daysHtml.push('<div class="timeline-day"><h3>Day 1（' + dates[0] + ' 週' + DATA.tides[dates[0]].weekdayZh + '）｜虎尾→嘉義→飛抵馬公＆晚餐</h3>' +
-        '<p>15:00 虎尾/嘉義出發赴 CYI → 16:25 立榮 B7-8661 起飛 → 17:00 抵馬公取汽車 → 旅宿 Check-in → 市區晚餐（阿華漁村/鮮食堂/來福海鮮或包棟聚會）＋ 紫玉仙草／劉正港檸檬汁。</p></div>');
+      var itinWin = ROUTE_DATA.itineraries[w.id] || ROUTE_DATA.itineraries.winA;
+      var itinDays = (itinWin[dur] && itinWin[dur][app.weatherMode]) ? itinWin[dur][app.weatherMode] : [];
+      var zoneColors = ROUTE_DATA.zoneColors || {{}};
 
-      if (dur === '3d2n') {{
-        var d2Tide = DATA.tides[dates[1]].openWindow;
-        if (w.kuibishanPeriod === 'morning') {{
-          daysHtml.push('<div class="timeline-day"><h3>Day 2（' + dates[1] + ' 週' + DATA.tides[dates[1]].weekdayZh + '）｜奎壁山早場分海 → 林投咖啡 → 北環西嶼</h3>' +
-            '<p>08:00 文康早餐 → <strong>奎壁山摩西分海（官方開放 ' + d2Tide + '）</strong> → 及林春咖啡館（避風林海景）→ 中午跨海赴美東芳或西嶼清心飲食店 → 下午二崁杏仁茶＋大菓葉柱狀玄武岩＋跨海大橋 → 晚間回馬公海鮮餐。</p></div>');
-        }} else {{
-          daysHtml.push('<div class="timeline-day"><h3>Day 2（' + dates[1] + ' 週' + DATA.tides[dates[1]].weekdayZh + '）｜北環西嶼慢遊 → 奎壁山下午場分海</h3>' +
-            '<p>08:00 文康早餐（北新橋牛雜湯＋鐘記燒餅）→ 跨海大橋／二崁杏仁茶／大菓葉玄武岩 → 午餐清心飲食店或美東芳 → <strong>奎壁山摩西分海（官方開放 ' + d2Tide + '）</strong> → 及林春咖啡館避風熱飲 → 晚間市區蒸鍋／合菜。</p></div>');
-        }}
-      }} else {{
-        daysHtml.push('<div class="timeline-day"><h3>Day 2（' + dates[1] + ' 週' + DATA.tides[dates[1]].weekdayZh + '）｜北環＋西嶼深度慢遊</h3>' +
-          '<p>08:30 文康早餐 → 澎湖水族館（室內避風看餵食秀）→ 美東芳牛肉麵或清心飲食店（11:00–14:00）→ 二崁聚落喝熱杏仁茶 → 大菓葉柱狀玄武岩 → 漁翁島燈塔／外垵三仙塔夕陽 → 回馬公晚餐。</p></div>');
-        daysHtml.push('<div class="timeline-day"><h3>Day 3（' + dates[2] + ' 週' + DATA.tides[dates[2]].weekdayZh + '）｜奎壁山摩西分海 → 及林春 → 南環沙灘放空</h3>' +
-          '<p>睡到自然醒 → <strong>奎壁山摩西分海（官方開放 ' + DATA.tides[dates[2]].openWindow + '）</strong> → 及林春咖啡館 → 南環隘門沙灘＋山水沙灘＋風櫃洞 → 回包棟／海景房放空看海。</p></div>');
-      }}
-      var lastD = dates[dates.length - 1];
-      daysHtml.push('<div class="timeline-day"><h3>Day ' + dates.length + '（' + lastD + ' 週' + DATA.tides[lastD].weekdayZh + '）｜市區老街古蹟 → 採買伴手禮 → 15:10 返嘉義</h3>' +
-        '<p>08:30 早餐 → 篤行十村（沿菊書店）＋中央老街／天后宮（或 4D3N 進澎湖生活博物館）→ 午餐馬路益燒肉飯／阿豹香腸攤 → 14:00 機場還車 → 15:10 立榮 B7-8662 返抵嘉義。</p></div>');
-      itBody.innerHTML = daysHtml.join('');
+      itBody.innerHTML = itinDays.map(function (day) {{
+        var tideInfo = DATA.tides[day.date];
+        var dayWd = tideInfo ? tideInfo.weekday : -1;
+        var stopsHtml = day.stops.map(function (st) {{
+          var node = ROUTE_DATA.nodes[st.nodeId] || {{ name: st.nodeId, zone: 'A', closedDays: [], gmapsUrl: '#' }};
+          var zInfo = zoneColors[node.zone] || {{ color: '#475569', label: '據點' }};
+          var numChar = (st.order >= 1 && st.order <= CIRCLED_NUMS.length) ? CIRCLED_NUMS[st.order - 1] : String(st.order);
+          var isClosedToday = dayWd !== -1 && Array.isArray(node.closedDays) && node.closedDays.indexOf(dayWd) !== -1;
+          var closureBadge = '';
+          if (isClosedToday) {{
+            closureBadge = '<span class="badge badge-warn">⚠️ 週' + day.weekdayZh + '公休警戒</span>';
+          }} else if (node.id === 'qingxin_seafood') {{
+            closureBadge = '<span class="badge" style="background:#FEF3C7;color:#92400E">僅供午餐・只收現金</span>';
+          }} else if (Array.isArray(node.closedDays) && node.closedDays.length) {{
+            closureBadge = '<span class="badge badge-ok">🟢 週' + day.weekdayZh + '營業</span>';
+          }}
+          return '<div class="stop-item">' +
+            '<div class="stop-main">' +
+              '<span class="stop-num-badge" style="background:' + zInfo.color + '">' + escapeUi(numChar) + '</span>' +
+              '<div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
+                  '<strong>' + escapeUi(node.name) + '</strong>' +
+                  '<span class="badge" style="background:' + (zInfo.bg || '#F1F5F9') + ';color:' + zInfo.color + '">' + escapeUi(st.timeSlot) + '・' + escapeUi(st.duration) + '</span>' +
+                  closureBadge +
+                '</div>' +
+                '<div style="font-size:13.5px;margin-top:3px">' + escapeUi(st.note) + '</div>' +
+                (st.indoorAltNote ? '<div style="font-size:12.5px;color:var(--ink-muted);margin-top:2px">🛡️ ' + escapeUi(st.indoorAltNote) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="stop-actions">' +
+              '<button type="button" class="mini-btn" data-focus-node="' + escapeUi(st.nodeId) + '" data-focus-day="' + day.dayNum + '">📌 圖上定位</button>' +
+              '<a class="mini-btn" href="' + escapeUi(node.gmapsUrl) + '" target="_blank" rel="noopener noreferrer">📍 單點地圖</a>' +
+            '</div>' +
+          '</div>';
+        }}).join('');
+
+        return '<div class="timeline-day">' +
+          '<div class="timeline-day-head">' +
+            '<h3 style="margin:0">' + escapeUi(day.title) + ' <small style="color:var(--ink-muted);font-weight:600">(' + escapeUi(day.date) + ' 週' + escapeUi(day.weekdayZh) + '｜🚗 約 ' + day.driveMinutesEst + ' 分)</small></h3>' +
+            '<a class="action-btn primary" href="' + escapeUi(day.multiStopGmapsUrl) + '" target="_blank" rel="noopener noreferrer">🗺️ 一鍵開啟當日 Google Maps 多點導航</a>' +
+          '</div>' +
+          '<p style="margin:0 0 8px;font-size:14px;color:var(--ink-muted)">' + escapeUi(day.summary) + '</p>' +
+          '<div class="stop-list">' + stopsHtml + '</div>' +
+        '</div>';
+      }}).join('');
 
       var activeWeekdays = dates.map(function (dIso) {{ return DATA.tides[dIso].weekday; }});
       document.getElementById('spots-closure-list').innerHTML = DATA.diningAndSpots.map(function (sp) {{
@@ -2096,6 +2933,9 @@ def render_html(canonical: dict[str, Any]) -> str:
       document.querySelectorAll('.panel').forEach(function (p) {{
         p.hidden = (p.id !== 'panel-' + tabId);
       }});
+      if (tabId === 'tides') {{
+        setTimeout(function () {{ routeMapCtrl.invalidateSize(); }}, 50);
+      }}
     }}
 
     function copyText(txt, msg) {{
@@ -2140,6 +2980,31 @@ def render_html(canonical: dict[str, Any]) -> str:
     }});
     document.getElementById('tide-window-select').addEventListener('change', function (e) {{
       app.calc.windowId = e.target.value; saveLocal(); renderTidesAndClosures();
+    }});
+    document.querySelectorAll('[data-weather-mode]').forEach(function (b) {{
+      b.addEventListener('click', function () {{
+        app.weatherMode = b.getAttribute('data-weather-mode');
+        renderTidesAndClosures();
+      }});
+    }});
+    document.querySelectorAll('[data-map-day]').forEach(function (b) {{
+      b.addEventListener('click', function () {{
+        app.mapDay = b.getAttribute('data-map-day');
+        renderTidesAndClosures();
+      }});
+    }});
+    document.getElementById('map-engine-toggle-btn').addEventListener('click', function () {{
+      routeMapCtrl.toggleEngine();
+    }});
+    document.getElementById('itinerary-body').addEventListener('click', function (e) {{
+      var btn = e.target.closest('[data-focus-node]');
+      if (!btn) return;
+      app.mapDay = btn.getAttribute('data-focus-day') || 'all';
+      renderTidesAndClosures(btn.getAttribute('data-focus-node'));
+      var mapCard = document.getElementById('route-map-card');
+      if (mapCard && typeof mapCard.scrollIntoView === 'function') {{
+        mapCard.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+      }}
     }});
     document.querySelectorAll('[data-track-filter]').forEach(function (b) {{
       b.addEventListener('click', function () {{
@@ -2261,9 +3126,11 @@ def render_html(canonical: dict[str, Any]) -> str:
 def main() -> int:
     repo_dir = Path(__file__).resolve().parent.parent
     default_canonical = repo_dir.parent / "preplan-draft" / "00-budget-canonical.json"
+    default_route_data = repo_dir / "scripts" / "v17-route-map-data.json"
 
-    parser = argparse.ArgumentParser(description="Build Penghu 2027 static site from canonical JSON")
+    parser = argparse.ArgumentParser(description="Build Penghu 2027 static site from canonical + route JSON")
     parser.add_argument("--canonical", default=str(default_canonical), help="Path to 00-budget-canonical.json")
+    parser.add_argument("--route-data", default=str(default_route_data), help="Path to v17-route-map-data.json")
     args = parser.parse_args()
 
     canonical_path = Path(args.canonical).resolve()
@@ -2271,8 +3138,14 @@ def main() -> int:
         print(f"ERROR: Canonical JSON not found: {canonical_path}", file=sys.stderr)
         return 1
 
+    route_path = Path(args.route_data).resolve()
+    if not route_path.is_file():
+        print(f"ERROR: Route map JSON not found: {route_path}", file=sys.stderr)
+        return 1
+
     canonical = json.loads(canonical_path.read_text(encoding="utf-8"))
-    (repo_dir / "index.html").write_text(render_html(canonical), encoding="utf-8")
+    route_data = json.loads(route_path.read_text(encoding="utf-8"))
+    (repo_dir / "index.html").write_text(render_html(canonical, route_data), encoding="utf-8")
     (repo_dir / "penghu-2027-3d2n.ics").write_text(build_static_ics(canonical, "3d2n"), encoding="utf-8")
     (repo_dir / "penghu-2027-4d3n.ics").write_text(build_static_ics(canonical, "4d3n"), encoding="utf-8")
     generate_images(repo_dir, canonical)
