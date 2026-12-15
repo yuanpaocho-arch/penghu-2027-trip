@@ -1924,7 +1924,9 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         for sv in bag_v.get("souvenirStrategy", [])
     )
 
-    vote_blocks = []
+    CORE_QIDS = {"q_party", "q_duration", "q_window", "q_stay_track"}
+    core_vote_blocks = []
+    opt_vote_blocks = []
     for q in canonical["voteQuestions"]:
         is_multi = q["mode"] == "multi"
         inp_type = "checkbox" if is_multi else "radio"
@@ -1939,12 +1941,16 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
                 f'<span>{html.escape(opt["label"])}</span>'
                 f'</label>'
             )
-        vote_blocks.append(
+        block_html = (
             f'<fieldset class="vote-q" data-qid="{q_id}">'
             f'<legend>{html.escape(q["title"])}</legend>'
             f'<div class="vote-opts">{"".join(opts_html)}</div>'
             f'</fieldset>'
         )
+        if q["id"] in CORE_QIDS:
+            core_vote_blocks.append(block_html)
+        else:
+            opt_vote_blocks.append(block_html)
 
     pack_groups: dict[str, list[dict[str, str]]] = {}
     for item in canonical["packingChecklist"]:
@@ -2023,6 +2029,16 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     }}
     .hero h1 {{ margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.25; }}
     .hero-sub {{ margin: 0; color: #E2E8F0; font-size: 15px; max-width: 760px; }}
+    .hero-cta-row {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }}
+    .hero-cta {{
+      min-height: 44px; padding: 10px 16px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }}
+    .hero-cta-primary {{ background: #F59E0B; color: #182230; border-color: #F59E0B; }}
+    .hero-cta-accent {{ background: #FFFFFF; color: #0F766E; border-color: #FFFFFF; }}
+    .hero-cta-ghost {{ background: rgba(255,255,255,0.12); color: #FAF7F2; }}
     .sticky-nav {{
       position: sticky; top: 0; z-index: 40;
       background: rgba(250, 247, 242, 0.96); backdrop-filter: blur(8px);
@@ -2050,6 +2066,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     .sync-badge.offline {{ background: var(--surface-alt); color: var(--ink-muted); }}
     .panel {{ padding-top: 20px; }}
     .panel[hidden] {{ display: none; }}
+    #calc-card, #route-map-card, #vote-progress-box {{ scroll-margin-top: 78px; }}
     .card {{
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow);
@@ -2152,12 +2169,64 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     details summary {{ cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }}
     .consensus-bar {{ height: 10px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-top: 4px; }}
     .consensus-fill {{ height: 100%; background: var(--teal); }}
+    .tide-quick-bar {{
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px;
+    }}
+    .tide-quick-bar .ctrl-group {{ margin-bottom: 0; }}
+    .vote-progress-box {{
+      background: var(--teal-soft); border: 1px solid #99F6E4; border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px;
+    }}
+    .vote-progress-head {{
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 6px; font-size: 14px; font-weight: 800; color: var(--teal);
+    }}
+    .vote-optional-details {{
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
+      background: var(--bg); margin-top: 14px;
+    }}
+    .vote-optional-details summary {{ justify-content: space-between; gap: 10px; }}
+    .vote-optional-body {{ margin-top: 12px; }}
+    .opt-pill {{
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px;
+      font-weight: 700; background: var(--surface-alt); color: var(--ink-muted); flex-shrink: 0;
+    }}
+    .opt-pill.has-picks {{ background: var(--teal-soft); color: var(--teal); }}
+    .panel-next-bar {{
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; margin-top: 6px; box-shadow: var(--shadow);
+    }}
+    .panel-next-hint {{ font-size: 14px; color: var(--ink-muted); font-weight: 600; }}
+    .panel-next-actions {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+    .mobile-bottom-nav {{ display: none; }}
     @media (max-width: 640px) {{
+      .wrap {{ padding-bottom: calc(96px + env(safe-area-inset-bottom)); }}
+      #calc-card, #route-map-card, #vote-progress-box {{ scroll-margin-top: 158px; }}
       .card {{ padding: 14px; }}
       .budget-big {{ font-size: 1.65rem; }}
       .tide-table, .budget-table {{ font-size: 13px; }}
       .tab-bar {{ display: grid; grid-template-columns: 1fr 1fr; width: 100%; overflow: visible; }}
       .tab-btn {{ text-align: center; padding: 8px 6px; font-size: 13px; }}
+      .hero-cta-row {{ display: grid; grid-template-columns: 1fr; }}
+      .hero-cta {{ width: 100%; }}
+      .panel-next-bar {{ flex-direction: column; align-items: stretch; }}
+      .panel-next-actions .action-btn {{ flex: 1 1 auto; }}
+      .mobile-bottom-nav {{
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+        background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 14px rgba(24, 34, 48, 0.08);
+      }}
+      .mobile-nav-btn {{
+        min-height: 44px; border: 0; border-radius: 10px; background: transparent;
+        color: var(--ink-muted); font-size: 12px; font-weight: 700; cursor: pointer;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      }}
+      .mobile-nav-btn.active {{ background: var(--teal-soft); color: var(--teal); }}
     }}
     {V17_CSS_BLOCK}
   </style>
@@ -2175,7 +2244,12 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         <span class="hero-pill">嘉義 CYI 直飛馬公（布袋港停航）</span>
       </div>
       <h1>2027 澎湖冬日慢旅｜決策試算＆共識投票網</h1>
-      <p class="hero-sub">單一真實資料表驅動：即時切換 4 / 5 / 6 人車宿分攤、對齊 2027 年 1–2 月奎壁山摩西分海官方潮汐與週一～週日餐廳公休，6 位旅伴在各自手機勾選即自動同步至房間 <code>{room}</code>。</p>
+      <p class="hero-sub">虎尾／嘉義出發 35 分直飛馬公｜滑 2 分鐘看懂 4 區路線、算好人均花費、順手投下你方便的梯次與住宿！</p>
+      <div class="hero-cta-row">
+        <button type="button" class="hero-cta hero-cta-primary" data-jump-tab="tides" data-jump-target="route-map-card">🗺️ 看 4 區互動路線地圖</button>
+        <button type="button" class="hero-cta hero-cta-accent" data-jump-tab="vote" data-jump-target="vote-progress-box">🗳️ 1 分鐘快速投票</button>
+        <button type="button" class="hero-cta hero-cta-ghost" data-jump-tab="overview" data-jump-target="calc-card">📊 算 4–6 人預算</button>
+      </div>
     </div>
   </header>
 
@@ -2183,7 +2257,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     <div class="nav-inner">
       <div class="tab-bar" role="tablist">
         <button class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">1. 企劃與試算</button>
-        <button class="tab-btn" role="tab" id="tab-tides" aria-selected="false" aria-controls="panel-tides" data-tab="tides">2. 潮汐・公休・行程</button>
+        <button class="tab-btn" role="tab" id="tab-tides" aria-selected="false" aria-controls="panel-tides" data-tab="tides">2. 路線地圖・行程</button>
         <button class="tab-btn" role="tab" id="tab-vote" aria-selected="false" aria-controls="panel-vote" data-tab="vote">3. 我要投票（6人）</button>
         <button class="tab-btn" role="tab" id="tab-consensus" aria-selected="false" aria-controls="panel-consensus" data-tab="consensus">4. 共識＆行李清單</button>
       </div>
@@ -2198,7 +2272,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         <strong>冬季澎湖規劃紅線已鎖定：</strong>① 每年 10 月中～3 月底<strong>嘉義布袋港客輪全面停航</strong>，全案採<strong>嘉義機場（CYI）立榮航空直飛（16:25 去 / 15:10 回）</strong>，台中（RMQ）/ 高雄（KHH）作 4–6 人餘位備援；② 避開 <code>02/03–02/11</code> 春節管制期並錯開屏東海生館候選梯次；③ 寒假東北季風強（體感 10–13°C），島內一律<strong>租汽車</strong>保暖。
       </div>
 
-      <article class="card">
+      <article class="card" id="calc-card">
         <h2>即時費用試算器（4 / 5 / 6 人 × 3D2N / 4D3N）</h2>
         <p class="section-desc">切換下方條件，立即顯示每人分攤與整團預算（機票採立榮公開全額表；訂位搶到早鳥優惠只會更省）。</p>
 
@@ -2260,8 +2334,8 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         <h2>三大住宿賽道實查總覽（11 家冬季實營）</h2>
         <p class="section-desc">所有旅宿皆已排除冬季停業店家；已整合 v1.6 Top 3 秒選（<strong>S05 好漫行旅／S01 澎澄飯店／S06 朗朗山水</strong>）與各家床型、暖氣及訂前電話檢核。</p>
         <div class="seg-row" id="stay-track-filters" style="margin-bottom:14px">
-          <button type="button" class="filter-btn active" data-track-filter="all">顯示全部 11 家</button>
-          <button type="button" class="filter-btn" data-track-filter="top3">🏆 只看 Top 3 秒選</button>
+          <button type="button" class="filter-btn active" data-track-filter="top3">🏆 只看 Top 3 秒選</button>
+          <button type="button" class="filter-btn" data-track-filter="all">顯示全部 11 家</button>
           <button type="button" class="filter-btn" data-track-filter="city">賽道 1｜馬公市區</button>
           <button type="button" class="filter-btn" data-track-filter="south">賽道 2｜山水南環＆包棟</button>
           <button type="button" class="filter-btn" data-track-filter="north">賽道 3｜湖西白沙西嶼</button>
@@ -2301,36 +2375,35 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
           <div class="grid-3">{"".join(souvenir_cards)}</div>
         </div>
       </details>
+
+      <div class="panel-next-bar">
+        <span class="panel-next-hint">看完人均預算與 Top 3 旅宿了？接下來看實際路線怎麼跑：</span>
+        <div class="panel-next-actions">
+          <button type="button" class="action-btn primary" data-jump-tab="tides">🗺️ 下一步：看 4 區互動路線地圖 →</button>
+          <button type="button" class="action-btn" data-jump-tab="vote">🗳️ 直接去投票</button>
+        </div>
+      </div>
     </section>
 
     <!-- PANEL 2: TIDES, CLOSURES & ITINERARY -->
     <section id="panel-tides" class="panel" role="tabpanel" aria-labelledby="tab-tides" hidden>
-      <article class="card">
-        <h2>梯次連動｜奎壁山官方潮汐 × 餐廳週休引擎</h2>
-        <p class="section-desc">點選任一候選梯次與天數，立即對齊澎管處 116 年 1–2 月官方潮汐表與週一～週日公休警戒。</p>
-        <div class="grid-2">
-          <div class="ctrl-group">
-            <label class="ctrl-label" for="tide-window-select">選擇候選梯次（皆避開 02/03–02/11 春節管制）</label>
-            <select id="tide-window-select" class="ui-select"></select>
-          </div>
-          <div class="ctrl-group">
-            <span class="ctrl-label">天數視角</span>
-            <div class="seg-row" id="tide-dur-btns">
-              <button type="button" class="seg-btn active" data-tide-dur="3d2n">3 天 2 夜</button>
-              <button type="button" class="seg-btn" data-tide-dur="4d3n">4 天 3 夜</button>
+      <article class="card" id="route-map-card">
+        <div class="tide-quick-bar">
+          <div class="grid-2">
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="tide-window-select">選擇候選梯次（皆避開 02/03–02/11 春節管制）</label>
+              <select id="tide-window-select" class="ui-select"></select>
+            </div>
+            <div class="ctrl-group">
+              <span class="ctrl-label">天數視角</span>
+              <div class="seg-row" id="tide-dur-btns">
+                <button type="button" class="seg-btn active" data-tide-dur="3d2n">3 天 2 夜</button>
+                <button type="button" class="seg-btn" data-tide-dur="4d3n">4 天 3 夜</button>
+              </div>
             </div>
           </div>
         </div>
-        <div id="tide-window-summary" class="alert-box"></div>
-        <div style="overflow-x:auto">
-          <table class="tide-table tabular">
-            <thead><tr><th>日期</th><th>滿潮</th><th>乾潮</th><th>官方安全通行時段</th><th>CYI 行程建議</th></tr></thead>
-            <tbody id="tide-table-body"></tbody>
-          </table>
-        </div>
-      </article>
 
-      <article class="card" id="route-map-card">
         <div class="route-toolbar">
           <div>
             <h2 style="margin:0 0 4px">互動路線地圖＆晴雨切換</h2>
@@ -2383,19 +2456,38 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       </article>
 
       <article class="card">
+        <h2>梯次連動｜奎壁山官方潮汐 × 餐廳週休引擎</h2>
+        <p class="section-desc">點選上方候選梯次與天數，立即對齊澎管處 116 年 1–2 月官方潮汐表與週一～週日公休警戒。</p>
+        <div id="tide-window-summary" class="alert-box"></div>
+        <div style="overflow-x:auto">
+          <table class="tide-table tabular">
+            <thead><tr><th>日期</th><th>滿潮</th><th>乾潮</th><th>官方安全通行時段</th><th>CYI 行程建議</th></tr></thead>
+            <tbody id="tide-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
         <h2>澎湖冬季實營美食、咖啡與強風備案（即時公休偵測）</h2>
         <div class="alert-box alert-danger">
           <strong>冬季停業排雷：</strong>① <strong>玉冠嫩仙草</strong>（11–2 月冬休放寒假）已排除，改排冬季有開的<strong>紫玉仙草</strong>；② <strong>澎湖龜雞蛋糕</strong>停業不納入；③ 西嶼<strong>清心飲食店</strong>冬季週一～五無晚餐（僅開午餐 11:00–14:00），且僅收現金。
         </div>
         <div id="spots-closure-list"></div>
       </article>
+
+      <div class="panel-next-bar">
+        <span class="panel-next-hint">看懂每日動線與晴雨備案了嗎？馬上投下你的梯次與住宿偏好：</span>
+        <div class="panel-next-actions">
+          <button type="button" class="action-btn primary" data-jump-tab="vote">🗳️ 看懂行程了！1 分鐘快速投票 →</button>
+        </div>
+      </div>
     </section>
 
     <!-- PANEL 3: MULTI-VOTER VOTE -->
     <section id="panel-vote" class="panel" role="tabpanel" aria-labelledby="tab-vote" hidden>
       <article class="card">
         <h2>跨手機雲端即時投票（支援最多 6 位旅伴）</h2>
-        <p class="section-desc">已內建自動同步（預設房間 <code>{room}</code>），每位旅伴點選自己的席次後勾選，系統每 10 秒及切回頁面自動與雲端合併。</p>
+        <p class="section-desc">先點選你的席次並輸入暱稱，填完下方「<strong>核心 4 題</strong>」即完成投票，系統每 10 秒自動同步至房間 <code>{room}</code>。</p>
 
         <div class="voter-bar" id="voter-selector-bar"></div>
         <div class="grid-2" style="margin-bottom:14px">
@@ -2409,7 +2501,28 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
           </div>
         </div>
 
-        <details id="sync-advanced-details" style="margin-bottom:14px;padding:10px 12px;background:var(--surface-alt);border-radius:10px">
+        <div id="vote-progress-box" class="vote-progress-box">
+          <div class="vote-progress-head">
+            <span id="vote-progress-text">核心 4 題進度：0 / 4 題（約 1 分鐘完成）</span>
+            <button type="button" class="mini-btn" id="vote-done-jump-btn" data-jump-tab="consensus" hidden>👀 查看大家共識排行 →</button>
+          </div>
+          <div class="consensus-bar"><div class="consensus-fill" id="vote-progress-fill" style="width:0%"></div></div>
+        </div>
+
+        <form id="vote-form">
+          {"".join(core_vote_blocks)}
+          <details class="vote-optional-details" id="vote-optional-details">
+            <summary>
+              <span>🍽️ 進階偏好與飲食忌口（選填：必吃美食／過敏忌口／雨天備案）</span>
+              <span id="vote-opt-badge" class="opt-pill">選填</span>
+            </summary>
+            <div class="vote-optional-body">
+              {"".join(opt_vote_blocks)}
+            </div>
+          </details>
+        </form>
+
+        <details id="sync-advanced-details" style="margin-top:16px;padding:10px 12px;background:var(--surface-alt);border-radius:10px">
           <summary>⚙️ 進階雲端同步設定（預設已連線房間 {room}）</summary>
           <div class="grid-2" style="margin-top:10px">
             <div>
@@ -2426,11 +2539,14 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
             <button type="button" id="offline-sync-btn" class="action-btn">切換為單機離線</button>
           </div>
         </details>
-
-        <form id="vote-form">
-          {"".join(vote_blocks)}
-        </form>
       </article>
+
+      <div class="panel-next-bar">
+        <span class="panel-next-hint">勾選後已自動即時儲存，來看看大家的交集排行：</span>
+        <div class="panel-next-actions">
+          <button type="button" class="action-btn primary" data-jump-tab="consensus">📊 下一步：看大家即時共識排行 →</button>
+        </div>
+      </div>
     </section>
 
     <!-- PANEL 4: CONSENSUS, BOOKING TIMELINE, ICS & CHECKLIST -->
@@ -2477,8 +2593,23 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
           {"".join(pack_html)}
         </div>
       </article>
+
+      <div class="panel-next-bar">
+        <span class="panel-next-hint">想再確認每天路線與晴雨備案，或調整分攤人數？</span>
+        <div class="panel-next-actions">
+          <button type="button" class="action-btn primary" data-jump-tab="tides">🗺️ 回到互動路線地圖</button>
+          <button type="button" class="action-btn" data-jump-tab="overview">📊 回試算＆旅宿</button>
+        </div>
+      </div>
     </section>
   </main>
+
+  <nav class="mobile-bottom-nav" aria-label="手機快捷導覽">
+    <button type="button" class="mobile-nav-btn active" data-mobile-tab="overview" aria-current="page"><span>📊</span><span>試算</span></button>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="tides"><span>🗺️</span><span>地圖</span></button>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="vote"><span>🗳️</span><span>投票</span></button>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="consensus"><span>✅</span><span>共識</span></button>
+  </nav>
 
   <script id="canonical-data" type="application/json">{canonical_json}</script>
   <script id="route-map-data" type="application/json">{route_json}</script>
@@ -2506,7 +2637,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       calc: {{ size: 4, duration: '3d2n', flightId: 'cyi', carId: 'c1_suv4', stayId: 'S03', windowId: 'winA' }},
       voters: {{}},
       checklist: {{}},
-      trackFilter: 'all',
+      trackFilter: 'top3',
       weatherMode: 'sunny',
       mapDay: 'all'
     }};
@@ -2819,6 +2950,34 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       document.getElementById('voter-nickname-input').value = cur.nickname || DEFAULT_NAMES[app.activeVoter];
     }}
 
+    function updateVoteProgress(v) {{
+      var coreCount = 0;
+      if (v.votes && v.votes.q_party) coreCount += 1;
+      if (v.votes && v.votes.q_duration) coreCount += 1;
+      if (v.multiPicks && Array.isArray(v.multiPicks.window) && v.multiPicks.window.length > 0) coreCount += 1;
+      if (v.multiPicks && Array.isArray(v.multiPicks.stay) && v.multiPicks.stay.length > 0) coreCount += 1;
+      var optCount = 0;
+      if (v.multiPicks && Array.isArray(v.multiPicks.food) && v.multiPicks.food.length > 0) optCount += 1;
+      if (v.multiPicks && Array.isArray(v.multiPicks.diet) && v.multiPicks.diet.length > 0) optCount += 1;
+      if (v.multiPicks && Array.isArray(v.multiPicks.backup) && v.multiPicks.backup.length > 0) optCount += 1;
+      var pct = Math.round((coreCount / 4) * 100);
+      var txtEl = document.getElementById('vote-progress-text');
+      var fillEl = document.getElementById('vote-progress-fill');
+      var jumpEl = document.getElementById('vote-done-jump-btn');
+      var optBadge = document.getElementById('vote-opt-badge');
+      if (txtEl) {{
+        txtEl.textContent = coreCount === 4
+          ? '✅ 核心 4 題已完成（4 / 4）！可繼續選填下方偏好或直接看共識'
+          : '核心 4 題進度：' + coreCount + ' / 4 題（約 1 分鐘完成）';
+      }}
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (jumpEl) jumpEl.hidden = (coreCount < 4);
+      if (optBadge) {{
+        optBadge.textContent = optCount > 0 ? '已填 ' + optCount + ' 題' : '選填';
+        optBadge.classList.toggle('has-picks', optCount > 0);
+      }}
+    }}
+
     function renderVoteForm() {{
       renderVoterBar();
       var v = ensureVoter(app.activeVoter);
@@ -2832,6 +2991,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
           inp.checked = arr.indexOf(inp.value) !== -1;
         }}
       }});
+      updateVoteProgress(v);
     }}
 
     function renderConsensus() {{
@@ -2925,16 +3085,37 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       if (svg) qrBox.innerHTML = svg;
     }}
 
-    function switchTab(tabId) {{
+    function switchTab(tabId, scrollTargetId) {{
       app.activeTab = tabId;
       document.querySelectorAll('.tab-btn').forEach(function (b) {{
         b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === tabId));
+      }});
+      document.querySelectorAll('.mobile-nav-btn').forEach(function (b) {{
+        var active = b.getAttribute('data-mobile-tab') === tabId;
+        b.classList.toggle('active', active);
+        if (active) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
       }});
       document.querySelectorAll('.panel').forEach(function (p) {{
         p.hidden = (p.id !== 'panel-' + tabId);
       }});
       if (tabId === 'tides') {{
         setTimeout(function () {{ routeMapCtrl.invalidateSize(); }}, 50);
+      }}
+      if (scrollTargetId) {{
+        setTimeout(function () {{
+          var target = document.getElementById(scrollTargetId);
+          if (target && typeof target.scrollIntoView === 'function') {{
+            target.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+          }}
+        }}, 60);
+      }} else if (scrollTargetId === null) {{
+        setTimeout(function () {{
+          var nav = document.querySelector('.sticky-nav');
+          if (nav && typeof nav.scrollIntoView === 'function') {{
+            nav.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+          }}
+        }}, 40);
       }}
     }}
 
@@ -2948,6 +3129,16 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     // Bind Events
     document.querySelectorAll('.tab-btn').forEach(function (b) {{
       b.addEventListener('click', function () {{ switchTab(b.getAttribute('data-tab')); }});
+    }});
+    document.querySelectorAll('[data-mobile-tab]').forEach(function (b) {{
+      b.addEventListener('click', function () {{ switchTab(b.getAttribute('data-mobile-tab'), null); }});
+    }});
+    document.querySelectorAll('[data-jump-tab]').forEach(function (b) {{
+      b.addEventListener('click', function () {{
+        var t = b.getAttribute('data-jump-tab');
+        var target = b.getAttribute('data-jump-target');
+        switchTab(t, target ? target : null);
+      }});
     }});
     document.querySelectorAll('[data-calc-size]').forEach(function (b) {{
       b.addEventListener('click', function () {{
@@ -3028,7 +3219,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       var v = ensureVoter(app.activeVoter);
       v.nickname = e.target.value.trim().slice(0, 20) || DEFAULT_NAMES[app.activeVoter];
       v.updatedAt = Date.now();
-      saveLocal(); renderVoterBar(); renderConsensus();
+      saveLocal(); renderVoterBar(); renderConsensus(); updateVoteProgress(v);
       syncMgr.schedulePush(app.activeVoter, v);
     }});
     document.getElementById('vote-form').addEventListener('change', function (e) {{
@@ -3048,7 +3239,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         v.multiPicks[mkey] = arr;
       }}
       v.updatedAt = Date.now();
-      saveLocal(); renderVoterBar(); renderConsensus();
+      saveLocal(); renderVoterBar(); renderConsensus(); updateVoteProgress(v);
       syncMgr.schedulePush(app.activeVoter, v);
     }});
     document.getElementById('reset-active-voter-btn').addEventListener('click', function () {{
