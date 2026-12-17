@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import html
 import json
@@ -1024,17 +1025,19 @@ SYNC_JS_BLOCK = r"""(function (global) {
 
 SITE_ICONS: dict[str, str] = {
     "map": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>',
-    "vote": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-    "calc": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>',
-    "check": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>',
+    "vote": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    "calc": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    "check": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    "plus": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
     "ok": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     "sun": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>',
     "wind": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>',
     "sync": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
     "link": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    "copy": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    "share": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
     "calendar": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
     "arrow": '<svg class="ui-ico m-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
-    "compass": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
     "user": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     "download": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
     "trash": '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
@@ -1043,52 +1046,67 @@ SITE_ICONS: dict[str, str] = {
 SITE_CSS_BLOCK = r"""
     :root {
       color-scheme: light;
-      --bg: #F7F4EE;
+      --bg: #F7F5F0;
       --surface: #FFFFFF;
-      --surface-alt: #EFEAE1;
-      --ink: #151E27;
-      --ink-muted: #4A5866;
-      --line: rgba(21, 30, 39, 0.13);
-      --line-strong: rgba(21, 30, 39, 0.24);
-      --border: var(--line);
-      --border-strong: var(--line-strong);
-      --accent: #0E6B64;
-      --accent-hover: #09514B;
-      --accent-soft: #E5F2F0;
-      --accent-line: rgba(14, 107, 100, 0.3);
-      --teal: var(--accent);
-      --teal-deep: var(--accent-hover);
-      --teal-soft: var(--accent-soft);
-      --basalt: #151E27;
-      --slate: #1D2935;
-      --amber: #8F4F06;
-      --amber-soft: #FDF3DF;
-      --rose: #A61E3A;
-      --rose-soft: #FCEBEF;
-      --ok: #15623A;
-      --ok-soft: #E6F6EC;
-      --font-sans: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --surface-alt: #F2EFE9;
+      --border: #E5DFD5;
+      --border-strong: #C9C0B0;
+      --line: var(--border);
+      --line-strong: var(--border-strong);
+      --primary: #0F4C5C;
+      --primary-dark: #0A3844;
+      --primary-soft: #EAF3F5;
+      --accent: var(--primary);
+      --accent-hover: var(--primary-dark);
+      --accent-soft: var(--primary-soft);
+      --accent-line: rgba(15, 76, 92, 0.28);
+      --terra: #C86D51;
+      --terra-soft: #FDF3EF;
+      --teal: var(--primary);
+      --teal-deep: var(--primary-dark);
+      --teal-soft: var(--primary-soft);
+      --basalt: #0D3540;
+      --slate: #17262E;
+      --ink: #17262E;
+      --ink-muted: #52646E;
+      --amber: #B7791F;
+      --amber-soft: #FEF8EC;
+      --rose: #B83B3B;
+      --rose-soft: #FDF0F0;
+      --ok: #2E6F5E;
+      --ok-soft: #EDF6F2;
+      --v1: #0F4C5C;
+      --v2: #B6524A;
+      --v3: #2E6F5E;
+      --v4: #6B5B45;
+      --v5: #3E5C8A;
+      --v6: #8B4A6B;
+      --v7: #7A6320;
+      --v8: #2C6E7A;
+      --font-sans: "PingFang TC", "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
       --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-      --r-lg: 16px;
-      --r-md: 12px;
-      --r-sm: 8px;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-sm: 10px;
       --radius: var(--r-md);
-      --shadow-sm: 0 1px 2px rgba(21, 30, 39, 0.04);
-      --shadow-hover: 0 12px 24px rgba(21, 30, 39, 0.08);
+      --shadow-sm: 0 2px 10px rgba(23, 38, 46, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 76, 92, 0.09);
+      --shadow-hover: 0 12px 26px rgba(15, 76, 92, 0.1);
       --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
+      padding: 0;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 1rem;
       line-height: 1.62;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -1100,275 +1118,214 @@ SITE_CSS_BLOCK = r"""
       font-size: 0.88em;
       background: var(--surface-alt);
       color: var(--ink);
-      padding: 0.1em 0.4em;
+      padding: 0.1em 0.42em;
       border-radius: 6px;
     }
 
     .ui-ico {
-      width: 1.08em;
-      height: 1.08em;
-      flex-shrink: 0;
+      width: 1.05em;
+      height: 1.05em;
+      flex: 0 0 auto;
       display: inline-block;
       vertical-align: -0.15em;
     }
 
-    /* Skip link & Immediate Focus Ring (no transition) */
     .skip-link {
       position: fixed;
-      left: 1rem;
+      left: 16px;
       top: -120px;
       z-index: 300;
-      padding: 0.65rem 1rem;
-      border-radius: var(--r-sm);
-      background: var(--basalt);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--primary-dark);
       color: #FFFFFF;
+      font-size: 0.9rem;
       font-weight: 700;
-      font-size: 0.94rem;
       text-decoration: none;
     }
-    .skip-link:focus { top: 0.75rem; outline: 2px solid var(--accent); outline-offset: 2px; }
+    .skip-link:focus { top: 12px; outline: 2px solid var(--primary); outline-offset: 2px; }
 
-    :where(a, button, summary, input, select, [tabindex]):focus-visible {
-      outline: 2px solid var(--accent);
+    :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid var(--primary);
       outline-offset: 2px;
       transition: none;
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 1.5rem clamp(1rem, 3vw, 1.5rem) 4rem;
+      padding: 16px 16px calc(68px + env(safe-area-inset-bottom));
     }
 
     .no-js-banner {
       background: var(--amber-soft);
-      color: #633503;
-      padding: 0.65rem 1rem;
-      font-size: 0.9rem;
+      color: #5C3D0E;
+      padding: 10px 16px;
+      font-size: 0.88rem;
       text-align: center;
-      border-bottom: 1px solid #ECD59E;
+      border-bottom: 1px solid #E5C88B;
     }
     .js-ready .no-js-banner { display: none; }
 
-    /* === Light Editorial Paper Hero + One-Time Load Entrance === */
-    .hero {
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-      padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 1.5rem) clamp(1.75rem, 4vw, 2.75rem);
-    }
-    .hero-inner {
-      max-width: 1120px;
+    /* === Editorial Photo Hero (Sister-Site Kenting Aesthetic) === */
+    .hero-wrap {
+      padding: 14px 16px 0;
+      max-width: 1040px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.85fr);
-      gap: clamp(1.5rem, 4vw, 3rem);
-      align-items: start;
     }
-    .hero-kicker {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin: 0 0 0.65rem;
-    }
-    .hero h1 {
-      margin: 0 0 0.9rem;
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.18;
-      color: var(--ink);
-    }
-    .h-muted { color: var(--ink-muted); font-weight: 600; }
-    .h-line { display: block; overflow: hidden; }
-    .h-line > span { display: block; }
-    .hero-sub {
-      margin: 0;
-      color: var(--ink-muted);
-      font-size: 1rem;
-      max-width: 56ch;
-    }
-    .hero-cta-row {
+    .hero {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-block-size: 330px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
+      align-items: flex-end;
+      box-shadow: var(--shadow-md);
+      background: #0D3540;
     }
-
-    /* Hero Entrance Animation (once on load, settled ~1.05s) */
-    html.m-enter:not(.m-enter-done) .hero[data-enter] .h-line > span {
-      opacity: 0;
-      transform: translateY(105%);
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transition: transform 0.6s var(--m-ease);
     }
-    html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-kicker,
-    html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-sub,
-    html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-cta-row,
-    html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-spec {
+    @media (hover: hover) and (pointer: fine) {
+      .hero:hover .hero-img { transform: scale(1.02); }
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 32, 42, 0.24) 0%, rgba(10, 34, 44, 0.58) 44%, rgba(8, 25, 34, 0.90) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(22px, 4vw, 32px) clamp(18px, 3vw, 26px) clamp(20px, 3vw, 26px);
+      color: #FFFFFF;
+      width: 100%;
+      max-width: 820px;
+    }
+    html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-content {
       opacity: 0;
       transform: translateY(12px);
     }
-    .hero.is-entering .h-line > span {
-      animation: heroLineRise 700ms var(--m-ease-enter) both;
-    }
-    .hero.is-entering .h-line:nth-child(2) > span { animation-delay: 80ms; }
-    .hero.is-entering .hero-kicker { animation: heroFadeUp 520ms var(--m-ease-enter) 40ms both; }
-    .hero.is-entering .hero-sub { animation: heroFadeUp 520ms var(--m-ease-enter) 220ms both; }
-    .hero.is-entering .hero-cta-row { animation: heroFadeUp 520ms var(--m-ease-enter) 290ms both; }
-    .hero.is-entering .hero-spec { animation: heroFadeUp 650ms var(--m-ease-enter) 200ms both; }
-    @keyframes heroLineRise {
-      from { opacity: 0; transform: translateY(105%); }
-      to { opacity: 1; transform: translateY(0); }
+    .hero.is-entering .hero-content {
+      animation: heroFadeUp 700ms var(--m-ease-enter) both;
     }
     @keyframes heroFadeUp {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    /* Unified 2-Button System + Text Link */
-    .btn, .action-btn, .btn-pick-stay {
-      min-block-size: 44px;
-      padding: 0.56rem 1.1rem;
-      border-radius: var(--r-sm);
-      font-family: inherit;
-      font-size: 0.96rem;
+    .hero-kicker {
+      margin: 0 0 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
       font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .hero-sub {
+      margin: 0 0 16px;
+      font-size: 0.98rem;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 58ch;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 34px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      backdrop-filter: blur(6px);
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      transition: background-color 150ms var(--m-ease), border-color 150ms var(--m-ease), color 150ms var(--m-ease), transform 150ms var(--m-ease);
-    }
-    .btn--primary, .action-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-    .btn--secondary {
-      background: var(--surface);
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
-    .action-btn.danger {
-      background: var(--rose-soft);
-      border-color: rgba(166, 30, 58, 0.28);
-      color: var(--rose);
-    }
-    .btn-pick-stay {
-      background: var(--accent-soft);
-      border-color: var(--accent-line);
-      color: var(--accent-hover);
-      font-size: 0.9rem;
-    }
-    .text-link {
+      gap: 7px;
       min-block-size: 44px;
-      padding: 0.4rem 0.2rem;
+      padding: 10px 18px;
+      border-radius: 999px;
       border: 0;
-      background: transparent;
-      color: var(--ink);
+      background: #FFFFFF;
+      color: var(--primary-dark);
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      transition: transform 150ms var(--m-ease), background-color 150ms var(--m-ease);
+    }
+    .hero-btn-ghost {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      text-decoration: underline;
-      text-decoration-color: var(--line-strong);
-      text-underline-offset: 5px;
-      transition: color 150ms var(--m-ease), text-decoration-color 150ms var(--m-ease);
-    }
-    .text-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-    @media (hover: hover) and (pointer: fine) {
-      .btn:hover, .action-btn:hover, .btn-pick-stay:hover { transform: translateY(-1px); }
-      .btn--primary:hover, .action-btn.primary:hover {
-        background: var(--accent-hover);
-        border-color: var(--accent-hover);
-      }
-      .btn--secondary:hover, .action-btn:hover {
-        background: var(--surface-alt);
-        border-color: var(--ink-muted);
-      }
-      .action-btn.danger:hover { background: #F7D8DF; border-color: var(--rose); }
-      .btn-pick-stay:hover { background: #D3EAE6; border-color: var(--accent); }
-      .btn:hover .m-arrow, .action-btn:hover .m-arrow { transform: translateX(3px); }
-      .stay-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--line-strong);
-        box-shadow: var(--shadow-hover);
-      }
-    }
-    .m-arrow { transition: transform 150ms var(--m-ease); }
-    .btn:active, .action-btn:active, .btn-pick-stay:active {
-      transform: translateY(1px) scale(0.985);
-      transition-duration: 90ms;
-    }
-    .text-link:active { transform: scale(0.985); transition-duration: 90ms; }
-
-    /* Hero Specification Card */
-    .hero-spec {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 1.15rem 1.25rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .hero-spec-title {
-      font-size: 0.8125rem;
+      justify-content: center;
+      gap: 7px;
+      min-block-size: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--accent);
-      margin: 0 0 0.7rem;
+      cursor: pointer;
+      transition: transform 150ms var(--m-ease), background-color 150ms var(--m-ease);
     }
-    .hero-spec-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.6rem;
+    @media (hover: hover) and (pointer: fine) {
+      .hero-btn-primary:hover { background: var(--primary-soft); transform: translateY(-1px); }
+      .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
     }
-    .hero-spec-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      font-size: 0.94rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .hero-spec-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-    .hero-spec-k { color: var(--ink-muted); flex-shrink: 0; font-size: 0.875rem; }
-    .hero-spec-v { color: var(--ink); font-weight: 600; text-align: right; }
-    .hero-spec-foot {
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
+    .hero-btn-primary:active, .hero-btn-ghost:active { transform: translateY(1px) scale(0.985); }
 
-    /* === Opaque Sticky Hairline Nav + Transform-Sliding Tab Indicator === */
+    /* === Sticky Opaque Hairline Nav + Sliding Indicator === */
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 100;
       background: var(--bg);
-      border-bottom: 1px solid var(--line);
-      padding: 0 clamp(1rem, 3vw, 1.5rem);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      margin-top: 10px;
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
-      min-block-size: 58px;
+      min-block-size: 54px;
       display: flex;
-      gap: 1rem;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
@@ -1383,40 +1340,55 @@ SITE_CSS_BLOCK = r"""
     .tab-bar {
       position: relative;
       display: flex;
-      gap: 0.25rem;
+      gap: 4px;
+      flex: 1 1 auto;
+      min-width: 0;
       overflow-x: auto;
       max-width: 100%;
       scrollbar-width: none;
     }
     .tab-bar::-webkit-scrollbar { display: none; }
     .tab-btn {
-      min-block-size: 56px;
-      padding: 0.5rem 0.95rem;
+      min-block-size: 52px;
+      padding: 8px 14px;
       border: 0;
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
+      gap: 6px;
       transition: color 150ms var(--m-ease);
     }
     .tab-btn:hover { color: var(--ink); }
-    .tab-btn[aria-selected="true"] {
-      color: var(--accent);
+    .tab-btn[aria-selected="true"] { color: var(--primary); }
+    .tab-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font-size: 0.75rem;
       font-weight: 700;
+    }
+    .tab-btn[aria-selected="true"] .tab-count-badge {
+      background: var(--primary);
+      color: #FFFFFF;
     }
     .tab-indicator {
       position: absolute;
       left: 0;
       bottom: 0;
       width: 1px;
-      height: 2px;
-      background: var(--accent);
+      height: 2.5px;
+      background: var(--primary);
       transform-origin: 0 50%;
       transform: translate3d(0, 0, 0) scaleX(0);
       transition: transform 240ms var(--m-ease-enter);
@@ -1425,14 +1397,14 @@ SITE_CSS_BLOCK = r"""
     .sync-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
+      gap: 6px;
       font-size: 0.8125rem;
-      font-weight: 600;
-      padding: 0.36rem 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-hover);
-      border: 1px solid var(--accent-line);
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid rgba(46, 111, 94, 0.25);
       white-space: nowrap;
     }
     .sync-badge::before {
@@ -1440,153 +1412,278 @@ SITE_CSS_BLOCK = r"""
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: var(--accent);
+      background: var(--ok);
       flex-shrink: 0;
     }
     .sync-badge.error {
       background: var(--rose-soft);
       color: var(--rose);
-      border-color: rgba(166, 30, 58, 0.25);
+      border-color: rgba(184, 59, 59, 0.25);
     }
     .sync-badge.error::before { background: var(--rose); }
     .sync-badge.offline {
       background: var(--surface-alt);
       color: var(--ink-muted);
-      border-color: var(--line);
+      border-color: var(--border);
     }
     .sync-badge.offline::before { background: var(--ink-muted); }
 
-    /* === Panels, Cards & Editorial Hierarchy === */
-    .panel { padding-top: 0.5rem; }
+    /* === Story Cards (First-Impression Mood) === */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 180ms var(--m-ease), border-color 180ms var(--m-ease), box-shadow 180ms var(--m-ease);
+    }
+    .story-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+    }
+    .story-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .story-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--ink-muted);
+    }
+
+    /* === Panels, Cards & Editorial Rhythm === */
+    .panel { padding-top: 4px; }
     .panel[hidden] { display: none; }
-    #calc-card, #route-map-card, #vote-progress-box { scroll-margin-top: 74px; }
+    #calc-card, #route-map-card, #vote-voter-bar, #vote-progress-box { scroll-margin-top: 68px; }
 
     .rule-strip {
-      border-left: 3px solid var(--accent);
-      padding: 0.65rem 0 0.65rem 1rem;
-      font-size: 0.94rem;
+      border-left: 3px solid var(--primary);
+      padding: 8px 0 8px 14px;
+      font-size: 0.92rem;
       color: var(--ink);
-      margin-bottom: 1.5rem;
+      margin-bottom: 16px;
     }
     .rule-strip strong { color: var(--ink); }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-lg);
-      padding: clamp(1.25rem, 2.5vw, 1.85rem);
-      margin-bottom: 1.5rem;
+      padding: clamp(18px, 2.5vw, 26px);
+      margin-bottom: 18px;
       box-shadow: var(--shadow-sm);
     }
     .section-tag {
       font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      margin: 0 0 0.3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--terra);
+      margin: 0 0 4px;
     }
     .card h2 {
-      margin: 0 0 0.45rem;
+      margin: 0 0 6px;
       font-family: var(--font-serif);
-      font-size: clamp(1.3rem, 1.1rem + 0.75vw, 1.65rem);
+      font-size: clamp(1.24rem, 1.08rem + 0.65vw, 1.56rem);
       font-weight: 700;
       color: var(--ink);
     }
     .section-desc {
-      margin: 0 0 1.15rem;
+      margin: 0 0 16px;
       color: var(--ink-muted);
-      font-size: 1rem;
+      font-size: 0.96rem;
       max-width: 62ch;
     }
 
     .alert-box {
       background: var(--amber-soft);
-      border: 1px solid #EBD49E;
+      border: 1px solid #E5C88B;
       border-left: 3px solid var(--amber);
-      padding: 0.85rem 1rem;
+      padding: 12px 14px;
       border-radius: var(--r-sm);
-      font-size: 0.94rem;
-      color: #5C3304;
-      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      color: #5C3D0E;
+      margin-bottom: 14px;
     }
     .alert-danger {
       background: var(--rose-soft);
-      border-color: #EFC2CC;
+      border-color: #EBC2C2;
       border-left-color: var(--rose);
-      color: #7A152B;
+      color: #721E1E;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
 
-    /* === Controls === */
-    .ctrl-group { margin-bottom: 1rem; }
-    .ctrl-label {
-      display: block;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 0.4rem;
-    }
-    .seg-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .seg-btn, .filter-btn {
+    /* === Unified Buttons & Controls === */
+    .btn, .action-btn, .btn-pick-stay, .primary-btn, .secondary-btn {
       min-block-size: 44px;
-      padding: 0.5rem 0.95rem;
+      padding: 9px 16px;
       border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 150ms var(--m-ease), border-color 150ms var(--m-ease), color 150ms var(--m-ease), transform 150ms var(--m-ease);
+    }
+    .btn--primary, .action-btn.primary, .primary-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .action-btn.danger {
+      background: var(--rose-soft);
+      border-color: rgba(184, 59, 59, 0.28);
+      color: var(--rose);
+    }
+    .btn-pick-stay {
+      background: var(--primary-soft);
+      border-color: var(--accent-line);
+      color: var(--primary-dark);
+      font-size: 0.88rem;
+    }
+    .m-arrow { transition: transform 150ms var(--m-ease); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover, .action-btn:hover, .btn-pick-stay:hover, .primary-btn:hover, .secondary-btn:hover { transform: translateY(-1px); }
+      .btn--primary:hover, .action-btn.primary:hover, .primary-btn:hover {
+        background: var(--primary-dark);
+        border-color: var(--primary-dark);
+      }
+      .action-btn:hover, .secondary-btn:hover {
+        background: var(--surface-alt);
+        border-color: var(--ink-muted);
+      }
+      .action-btn.danger:hover { background: #F8DFDF; border-color: var(--rose); }
+      .btn-pick-stay:hover { background: #D7E8EC; border-color: var(--primary); }
+      .btn:hover .m-arrow, .action-btn:hover .m-arrow { transform: translateX(3px); }
+      .stay-card:hover, .story-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-hover);
+      }
+    }
+    .btn:active, .action-btn:active, .btn-pick-stay:active, .primary-btn:active, .secondary-btn:active {
+      transform: translateY(1px) scale(0.985);
+      transition-duration: 90ms;
+    }
+
+    .ctrl-group { margin-bottom: 14px; }
+    .ctrl-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .seg-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg-btn, .filter-btn {
+      min-block-size: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 6px;
       transition: background-color 150ms var(--m-ease), border-color 150ms var(--m-ease), color 150ms var(--m-ease), transform 90ms var(--m-ease);
     }
-    .seg-btn:hover, .filter-btn:hover { background: var(--surface-alt); }
+    .seg-btn:hover, .filter-btn:hover { background: #E7E2D8; }
     .seg-btn:active, .filter-btn:active { transform: scale(0.985); }
     .seg-btn.active, .filter-btn.active {
-      background: var(--basalt);
+      background: var(--primary);
       color: #FFFFFF;
-      border-color: var(--basalt);
+      border-color: var(--primary);
     }
     select.ui-select, input.sync-input {
       width: 100%;
-      min-block-size: 48px;
-      padding: 0.62rem 0.82rem;
+      min-block-size: 46px;
+      padding: 9px 12px;
       border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
       font-size: 1rem;
     }
-    select.ui-select:hover, input.sync-input:hover { border-color: var(--ink-muted); }
 
-    /* === Single Dark Focal Contrast Band (Budget Hero) & Table === */
+    /* Quick In-Page Jump Strip */
+    .quick-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .jump-chip {
+      min-block-size: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 150ms var(--m-ease), border-color 150ms var(--m-ease);
+    }
+    .jump-chip:hover { background: var(--primary-soft); border-color: var(--accent-line); }
+
+    /* === Single Dark Contrast Budget Hero === */
     .budget-hero {
       background: var(--basalt);
       color: #FFFFFF;
       border-radius: var(--r-md);
-      padding: 1.2rem 1.35rem;
+      padding: 18px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin: 1rem 0 1.25rem;
+      gap: 14px;
+      margin: 14px 0 18px;
     }
-    .budget-hero .ctrl-label { color: #B8C4D0; margin-bottom: 0.25rem; }
+    .budget-hero .ctrl-label { color: rgba(255, 255, 255, 0.78); margin-bottom: 4px; }
     .budget-big {
-      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.3rem);
+      font-size: clamp(1.7rem, 1.35rem + 1.2vw, 2.25rem);
       font-weight: 800;
       color: #FFFFFF;
       line-height: 1.12;
       letter-spacing: -0.02em;
     }
-    .budget-group-val { font-size: 1.35rem; font-weight: 800; color: #A6DED9; }
+    .budget-group-val { font-size: 1.32rem; font-weight: 800; color: #B4E0DF; }
 
     .table-scroll {
       overflow-x: auto;
@@ -1597,12 +1694,12 @@ SITE_CSS_BLOCK = r"""
     .budget-table, .tide-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
     .budget-table th, .budget-table td,
     .tide-table th, .tide-table td {
-      padding: 0.78rem 0.7rem;
-      border-bottom: 1px solid var(--line);
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
     }
@@ -1615,38 +1712,38 @@ SITE_CSS_BLOCK = r"""
     }
     .budget-table tbody tr:hover, .tide-table tbody tr:hover { background: var(--bg); }
     .budget-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
-    .tide-row-prime { background: var(--accent-soft); }
+    .tide-row-prime { background: var(--primary-soft); }
     .tide-row-prime td { font-weight: 600; }
 
-    /* === Stays Cards (Zero Box-in-Box Nesting) === */
+    /* === Stays Cards === */
     .stay-card {
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-md);
-      padding: 1.15rem;
+      padding: 16px;
       background: var(--surface);
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 9px;
       transition: transform 180ms var(--m-ease), border-color 180ms var(--m-ease), box-shadow 180ms var(--m-ease);
     }
-    .stay-card.is-top3 { border-top: 3px solid var(--accent); }
+    .stay-card.is-top3 { border-top: 3px solid var(--primary); }
     .stay-card.selected {
-      border: 2px solid var(--accent);
-      background: #F4FAF9;
-      box-shadow: var(--shadow-hover);
+      border: 2px solid var(--primary);
+      background: #F4FAFB;
+      box-shadow: var(--shadow-md);
     }
-    .stay-head { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .stay-head { display: flex; gap: 6px; flex-wrap: wrap; }
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.22rem 0.6rem;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.8125rem;
       font-weight: 600;
       line-height: 1.3;
     }
-    .badge-top3 { background: var(--accent); color: #FFFFFF; }
-    .badge-track { background: var(--accent-soft); color: var(--accent-hover); }
+    .badge-top3 { background: var(--primary); color: #FFFFFF; }
+    .badge-track { background: var(--primary-soft); color: var(--primary-dark); }
     .badge-tier { background: var(--surface-alt); color: var(--ink); }
     .badge-ok { background: var(--ok-soft); color: var(--ok); }
     .badge-warn { background: var(--rose-soft); color: var(--rose); }
@@ -1654,51 +1751,51 @@ SITE_CSS_BLOCK = r"""
     .stay-card h3 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       color: var(--ink);
     }
-    .stay-tagline { margin: 0; font-size: 0.92rem; font-weight: 700; color: var(--accent); }
-    .stay-meta, .stay-note { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+    .stay-tagline { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+    .stay-meta, .stay-note { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
     .stay-price {
       margin: 0;
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.94rem;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
       color: var(--ink);
     }
     .stay-v16-box {
-      border-top: 1px solid var(--line);
-      padding-top: 0.55rem;
-      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-size: 0.86rem;
       color: var(--ink);
       line-height: 1.55;
       display: grid;
-      gap: 0.32rem;
+      gap: 4px;
     }
     .stay-v16-box strong { color: var(--ink); }
-    .stay-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; }
+    .stay-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
     .stay-links a {
       min-block-size: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.48rem 0.85rem;
+      padding: 8px 13px;
       border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      transition: background-color 150ms var(--m-ease), border-color 150ms var(--m-ease), transform 150ms var(--m-ease);
+      transition: background-color 150ms var(--m-ease), transform 150ms var(--m-ease);
     }
     @media (hover: hover) and (pointer: fine) {
       .stay-links a:hover { background: var(--surface-alt); transform: translateY(-1px); }
     }
-    .stay-links a:active { transform: translateY(1px) scale(0.985); transition-duration: 90ms; }
+    .stay-links a:active { transform: translateY(1px) scale(0.985); }
 
     /* === Collapsible Guides & Mini Cards === */
-    .v16-details { padding: 0.95rem 1.35rem; }
+    .v16-details { padding: 14px 20px; }
     details summary {
       cursor: pointer;
       font-weight: 700;
@@ -1710,8 +1807,8 @@ SITE_CSS_BLOCK = r"""
       list-style: none;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      font-size: 1.02rem;
+      gap: 10px;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--ink);
     }
@@ -1730,41 +1827,41 @@ SITE_CSS_BLOCK = r"""
       flex-shrink: 0;
       transition: transform 200ms var(--m-ease);
     }
-    .v16-details[open] > summary::before { transform: rotate(90deg); background: var(--accent-soft); color: var(--accent-hover); }
+    .v16-details[open] > summary::before { transform: rotate(90deg); background: var(--primary-soft); color: var(--primary-dark); }
     .v16-details-body {
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--line);
-      margin-top: 0.7rem;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
       display: grid;
-      gap: 0.9rem;
+      gap: 14px;
     }
     .v16-mini-card {
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-sm);
-      padding: 0.9rem 1rem;
+      padding: 13px 14px;
       background: var(--bg);
       display: grid;
-      gap: 0.32rem;
-      font-size: 0.92rem;
+      gap: 5px;
+      font-size: 0.9rem;
     }
-    .v16-mini-card h3 { margin: 0; font-size: 1.02rem; color: var(--ink); }
-    .v16-chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .v16-mini-card h3 { margin: 0; font-size: 1rem; color: var(--ink); }
+    .v16-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .v16-chip {
       background: var(--surface-alt);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-sm);
-      padding: 0.4rem 0.7rem;
-      font-size: 0.875rem;
+      padding: 6px 10px;
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
     /* === Route Map & Itinerary === */
     .tide-quick-bar {
       background: var(--bg);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-md);
-      padding: 0.95rem 1.05rem;
-      margin-bottom: 1.05rem;
+      padding: 14px 16px;
+      margin-bottom: 16px;
     }
     .tide-quick-bar .ctrl-group { margin-bottom: 0; }
     .route-toolbar {
@@ -1772,63 +1869,63 @@ SITE_CSS_BLOCK = r"""
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .weather-toggle {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 0.3rem;
-      padding: 0.28rem;
+      gap: 4px;
+      padding: 4px;
       background: var(--surface-alt);
       border-radius: var(--r-sm);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
     }
     .weather-btn {
       min-block-size: 40px;
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
+      padding: 7px 14px;
+      border-radius: 7px;
       border: 0;
       background: transparent;
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
+      gap: 6px;
       transition: background-color 150ms var(--m-ease), color 150ms var(--m-ease);
     }
-    .weather-btn.active[data-weather-mode="sunny"] { background: var(--accent); color: #FFFFFF; }
+    .weather-btn.active[data-weather-mode="sunny"] { background: var(--primary); color: #FFFFFF; }
     .weather-btn.active[data-weather-mode="windy"] { background: var(--basalt); color: #FFFFFF; }
-    .day-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+    .day-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .day-pill {
       min-block-size: 44px;
-      padding: 0.45rem 0.95rem;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: background-color 150ms var(--m-ease), color 150ms var(--m-ease);
     }
     .day-pill:hover { background: var(--surface-alt); }
-    .day-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 700; }
+    .day-pill.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; font-weight: 700; }
 
-    .zone-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; font-size: 0.8125rem; align-items: center; }
+    .zone-legend { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; font-size: 0.8125rem; align-items: center; }
     .zone-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
+      gap: 5px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-weight: 600;
-      border: 1px solid rgba(21, 30, 39, 0.1);
+      border: 1px solid rgba(23, 38, 46, 0.1);
     }
     .zone-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
 
@@ -1838,7 +1935,7 @@ SITE_CSS_BLOCK = r"""
       z-index: 1;
       width: 100%;
       height: clamp(360px, 56vh, 520px);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border-strong);
       border-radius: var(--r-md);
       overflow: hidden;
       background: #E0F2FE;
@@ -1858,25 +1955,25 @@ SITE_CSS_BLOCK = r"""
     .svg-stop-btn { cursor: pointer; }
     .svg-popup-card {
       position: absolute;
-      left: 0.65rem;
-      right: 0.65rem;
-      bottom: 0.65rem;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
       z-index: 20;
       background: rgba(255, 255, 255, 0.98);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border-strong);
       border-radius: var(--r-sm);
-      padding: 0.85rem 1rem;
-      box-shadow: var(--shadow-hover);
-      font-size: 0.9rem;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.88rem;
       max-height: 55%;
       overflow-y: auto;
     }
-    .svg-popup-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.3rem; }
+    .svg-popup-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
     .svg-popup-close {
       min-width: 44px;
       min-height: 44px;
       border-radius: var(--r-sm);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       background: var(--surface-alt);
       font-weight: 700;
       cursor: pointer;
@@ -1900,21 +1997,21 @@ SITE_CSS_BLOCK = r"""
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3); display: flex; align-items: center; justify-content: center;
     }
     .map-day-bar {
-      margin-top: 0.9rem;
-      padding: 0.9rem 1rem;
+      margin-top: 14px;
+      padding: 13px 15px;
       border-radius: var(--r-sm);
       background: var(--bg);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.7rem;
+      gap: 10px;
     }
     .timeline-day {
-      border-left: 2px solid var(--accent);
-      padding-left: 1.05rem;
-      margin-bottom: 1.45rem;
+      border-left: 2px solid var(--primary);
+      padding-left: 16px;
+      margin-bottom: 20px;
     }
     .timeline-day:last-child { margin-bottom: 0; }
     .timeline-day-head {
@@ -1922,43 +2019,43 @@ SITE_CSS_BLOCK = r"""
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
-      margin-bottom: 0.45rem;
+      gap: 10px;
+      margin-bottom: 6px;
     }
-    .timeline-day h3 { margin: 0; font-family: var(--font-serif); font-size: 1.15rem; color: var(--ink); }
-    .stop-list { display: grid; gap: 0.6rem; margin-top: 0.7rem; }
+    .timeline-day h3 { margin: 0; font-family: var(--font-serif); font-size: 1.14rem; color: var(--ink); }
+    .stop-list { display: grid; gap: 8px; margin-top: 10px; }
     .stop-item {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.7rem;
+      gap: 10px;
       align-items: flex-start;
       justify-content: space-between;
-      padding: 0.8rem 0.95rem;
-      border: 1px solid var(--line);
+      padding: 12px 14px;
+      border: 1px solid var(--border);
       border-radius: var(--r-sm);
       background: var(--bg);
     }
-    .stop-main { display: flex; gap: 0.65rem; align-items: flex-start; flex: 1; min-width: min(100%, 220px); }
+    .stop-main { display: flex; gap: 10px; align-items: flex-start; flex: 1; min-width: min(100%, 220px); }
     .stop-num-badge {
       width: 28px; height: 28px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 13px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
     }
-    .stop-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .stop-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .mini-btn {
-      min-block-size: 44px;
-      padding: 0.45rem 0.82rem;
+      min-block-size: 42px;
+      padding: 6px 12px;
       border-radius: var(--r-sm);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       text-decoration: none;
       font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 5px;
       transition: background-color 140ms var(--m-ease);
     }
     .mini-btn:hover { background: var(--surface-alt); }
@@ -1967,96 +2064,207 @@ SITE_CSS_BLOCK = r"""
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--line);
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
     }
     .spot-row:last-child { border-bottom: 0; }
 
-    /* === Voting & Consensus === */
-    .voter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-    .voter-pill {
-      min-block-size: 44px;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
+    /* === Open Friend Join Bar (Kenting-Style Unlimited Friends + Color Swatches) === */
+    .voter-bar {
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      border-radius: var(--r-md);
       background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .voter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .join-inline-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: var(--r-sm);
+      background: var(--primary-soft);
+      border: 1px solid #C3DCE2;
+      align-items: center;
+    }
+    .nick-input {
+      flex: 1 1 180px;
+      min-block-size: 44px;
+      padding: 8px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .color-swatches {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: transform 140ms var(--m-ease);
+    }
+    .swatch-btn.is-active {
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--ink);
+      transform: scale(1.1);
+    }
+    .voter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .voter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-block-size: 44px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       color: var(--ink);
       font-family: inherit;
-      font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background-color 150ms var(--m-ease), border-color 150ms var(--m-ease), color 150ms var(--m-ease);
+      transition: background-color 150ms var(--m-ease), color 150ms var(--m-ease), border-color 150ms var(--m-ease);
     }
-    .voter-pill:hover { background: var(--surface-alt); }
-    .voter-pill.active { background: var(--basalt); border-color: var(--basalt); color: #FFFFFF; font-weight: 700; }
+    .voter-btn:hover { border-color: var(--border-strong); }
+    .voter-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+    .voter-count {
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(23, 38, 46, 0.08);
+    }
+    .voter-btn.is-active { color: #FFFFFF; border-color: transparent; }
+    .voter-btn.is-active .voter-dot { background: #FFFFFF !important; }
+    .voter-btn.is-active .voter-count { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .tools-drawer {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .tools-drawer.is-open { display: block; }
+    .live-budget-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--r-md);
+      background: var(--basalt);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .live-budget-strip strong { color: #B4E0DF; font-size: 1rem; }
 
     .vote-progress-box {
-      background: var(--accent-soft);
+      background: var(--primary-soft);
       border: 1px solid var(--accent-line);
       border-radius: var(--r-md);
-      padding: 0.9rem 1.05rem;
-      margin-bottom: 1.15rem;
+      padding: 14px 16px;
+      margin-bottom: 16px;
     }
     .vote-progress-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.45rem;
-      font-size: 0.94rem;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
       font-weight: 700;
-      color: var(--accent-hover);
+      color: var(--primary-dark);
     }
     .vote-q {
       border: 0;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--border);
       border-radius: 0;
-      padding: 1.15rem 0 0;
-      margin: 0 0 1.05rem;
+      padding: 16px 0 0;
+      margin: 0 0 16px;
     }
-    .vote-q:first-of-type { border-top: 0; padding-top: 0.25rem; }
+    .vote-q:first-of-type { border-top: 0; padding-top: 4px; }
     .vote-q legend {
       font-weight: 700;
       padding: 0;
       font-size: 1rem;
       color: var(--ink);
     }
-    .vote-opts { display: grid; gap: 0.55rem; margin-top: 0.7rem; }
+    .vote-opts { display: grid; gap: 8px; margin-top: 10px; }
     .vote-opt {
       display: flex;
       align-items: flex-start;
-      gap: 0.7rem;
+      gap: 10px;
       min-block-size: 44px;
-      padding: 0.72rem 0.92rem;
-      border: 1px solid var(--line-strong);
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
       border-radius: var(--r-sm);
       cursor: pointer;
       background: var(--surface);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       transition: background-color 140ms var(--m-ease), border-color 140ms var(--m-ease);
     }
     .vote-opt:hover { background: var(--bg); }
-    .vote-opt input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); }
+    .vote-opt input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--primary); }
     .vote-opt:has(input:checked) {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      border-color: var(--primary);
+      background: var(--primary-soft);
       font-weight: 700;
       color: var(--ink);
     }
     .vote-optional-details {
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-md);
-      padding: 0.75rem 1.05rem;
+      padding: 12px 16px;
       background: var(--bg);
-      margin-top: 0.9rem;
+      margin-top: 12px;
     }
-    .vote-optional-details summary { justify-content: space-between; gap: 0.65rem; }
-    .vote-optional-body { margin-top: 0.85rem; }
+    .vote-optional-details summary { justify-content: space-between; gap: 10px; }
+    .vote-optional-body { margin-top: 12px; }
     .opt-pill {
       display: inline-block;
-      padding: 0.2rem 0.65rem;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.8125rem;
       font-weight: 600;
@@ -2064,30 +2272,38 @@ SITE_CSS_BLOCK = r"""
       color: var(--ink-muted);
       flex-shrink: 0;
     }
-    .opt-pill.has-picks { background: var(--accent-soft); color: var(--accent-hover); }
+    .opt-pill.has-picks { background: var(--primary-soft); color: var(--primary-dark); }
 
+    /* === Consensus Leaderboard & Colored Voter Chips === */
     .voter-summary-card {
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-sm);
-      padding: 0.9rem 1rem;
+      padding: 14px;
       background: var(--bg);
       display: grid;
-      gap: 0.35rem;
+      gap: 5px;
       font-size: 0.9rem;
     }
-    .voter-summary-card strong { color: var(--ink); font-size: 1rem; }
+    .voter-summary-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
     .consensus-q-block {
-      padding: 0.95rem 0;
-      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
     }
     .consensus-q-block:last-child { border-bottom: 0; padding-bottom: 0; }
-    .consensus-row { margin-top: 0.52rem; }
-    .consensus-row.is-leader .consensus-fill { background: var(--accent); }
-    .consensus-row.is-leader .consensus-row-head strong { color: var(--accent-hover); }
+    .consensus-row { margin-top: 10px; }
+    .consensus-row.is-leader .consensus-fill { background: var(--primary); }
+    .consensus-row.is-leader .consensus-row-head strong { color: var(--primary-dark); }
     .consensus-row-head {
       display: flex;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 10px;
       font-size: 0.92rem;
     }
     .consensus-bar {
@@ -2095,29 +2311,61 @@ SITE_CSS_BLOCK = r"""
       background: var(--surface-alt);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 0.32rem;
+      margin-top: 5px;
     }
-    .consensus-fill { height: 100%; background: #64748B; border-radius: 999px; transition: width 260ms var(--m-ease-enter); }
+    .consensus-fill { height: 100%; background: #6B7D88; border-radius: 999px; transition: width 260ms var(--m-ease-enter); }
+    .voter-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .voter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .code-textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      margin-top: 10px;
+      resize: vertical;
+    }
 
     .chk-row {
       display: flex;
       align-items: flex-start;
-      gap: 0.7rem;
+      gap: 10px;
       min-block-size: 44px;
-      padding: 0.62rem 0.7rem;
-      border-bottom: 1px solid var(--line);
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
     .chk-row:hover { background: var(--bg); }
-    .chk-row input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); }
-    .pack-group h4 { margin: 1.05rem 0 0.45rem; color: var(--accent-hover); font-size: 1rem; }
+    .chk-row input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--primary); }
+    .pack-group h4 { margin: 16px 0 6px; color: var(--primary-dark); font-size: 1rem; }
     .qr-wrap {
       max-width: 210px;
-      margin: 1rem auto 0;
-      padding: 0.75rem;
+      margin: 14px auto 0;
+      padding: 10px;
       background: #FFFFFF;
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-md);
     }
     .qr-svg { width: 100%; height: auto; display: block; }
@@ -2127,37 +2375,37 @@ SITE_CSS_BLOCK = r"""
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      gap: 12px;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--r-md);
-      padding: 1rem 1.25rem;
-      margin-top: 0.5rem;
+      padding: 14px 18px;
+      margin-top: 8px;
     }
-    .panel-next-hint { font-size: 0.94rem; color: var(--ink-muted); font-weight: 600; }
-    .panel-next-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .panel-next-hint { font-size: 0.92rem; color: var(--ink-muted); font-weight: 600; }
+    .panel-next-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* === Site Footer === */
+    /* === Site Footer & Toast === */
     .site-footer {
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--border);
       background: var(--bg);
-      padding: 1.5rem clamp(1rem, 3vw, 1.5rem) 2.5rem;
+      padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
       font-size: 0.875rem;
       color: var(--ink-muted);
     }
     .footer-inner {
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.85rem;
+      gap: 12px;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
     .footer-link {
       min-block-size: 44px;
-      padding: 0.35rem 0.2rem;
+      padding: 6px 2px;
       border: 0;
       background: transparent;
       color: var(--ink);
@@ -2166,35 +2414,57 @@ SITE_CSS_BLOCK = r"""
       font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
-      text-decoration-color: var(--line-strong);
+      text-decoration-color: var(--border-strong);
       text-underline-offset: 4px;
     }
-    .footer-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    .footer-link:hover { color: var(--primary); text-decoration-color: var(--primary); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(23, 38, 46, 0.94);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .mobile-bottom-nav { display: none; }
 
-    @media (max-width: 820px) {
-      .hero-inner { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .tab-btn { padding: 8px 10px; font-size: 0.86rem; }
+      .sync-time { display: none; }
     }
 
     @media (max-width: 640px) {
-      .wrap { padding: 1rem 1rem calc(5.8rem + env(safe-area-inset-bottom)); }
-      .site-footer { padding-bottom: calc(5.8rem + env(safe-area-inset-bottom)); }
-      #calc-card, #route-map-card, #vote-progress-box { scroll-margin-top: 66px; }
-      .sticky-nav { padding: 0 1rem; }
-      .nav-inner { min-block-size: 52px; gap: 0.5rem; }
+      .hero-wrap { padding: 10px 12px 0; }
+      .hero { min-block-size: 270px; border-radius: 18px; }
+      .wrap { padding: 14px 12px calc(76px + env(safe-area-inset-bottom)); }
+      .site-footer { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+      .toast { bottom: calc(74px + env(safe-area-inset-bottom)); }
+      #calc-card, #route-map-card, #vote-voter-bar, #vote-progress-box { scroll-margin-top: 62px; }
+      .sticky-nav { padding: 0 12px; }
+      .nav-inner { min-block-size: 50px; gap: 8px; }
       .sticky-nav .tab-bar { display: none; }
       .nav-brand-mini { display: inline-block; }
-      .sync-badge { max-width: 60vw; overflow: hidden; text-overflow: ellipsis; }
-      .card { padding: 1.1rem; border-radius: var(--r-md); }
-      .v16-details { padding: 0.8rem 1rem; }
+      .card { padding: 16px; border-radius: var(--r-md); }
+      .v16-details { padding: 12px 14px; }
       .budget-table, .tide-table { font-size: 0.84rem; }
       .hero-cta-row { display: grid; grid-template-columns: 1fr; }
-      .hero-cta-row .btn { width: 100%; }
-      .hero-cta-row .text-link { justify-self: start; }
+      .hero-cta-row button { width: 100%; }
       .route-map-stage { height: 360px; }
       .weather-toggle { width: 100%; }
-      .weather-btn { flex: 1; padding: 0.5rem 0.5rem; font-size: 0.875rem; }
+      .weather-btn { flex: 1; padding: 8px 6px; font-size: 0.86rem; }
       .panel-next-bar { flex-direction: column; align-items: stretch; }
       .panel-next-actions .action-btn { flex: 1 1 auto; }
       .mobile-bottom-nav {
@@ -2205,10 +2475,10 @@ SITE_CSS_BLOCK = r"""
         z-index: 120;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 0.25rem;
+        gap: 4px;
         background: var(--surface);
-        border-top: 1px solid var(--line);
-        padding: 0.35rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        padding: 5px 8px calc(6px + env(safe-area-inset-bottom));
       }
       .mobile-nav-btn {
         position: relative;
@@ -2225,11 +2495,11 @@ SITE_CSS_BLOCK = r"""
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0.16rem;
+        gap: 2px;
       }
       .mobile-nav-btn.active {
-        background: var(--accent-soft);
-        color: var(--accent-hover);
+        background: var(--primary-soft);
+        color: var(--primary-dark);
         font-weight: 700;
       }
       .mobile-nav-btn.active::before {
@@ -2240,7 +2510,7 @@ SITE_CSS_BLOCK = r"""
         right: 25%;
         height: 2px;
         border-radius: 999px;
-        background: var(--accent);
+        background: var(--primary);
       }
     }
 
@@ -2250,7 +2520,7 @@ SITE_CSS_BLOCK = r"""
 
     @media (max-width: 360px) {
       .nav-brand-mini { font-size: 0.875rem; }
-      .sync-badge { font-size: 0.78rem; padding: 0.3rem 0.6rem; max-width: none; }
+      .sync-badge { font-size: 0.78rem; padding: 4px 8px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2258,24 +2528,21 @@ SITE_CSS_BLOCK = r"""
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
-      html.m-enter:not(.m-enter-done) .hero[data-enter] .h-line > span,
-      html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-kicker,
-      html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-sub,
-      html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-cta-row,
-      html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-spec {
+      html.m-enter:not(.m-enter-done) .hero[data-enter] .hero-content {
         opacity: 1;
         transform: none;
       }
+      .hero-btn-primary:active, .hero-btn-ghost:active,
       .btn:active, .action-btn:active, .btn-pick-stay:active,
       .seg-btn:active, .filter-btn:active, .stay-links a:active { transform: none; }
     }
 
     @media (forced-colors: active) {
-      .hero, .budget-hero, .card, .stay-card, .tab-btn, .mobile-nav-btn {
+      .hero, .budget-hero, .card, .story-card, .stay-card, .tab-btn, .mobile-nav-btn {
         border: 1px solid ButtonText;
       }
       .tab-btn[aria-selected="true"], .seg-btn.active, .filter-btn.active,
-      .day-pill.active, .voter-pill.active, .mobile-nav-btn.active {
+      .day-pill.active, .voter-btn.is-active, .mobile-nav-btn.active {
         outline: 2px solid Highlight;
       }
     }
@@ -2790,67 +3057,75 @@ def load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont | ImageFon
     return ImageFont.load_default()
 
 
+def load_hero_data_uri(script_dir: Path) -> str:
+    hero_path = script_dir / "hero-penghu.jpg"
+    if hero_path.is_file():
+        b64 = base64.b64encode(hero_path.read_bytes()).decode("ascii")
+        return f"data:image/jpeg;base64,{b64}"
+    return ""
+
+
 def generate_images(out_dir: Path, canonical: dict[str, Any]) -> None:
-    """Generate og-cover.jpg (1200x630) and apple-touch-icon.png (180x180)."""
-    # 1. OG Cover (1200x630) - Basalt Ink + Single Teal Accent + Warm Paper Footer
-    img = Image.new("RGB", (1200, 630), "#151E27")
+    """Generate og-cover.jpg (1200x630) using editorial photo backdrop and apple-touch-icon.png (180x180)."""
+    hero_path = Path(__file__).resolve().parent / "hero-penghu.jpg"
+    if hero_path.is_file():
+        bg_photo = Image.open(hero_path).convert("RGBA")
+        # Cover crop to 1200x630
+        bw, bh = bg_photo.size
+        target_ratio = 1200 / 630
+        if bw / bh > target_ratio:
+            new_w = int(bh * target_ratio)
+            left = (bw - new_w) // 2
+            bg_photo = bg_photo.crop((left, 0, left + new_w, bh))
+        else:
+            new_h = int(bw / target_ratio)
+            top = (bh - new_h) // 2
+            bg_photo = bg_photo.crop((0, top, bw, top + new_h))
+        bg_photo = bg_photo.resize((1200, 630), Image.Resampling.LANCZOS)
+
+        # Deep-teal editorial scrim for high contrast text
+        scrim = Image.new("RGBA", (1200, 630), (10, 38, 46, 0))
+        sdraw = ImageDraw.Draw(scrim)
+        for y in range(630):
+            alpha = int(75 + (y / 630) * 145)
+            sdraw.line([(0, y), (1200, y)], fill=(8, 28, 36, alpha))
+        img = Image.alpha_composite(bg_photo, scrim).convert("RGB")
+    else:
+        img = Image.new("RGB", (1200, 630), "#0D3540")
+
     draw = ImageDraw.Draw(img)
-
-    # Subtle architectural grid lines
-    for gx in range(40, 1200, 60):
-        draw.line([(gx, 0), (gx, 490)], fill="#1D2936", width=1)
-    for gy in range(40, 490, 60):
-        draw.line([(0, gy), (1200, gy)], fill="#1D2936", width=1)
-
-    # Stylized basalt columns on the right
-    cols = [
-        (805, 290, 860, 630, "#1D2A37"),
-        (866, 232, 926, 630, "#233343"),
-        (932, 178, 998, 630, "#2A3E52"),
-        (1004, 245, 1064, 630, "#21303F"),
-        (1070, 315, 1132, 630, "#1B2835"),
-        (1138, 360, 1200, 630, "#18232E"),
-    ]
-    for x1, y1, x2, y2, color in cols:
-        draw.rectangle([x1, y1, x2, y2], fill=color)
-        draw.rectangle([x1, y1, x2, y1 + 5], fill="#4A6B8A")
-
-    # Coastal teal horizon band & warm paper footer
-    draw.rectangle([0, 488, 1200, 630], fill="#0E6B64")
-    draw.rectangle([0, 558, 1200, 630], fill="#F7F4EE")
-    # Warm sun circle in cream-sand tone (single accent system)
-    draw.ellipse([964, 78, 1088, 202], fill="#E5F2F0")
-    draw.ellipse([980, 94, 1072, 186], fill="#0E6B64")
+    # Warm sand bottom bar with subtle terracotta accent line
+    draw.rectangle([0, 558, 1200, 630], fill="#F7F5F0")
+    draw.rectangle([0, 554, 1200, 558], fill="#C86D51")
 
     f_badge = load_font(25, bold=True)
-    f_title = load_font(66, bold=True)
+    f_title = load_font(68, bold=True)
     f_sub = load_font(32, bold=True)
     f_meta = load_font(25, bold=False)
 
-    # Pill badge
-    badge_txt = "2027 寒假澎湖揪團提案 · 4–6 人慢旅"
-    bx0, by0, bx1, by1 = draw.textbbox((96, 78), badge_txt, font=f_badge)
-    draw.rounded_rectangle([72, 68, bx1 + 26, by1 + 14], radius=22, fill="#0E6B64")
-    draw.text((96, 78), badge_txt, font=f_badge, fill="#F7F4EE")
+    badge_txt = "2027 寒假澎湖慢旅 · 開放朋友揪團提案"
+    bx0, by0, bx1, by1 = draw.textbbox((96, 86), badge_txt, font=f_badge)
+    draw.rounded_rectangle([72, 76, bx1 + 26, by1 + 14], radius=22, fill="#0F4C5C")
+    draw.text((96, 86), badge_txt, font=f_badge, fill="#FFFFFF")
 
-    draw.text((72, 152), "一起去澎湖看海吃海鮮", font=f_title, fill="#FFFFFF")
-    draw.text((72, 246), "3天2夜 vs 4天3夜 · 互動路線地圖 × 人均試算 × 雲端投票", font=f_sub, fill="#A6DED9")
-    draw.text((72, 326), "不急著馬上決定，點進來看看行程、有空順手填個時段意願", font=f_meta, fill="#E2E8F0")
-    draw.text((72, 372), "嘉義 CYI 直飛（布袋港冬休）· 租車防冬風 · 11 家旅宿實查", font=f_meta, fill="#9FB0C0")
-    draw.text((72, 578), canonical["meta"]["siteUrl"], font=f_meta, fill="#151E27")
+    draw.text((72, 166), "一起去澎湖看海吃海鮮", font=f_title, fill="#FFFFFF")
+    draw.text((72, 260), "3天2夜 vs 4天3夜 · 互動路線地圖 × 人均試算 × 5 秒表態", font=f_sub, fill="#EAF3F5")
+    draw.text((72, 340), "人數與日期都還沒急著拍板，歡迎點進來看看行程再填意願！", font=f_meta, fill="#E2E8F0")
+    draw.text((72, 386), "嘉義 CYI 直飛（布袋港冬休）· 租汽車避冬風 · 11 家海景住宿", font=f_meta, fill="#CBD5E1")
+    draw.text((72, 578), canonical["meta"]["siteUrl"], font=f_meta, fill="#0F4C5C")
 
     img.save(out_dir / "og-cover.jpg", "JPEG", quality=92)
 
     # 2. Apple Touch Icon (180x180)
-    icon = Image.new("RGB", (180, 180), "#151E27")
+    icon = Image.new("RGB", (180, 180), "#0F4C5C")
     idraw = ImageDraw.Draw(icon)
-    idraw.ellipse([112, 24, 156, 68], fill="#0E6B64")
-    idraw.rectangle([0, 116, 180, 180], fill="#0E6B64")
-    idraw.rectangle([0, 148, 180, 180], fill="#F7F4EE")
+    idraw.ellipse([112, 22, 156, 66], fill="#C86D51")
+    idraw.rectangle([0, 118, 180, 180], fill="#0A3844")
+    idraw.rectangle([0, 148, 180, 180], fill="#F7F5F0")
     f_icon_big = load_font(54, bold=True)
     f_icon_sm = load_font(20, bold=True)
     idraw.text((22, 32), "澎湖", font=f_icon_big, fill="#FFFFFF")
-    idraw.text((24, 120), "2027 冬旅", font=f_icon_sm, fill="#F7F4EE")
+    idraw.text((24, 121), "2027 冬旅", font=f_icon_sm, fill="#EAF3F5")
     icon.save(out_dir / "apple-touch-icon.png", "PNG")
 
 
@@ -2966,6 +3241,12 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     room = html.escape(meta["defaultRoom"])
     canonical_json = json.dumps(canonical, ensure_ascii=False).replace("</", "<\\/")
     route_json = json.dumps(route_data, ensure_ascii=False).replace("</", "<\\/")
+    hero_data_uri = load_hero_data_uri(Path(__file__).resolve().parent)
+    hero_img_html = (
+        f'<img class="hero-img" src="{hero_data_uri}" width="1280" height="720" alt="澎湖西嶼冬日玄武岩海崖與海岸公路景致" />'
+        if hero_data_uri
+        else ""
+    )
 
     v16 = route_data.get("v16Highlights", {})
     top3_map = {item["id"]: item for item in v16.get("top3Stays", [])}
@@ -3132,34 +3413,26 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     目前為純靜態預覽模式（可能是在 iPhone「檔案」或雲端硬碟 App 內開啟）。若要啟用即時試算、動態公休與跨手機雲端投票，請改用 <strong>Safari</strong> 或電腦瀏覽器開啟線上網址。
   </div>
 
-  <header class="hero" data-enter>
-    <div class="hero-inner">
-      <div>
+  <header class="hero-wrap">
+    <div class="hero" data-enter>
+      {hero_img_html}
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
         <p class="hero-kicker">2027 寒假澎湖慢旅 · 4–6 人揪團提案</p>
-        <h1>
-          <span class="h-line"><span>2027 澎湖冬日慢旅。</span></span>
-          <span class="h-line"><span><span class="h-muted">先看路線與預算，有空再填時段。</span></span></span>
-        </h1>
-        <p class="hero-sub">人數與日期都還沒急著拍板，先花 2 分鐘看看 4 區路線、算算人均花費，有空順手填一下你方便的時段與住宿想法（之後隨時可回來改）。</p>
+        <h1 class="hero-title">澎湖冬日玄武岩慢旅。</h1>
+        <p class="hero-sub">人數與日期都還沒急著拍板！先看看 4 區路線、算算嘉義直飛＋包車分攤預算，有空隨時加入名單填一下你方便的時段與住宿偏好。</p>
+        <div class="hero-meta-row">
+          <span class="hero-chip">嘉義 CYI 直飛 35 分 · 避開 02/03–02/11 春節</span>
+          <span class="hero-chip" id="hero-budget-chip">預估 NT$ 8,900／人起（3天2夜・4人）</span>
+          <span class="hero-chip" id="hero-count-chip">目前 0 人加入表態</span>
+        </div>
         <div class="hero-cta-row">
-          <button type="button" class="btn btn--primary" data-jump-tab="tides" data-jump-target="route-map-card">{SITE_ICONS["map"]}<span>看 4 區互動路線地圖</span>{SITE_ICONS["arrow"]}</button>
-          <button type="button" class="btn btn--secondary" data-jump-tab="vote" data-jump-target="vote-progress-box">{SITE_ICONS["vote"]}<span>有空先填意願＆投票</span></button>
-          <button type="button" class="text-link" data-jump-tab="overview" data-jump-target="calc-card">直接算 4–6 人預算</button>
+          <button type="button" class="hero-btn-primary" data-jump-tab="vote" data-jump-target="vote-voter-bar">{SITE_ICONS["plus"]}<span>我有興趣・5 秒加入表態</span></button>
+          <button type="button" class="hero-btn-ghost" data-jump-tab="tides" data-jump-target="route-map-card">{SITE_ICONS["map"]}<span>看 4 區互動路線地圖</span></button>
+          <button type="button" class="hero-btn-ghost" id="hero-share-btn">{SITE_ICONS["link"]}<span>複製網址丟群組</span></button>
+          <span id="hero-share-fb" style="font-size:0.84rem;color:#B4E0DF;font-weight:700" aria-live="polite"></span>
         </div>
       </div>
-      <aside class="hero-spec m-nolift" aria-label="本次行程企劃重點">
-        <p class="hero-spec-title">本案重點總覽</p>
-        <ul class="hero-spec-list">
-          <li><span class="hero-spec-k">交通方式</span><span class="hero-spec-v">嘉義 CYI 直飛 35 分（RMQ/KHH 備援）</span></li>
-          <li><span class="hero-spec-k">人數＆天數</span><span class="hero-spec-v">4–6 人皆可 · 3天2夜或4天3夜</span></li>
-          <li><span class="hero-spec-k">日期範圍</span><span class="hero-spec-v">2027 寒假（避開 02/03–02/11 春節）</span></li>
-          <li><span class="hero-spec-k">目前節奏</span><span class="hero-spec-v">開放朋友討論收集中 · 隨時可微調</span></li>
-        </ul>
-        <div class="hero-spec-foot">
-          <button type="button" id="hero-share-btn" class="btn btn--secondary" style="min-block-size:44px;padding:0.45rem 0.9rem;font-size:0.88rem">{SITE_ICONS["link"]}<span>複製網址丟群組</span></button>
-          <span id="hero-share-fb" style="font-size:0.82rem;color:var(--accent-hover);font-weight:600" aria-live="polite"></span>
-        </div>
-      </aside>
     </div>
   </header>
 
@@ -3167,10 +3440,10 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     <div class="nav-inner">
       <span class="nav-brand-mini">2027 澎湖慢旅</span>
       <div class="tab-bar" role="tablist">
-        <button class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">{SITE_ICONS["calc"]}<span>1. 試算與住宿</span></button>
+        <button class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">{SITE_ICONS["calc"]}<span>1. 旅程亮點・試算</span></button>
         <button class="tab-btn" role="tab" id="tab-tides" aria-selected="false" aria-controls="panel-tides" data-tab="tides">{SITE_ICONS["map"]}<span>2. 路線地圖・行程</span></button>
-        <button class="tab-btn" role="tab" id="tab-vote" aria-selected="false" aria-controls="panel-vote" data-tab="vote">{SITE_ICONS["vote"]}<span>3. 我要投票（6人）</span></button>
-        <button class="tab-btn" role="tab" id="tab-consensus" aria-selected="false" aria-controls="panel-consensus" data-tab="consensus">{SITE_ICONS["check"]}<span>4. 共識＆行李清單</span></button>
+        <button class="tab-btn" role="tab" id="tab-vote" aria-selected="false" aria-controls="panel-vote" data-tab="vote">{SITE_ICONS["vote"]}<span>3. 我要參加</span></button>
+        <button class="tab-btn" role="tab" id="tab-consensus" aria-selected="false" aria-controls="panel-consensus" data-tab="consensus">{SITE_ICONS["check"]}<span>4. 共識＆清單</span><span class="tab-count-badge" id="tab-count-badge">0人</span></button>
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
       </div>
       <div id="sync-status-pill" class="sync-badge">連線同步中（{room}）</div>
@@ -3180,6 +3453,24 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
   <main class="wrap" id="main-content">
     <!-- PANEL 1: OVERVIEW & LIVE CALCULATOR -->
     <section id="panel-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="story-grid" aria-label="這趟澎湖慢旅的三個特色">
+        <article class="story-card">
+          <span class="story-num">01 / 35 分直飛</span>
+          <h3>嘉義直飛免搭船</h3>
+          <p>每年冬末布袋港客輪休航，直接從嘉義 CYI 搭立榮 35 分鐘抵馬公（台中 RMQ／高雄 KHH 皆有備援），省時又免暈船。</p>
+        </article>
+        <article class="story-card">
+          <span class="story-num">02 / 暖氣汽車與海鮮</span>
+          <h3>汽車慢遊配現流海鮮</h3>
+          <p>東北季風下不騎機車吹冷風，開暖氣汽車跑跨海大橋、二崁與大菓葉玄武岩，晚上大啖市區清蒸海鮮與熱甜湯。</p>
+        </article>
+        <article class="story-card">
+          <span class="story-num">03 / 人數日期都彈性</span>
+          <h3>先表態再慢慢敲梯次</h3>
+          <p>4 到 6 人、3 天 2 夜或 4 天 3 夜都能算，寒假各梯次可複選，讓朋友有空點開 5 秒留下意願就好。</p>
+        </article>
+      </div>
+
       <div class="rule-strip">
         <strong>這趟冬遊先幫大家做好的功課：</strong>① 每年 10 月中～3 月底<strong>嘉義布袋港客輪全面停航</strong>，交通採<strong>嘉義機場（CYI）立榮直飛（16:25 去 / 15:10 回）</strong>，台中（RMQ）/ 高雄（KHH）可作備援；② 避開 <code>02/03–02/11</code> 春節管制期（1 月底 <code>01/26–02/01</code> 檔期皆可選）；③ 寒假東北季風較強（體感 10–13°C），島內<strong>推薦租汽車保暖</strong>（試算與投票仍保留機車選項，點選可見完整冬風安全與行李說明）。
       </div>
@@ -3241,9 +3532,16 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
             <tbody id="calc-breakdown-body"></tbody>
           </table>
         </div>
+
+        <div class="quick-jump-row" aria-label="頁內快速跳轉">
+          <button type="button" class="jump-chip" data-jump-tab="overview" data-jump-target="stays-section">看 11 家冬季有營業旅宿 ↓</button>
+          <button type="button" class="jump-chip" data-jump-tab="overview" data-jump-target="v16-car-rental-details" data-open-details="v16-car-rental-details">車行比價（排除 7 座）↓</button>
+          <button type="button" class="jump-chip" data-jump-tab="overview" data-jump-target="v16-baggage-details" data-open-details="v16-baggage-details">立榮 10+7kg ＆ 伴手禮 ↓</button>
+          <button type="button" class="jump-chip" data-jump-tab="tides" data-jump-target="route-map-card">看 4 區路線地圖 →</button>
+        </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="stays-section">
         <p class="section-tag">02 · 精選旅宿</p>
         <h2>三大住宿賽道實查總覽（11 家冬季有營業）</h2>
         <p class="section-desc">所有旅宿皆已排除冬季休館店家，並整理好精選 Top 3（<strong>好漫行旅／澎澄飯店／朗朗山水</strong>）及各家床型、暖氣與停車條件，點「套用至試算器」就能直接算房價。</p>
@@ -3406,20 +3704,39 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     <!-- PANEL 3: MULTI-VOTER VOTE -->
     <section id="panel-vote" class="panel" role="tabpanel" aria-labelledby="tab-vote" hidden>
       <article class="card">
-        <p class="section-tag">07 · 跨手機投票</p>
-        <h2>跨手機雲端投票（隨時可填・之後也能改）</h2>
-        <p class="section-desc">還沒完全確定時間或人數也沒關係！先點一個席次、填上你的名字，勾選目前大概可以的選項（核心 4 題約 1 分鐘），系統會自動同步至共用房間 <code>{room}</code>，有變動隨時回來改就好。</p>
+        <p class="section-tag">07 · 開放朋友加入</p>
+        <h2>我要參加・5 秒加入名單與表態（隨時可改）</h2>
+        <p class="section-desc">不限人數！輸入你的名字、選一個喜歡的小圓點顏色，再勾選核心 4 題（約 1 分鐘），系統會自動同步至房間 <code>{room}</code>；時間或想法有變動隨時回來微調就好。</p>
 
-        <div class="voter-bar" id="voter-selector-bar"></div>
-        <div class="grid-2" style="margin-bottom:0.95rem">
-          <div>
-            <label class="ctrl-label" for="voter-nickname-input">你的顯示暱稱</label>
-            <input id="voter-nickname-input" class="sync-input" type="text" maxlength="20" placeholder="例如：阿明 / 小美 / 阿豪（輸入你的名字）" />
+        <div class="voter-bar" id="vote-voter-bar">
+          <div class="voter-top">
+            <span id="voter-mode-badge">跨裝置雲端同步・即時更新</span>
+            <span id="progress-readout">核心 4 題進度：0 / 4 題</span>
           </div>
-          <div style="display:flex;align-items:flex-end;gap:0.5rem;flex-wrap:wrap">
-            <button type="button" id="manual-sync-btn" class="action-btn primary">{SITE_ICONS["sync"]}<span>立即雲端同步</span></button>
-            <button type="button" id="reset-active-voter-btn" class="action-btn danger">{SITE_ICONS["trash"]}<span>清空目前身分投票</span></button>
+          <div class="join-inline-form" id="join-friend-bar">
+            <input id="new-friend-nick" class="nick-input" type="text" maxlength="20" placeholder="輸入你的名字或暱稱（例：阿明 / 小美）" aria-label="輸入你的名字或暱稱" />
+            <div class="color-swatches" id="color-swatches" role="group" aria-label="選擇代表色"></div>
+            <button type="button" id="join-friend-btn" class="action-btn primary">{SITE_ICONS["plus"]}<span>加入／開始填寫</span></button>
           </div>
+          <div class="voter-tabs" id="voter-tabs-container" role="group" aria-label="切換填寫成員"></div>
+          <div class="bar-actions">
+            <span id="active-voter-hint">輸入名字加入，或點上方朋友頭像切換編輯</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="manual-sync-btn" class="action-btn">{SITE_ICONS["sync"]}<span>立即同步</span></button>
+              <button type="button" id="tools-toggle-btn" class="action-btn" aria-expanded="false" aria-controls="voter-tools-drawer">管理身分</button>
+            </div>
+          </div>
+          <div class="tools-drawer" id="voter-tools-drawer">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <span style="font-size:0.86rem;color:var(--ink-muted)">想重填或清空目前選取朋友的紀錄，可在這裡清除（不影響他人）：</span>
+              <button type="button" id="reset-active-voter-btn" class="action-btn danger">{SITE_ICONS["trash"]}<span>清空目前身分投票</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-budget-strip" id="vote-budget-pill" aria-live="polite">
+          <span id="vote-budget-tags">目前試算條件：4 人 × 3天2夜 × 嘉義 CYI 直飛</span>
+          <strong id="vote-budget-figure" class="tabular">預估 NT$ 8,900／人（整團 NT$ 35,600）</strong>
         </div>
 
         <div id="vote-progress-box" class="vote-progress-box">
@@ -3493,6 +3810,17 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         <div class="qr-wrap" id="qr-container"></div>
       </article>
 
+      <article class="card" id="line-summary-card">
+        <p class="section-tag">09B · LINE 群組速報</p>
+        <h2>LINE 群組揪團進度摘要（一鍵貼群組催票）</h2>
+        <p class="section-desc">自動彙整目前已加入人數、最熱門梯次與住宿共識，點一鍵複製直接貼進 LINE 群組就能繼續揪朋友。</p>
+        <div class="seg-row">
+          <button type="button" id="copy-summary-btn" class="action-btn primary">{SITE_ICONS["copy"]}<span>一鍵複製 LINE 群組摘要</span></button>
+          <button type="button" id="share-summary-btn" class="action-btn" hidden>{SITE_ICONS["share"]}<span>用手機分享給朋友</span></button>
+        </div>
+        <textarea id="summary-output" class="code-textarea" readonly rows="8" aria-label="LINE 群組揪團進度摘要"></textarea>
+      </article>
+
       <article class="card" id="phased-booking-card">
         <p class="section-tag">10 · 預訂順序與行事曆</p>
         <h2>確定人數與日期後的預訂步驟＆行事曆匯出（.ics）</h2>
@@ -3544,9 +3872,11 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
   <nav class="mobile-bottom-nav" aria-label="手機快捷導覽">
     <button type="button" class="mobile-nav-btn active" data-mobile-tab="overview" aria-current="page">{SITE_ICONS["calc"]}<span>試算</span></button>
     <button type="button" class="mobile-nav-btn" data-mobile-tab="tides">{SITE_ICONS["map"]}<span>地圖</span></button>
-    <button type="button" class="mobile-nav-btn" data-mobile-tab="vote">{SITE_ICONS["vote"]}<span>投票</span></button>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="vote">{SITE_ICONS["vote"]}<span>參加</span></button>
     <button type="button" class="mobile-nav-btn" data-mobile-tab="consensus">{SITE_ICONS["check"]}<span>共識</span></button>
   </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script id="canonical-data" type="application/json">{canonical_json}</script>
   <script id="route-map-data" type="application/json">{route_json}</script>
@@ -3563,14 +3893,17 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     var DEFAULT_ENDPOINT = DATA.meta.appsScriptEndpoint;
     var DEFAULT_ROOM = DATA.meta.defaultRoom || 'penghu2027';
     var LOCAL_STATE_KEY = 'penghu_2027_app_state_v1';
-    var VOTER_IDS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
+    var PRESET_VOTER_IDS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
     var DEFAULT_NAMES = {{ v1: '成員 1', v2: '成員 2', v3: '成員 3', v4: '成員 4', v5: '成員 5', v6: '成員 6' }};
+    var SWATCH_COLORS = ['#0F4C5C', '#B6524A', '#2E6F5E', '#6B5B45', '#3E5C8A', '#8B4A6B', '#7A6320', '#2C6E7A'];
+    var VOTER_ID_RE = /^[a-zA-Z0-9_-]{{1,32}}$/;
     var WEEKDAY_ZH = ['日', '一', '二', '三', '四', '五', '六'];
     var CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫'];
 
     var app = {{
       activeTab: 'overview',
       activeVoter: 'v1',
+      selectedColorIdx: 0,
       calc: {{ size: 4, duration: '3d2n', flightId: 'cyi', carId: 'c1_suv4', stayId: 'S03', windowId: 'winA' }},
       voters: {{}},
       checklist: {{}},
@@ -3578,6 +3911,83 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       weatherMode: 'sunny',
       mapDay: 'all'
     }};
+
+    function getRealVoteKeys(v) {{
+      if (!v || !v.votes) return [];
+      return Object.keys(v.votes).filter(function (k) {{
+        return k.charAt(0) !== '_' && Boolean(v.votes[k]);
+      }});
+    }}
+
+    function getVoterPickCount(v) {{
+      if (!v) return 0;
+      var multi = 0;
+      if (v.multiPicks) {{
+        Object.keys(v.multiPicks).forEach(function (k) {{
+          if (Array.isArray(v.multiPicks[k]) && v.multiPicks[k].length > 0) multi += 1;
+        }});
+      }}
+      return getRealVoteKeys(v).length + multi;
+    }}
+
+    function hasRealVotes(v) {{
+      return getVoterPickCount(v) > 0;
+    }}
+
+    function getCoreProgressCount(v) {{
+      if (!v) return 0;
+      var c = 0;
+      if (v.votes && v.votes.q_party) c += 1;
+      if (v.votes && v.votes.q_duration) c += 1;
+      if (v.multiPicks && Array.isArray(v.multiPicks.window) && v.multiPicks.window.length > 0) c += 1;
+      if (v.multiPicks && Array.isArray(v.multiPicks.stay) && v.multiPicks.stay.length > 0) c += 1;
+      return c;
+    }}
+
+    function getVoterDisplayName(vid) {{
+      var v = app.voters[vid];
+      if (v && v.nickname) return v.nickname;
+      return DEFAULT_NAMES[vid] || vid;
+    }}
+
+    function getVoterColor(vid, fallbackIdx) {{
+      var v = app.voters[vid];
+      if (v && v.votes && v.votes._color !== undefined) {{
+        var ci = parseInt(v.votes._color, 10);
+        if (!isNaN(ci) && ci >= 0 && ci < SWATCH_COLORS.length) return SWATCH_COLORS[ci];
+      }}
+      var presetIdx = PRESET_VOTER_IDS.indexOf(vid);
+      if (presetIdx !== -1) return SWATCH_COLORS[presetIdx % SWATCH_COLORS.length];
+      return SWATCH_COLORS[(fallbackIdx || 0) % SWATCH_COLORS.length];
+    }}
+
+    function getOrderedAllVoterKeys() {{
+      var seen = {{}};
+      var out = [];
+      PRESET_VOTER_IDS.forEach(function (vid) {{
+        if (app.voters[vid]) {{ seen[vid] = true; out.push(vid); }}
+      }});
+      Object.keys(app.voters).forEach(function (vid) {{
+        if (!seen[vid] && app.voters[vid]) {{ seen[vid] = true; out.push(vid); }}
+      }});
+      return out;
+    }}
+
+    function getRosterVoterIds() {{
+      return getOrderedAllVoterKeys().filter(function (vid) {{
+        var v = app.voters[vid];
+        if (!v) return false;
+        if (hasRealVotes(v)) return true;
+        if (PRESET_VOTER_IDS.indexOf(vid) === -1) return Boolean(v.nickname || v.updatedAt > 0);
+        return Boolean(v.updatedAt > 0 && v.nickname && v.nickname !== DEFAULT_NAMES[vid]);
+      }});
+    }}
+
+    function getSubmittedVoterIds() {{
+      return getOrderedAllVoterKeys().filter(function (vid) {{
+        return hasRealVotes(app.voters[vid]);
+      }});
+    }}
 
     function loadLocal() {{
       try {{
@@ -3588,14 +3998,14 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
             if (p.calc) Object.assign(app.calc, p.calc);
             if (p.voters) app.voters = p.voters;
             if (p.checklist) app.checklist = p.checklist;
-            if (p.activeVoter && VOTER_IDS.indexOf(p.activeVoter) !== -1) app.activeVoter = p.activeVoter;
+            if (p.activeVoter && VOTER_ID_RE.test(p.activeVoter)) app.activeVoter = p.activeVoter;
           }}
         }}
       }} catch (e) {{}}
       try {{
         var qs = new URLSearchParams(location.search || '');
         var asV = qs.get('as') || qs.get('voter');
-        if (asV && VOTER_IDS.indexOf(asV) !== -1) app.activeVoter = asV;
+        if (asV && VOTER_ID_RE.test(asV)) app.activeVoter = asV;
         var snap = qs.get('snap');
         if (snap) {{
           var dec = JSON.parse(decodeURIComponent(escape(atob(snap))));
@@ -3650,6 +4060,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         }});
         if (changed) {{
           saveLocal();
+          renderCalculator();
           renderVoteForm();
           renderConsensus();
           renderChecklist();
@@ -3781,6 +4192,20 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       document.querySelectorAll('[data-track-filter]').forEach(function (b) {{
         b.classList.toggle('active', b.getAttribute('data-track-filter') === app.trackFilter);
       }});
+
+      var durLabel = dur === '3d2n' ? '3天2夜' : '4天3夜';
+      var heroBudgetChip = document.getElementById('hero-budget-chip');
+      if (heroBudgetChip) {{
+        heroBudgetChip.textContent = '預估 ' + fmtNtd(totalPer) + '／人（' + durLabel + '・' + sz + '人）';
+      }}
+      var voteTagsEl = document.getElementById('vote-budget-tags');
+      if (voteTagsEl) {{
+        voteTagsEl.textContent = '目前試算：' + sz + ' 人 × ' + durLabel + ' × ' + flight.shortLabel + ' × ' + stay.name;
+      }}
+      var voteFigEl = document.getElementById('vote-budget-figure');
+      if (voteFigEl) {{
+        voteFigEl.textContent = '預估 ' + fmtNtd(totalPer) + '／人（整團 ' + fmtNtd(groupTotal) + '）';
+      }}
     }}
 
     function escapeUi(s) {{
@@ -3896,35 +4321,115 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     }}
 
     function ensureVoter(vid) {{
-      if (!app.voters[vid]) app.voters[vid] = {{ votes: {{}}, multiPicks: {{}}, nickname: DEFAULT_NAMES[vid], updatedAt: 0 }};
+      if (!app.voters[vid]) {{
+        app.voters[vid] = {{
+          votes: {{ _color: String(app.selectedColorIdx || 0) }},
+          multiPicks: {{}},
+          nickname: DEFAULT_NAMES[vid] || vid,
+          updatedAt: 0
+        }};
+      }} else if (!app.voters[vid].votes) {{
+        app.voters[vid].votes = {{}};
+      }}
       return app.voters[vid];
     }}
 
-    function renderVoterBar() {{
-      var bar = document.getElementById('voter-selector-bar');
-      bar.innerHTML = VOTER_IDS.map(function (vid) {{
-        var v = app.voters[vid];
-        var label = (v && v.nickname) ? v.nickname : DEFAULT_NAMES[vid];
-        var count = v ? (Object.keys(v.votes || {{}}).length + Object.keys(v.multiPicks || {{}}).filter(function (k) {{ return (v.multiPicks[k] || []).length > 0; }}).length) : 0;
-        return '<button type="button" class="voter-pill' + (vid === app.activeVoter ? ' active' : '') + '" data-voter="' + vid + '">' +
-          label + (count > 0 ? ' ✓' : '') + '</button>';
+    function renderColorSwatches() {{
+      var box = document.getElementById('color-swatches');
+      if (!box) return;
+      box.innerHTML = SWATCH_COLORS.map(function (hex, idx) {{
+        var active = idx === app.selectedColorIdx;
+        return '<button type="button" class="swatch-btn' + (active ? ' is-active' : '') + '" data-swatch-idx="' + idx + '" style="background:' + hex + '" aria-label="選擇代表色 ' + (idx + 1) + '" aria-pressed="' + (active ? 'true' : 'false') + '"></button>';
       }}).join('');
-      var cur = ensureVoter(app.activeVoter);
-      document.getElementById('voter-nickname-input').value = cur.nickname || DEFAULT_NAMES[app.activeVoter];
+    }}
+
+    function renderVoterBar() {{
+      renderColorSwatches();
+      var container = document.getElementById('voter-tabs-container');
+      var roster = getRosterVoterIds();
+      if (container) {{
+        container.innerHTML = roster.map(function (vid, idx) {{
+          var v = app.voters[vid];
+          var label = getVoterDisplayName(vid);
+          var color = getVoterColor(vid, idx);
+          var coreCnt = getCoreProgressCount(v);
+          var isActive = (vid === app.activeVoter);
+          var styleAttr = isActive ? ' style="background:' + color + ';border-color:' + color + '"' : '';
+          return '<button type="button" class="voter-btn' + (isActive ? ' is-active' : '') + '" data-voter="' + escapeUi(vid) + '"' + styleAttr + '>' +
+            '<span class="voter-dot" style="background:' + color + '"></span>' +
+            '<span>' + escapeUi(label) + '</span>' +
+            '<span class="voter-count">' + coreCnt + '/4</span>' +
+          '</button>';
+        }}).join('');
+      }}
+      var hintEl = document.getElementById('active-voter-hint');
+      if (hintEl) {{
+        if (!roster.length) {{
+          hintEl.textContent = '尚未有朋友加入：先輸入名字、選代表色並點「加入／開始填寫」';
+        }} else if (roster.indexOf(app.activeVoter) !== -1) {{
+          hintEl.textContent = '目前正在幫「' + getVoterDisplayName(app.activeVoter) + '」填寫（每次勾選自動雲端同步）';
+        }} else {{
+          hintEl.textContent = '點上方朋友姓名可切換編輯，或輸入新朋友名字直接加入';
+        }}
+      }}
+    }}
+
+    function joinOrUpdateFriend() {{
+      var nickInput = document.getElementById('new-friend-nick');
+      var nick = (nickInput ? nickInput.value.trim() : '').slice(0, 20);
+      if (!nick) {{
+        if (nickInput) nickInput.focus();
+        showToast('請先輸入你的名字或暱稱！');
+        return;
+      }}
+      var matchedVid = null;
+      var lowerNick = nick.toLowerCase();
+      getOrderedAllVoterKeys().some(function (vid) {{
+        var v = app.voters[vid];
+        if (v && v.nickname && v.nickname.trim().toLowerCase() === lowerNick) {{
+          matchedVid = vid;
+          return true;
+        }}
+        return false;
+      }});
+      var toastMsg = '';
+      if (matchedVid) {{
+        app.activeVoter = matchedVid;
+        var mv = ensureVoter(matchedVid);
+        mv.votes._color = String(app.selectedColorIdx);
+        mv.updatedAt = Date.now();
+        toastMsg = '已切換為「' + mv.nickname + '」，可直接修改意願';
+      }} else {{
+        var vid = 'f_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+        while (app.voters[vid]) {{
+          vid = 'f_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        }}
+        app.voters[vid] = {{
+          votes: {{ _color: String(app.selectedColorIdx) }},
+          multiPicks: {{}},
+          nickname: nick,
+          updatedAt: Date.now()
+        }};
+        app.activeVoter = vid;
+        toastMsg = '已加入「' + nick + '」！請在下方勾選 4 題意願';
+      }}
+      if (nickInput) nickInput.value = '';
+      saveLocal();
+      renderVoteForm();
+      renderConsensus();
+      syncMgr.schedulePush(app.activeVoter, app.voters[app.activeVoter]);
+      showToast(toastMsg);
     }}
 
     function updateVoteProgress(v) {{
-      var coreCount = 0;
-      if (v.votes && v.votes.q_party) coreCount += 1;
-      if (v.votes && v.votes.q_duration) coreCount += 1;
-      if (v.multiPicks && Array.isArray(v.multiPicks.window) && v.multiPicks.window.length > 0) coreCount += 1;
-      if (v.multiPicks && Array.isArray(v.multiPicks.stay) && v.multiPicks.stay.length > 0) coreCount += 1;
+      var coreCount = getCoreProgressCount(v);
       var optCount = 0;
       if (v.multiPicks && Array.isArray(v.multiPicks.food) && v.multiPicks.food.length > 0) optCount += 1;
       if (v.multiPicks && Array.isArray(v.multiPicks.diet) && v.multiPicks.diet.length > 0) optCount += 1;
       if (v.multiPicks && Array.isArray(v.multiPicks.backup) && v.multiPicks.backup.length > 0) optCount += 1;
       var pct = Math.round((coreCount / 4) * 100);
       var txtEl = document.getElementById('vote-progress-text');
+      var readoutEl = document.getElementById('progress-readout');
       var fillEl = document.getElementById('vote-progress-fill');
       var jumpEl = document.getElementById('vote-done-jump-btn');
       var optBadge = document.getElementById('vote-opt-badge');
@@ -3932,6 +4437,9 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         txtEl.textContent = coreCount === 4
           ? '✅ 核心 4 題已完成（4 / 4）！可繼續選填下方偏好或直接看共識'
           : '核心 4 題進度：' + coreCount + ' / 4 題（約 1 分鐘完成）';
+      }}
+      if (readoutEl) {{
+        readoutEl.textContent = '目前進度：' + coreCount + ' / 4 核心題';
       }}
       if (fillEl) fillEl.style.width = pct + '%';
       if (jumpEl) jumpEl.hidden = (coreCount < 4);
@@ -3947,12 +4455,12 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
 
     function renderVoteForm() {{
       renderVoterBar();
-      var v = ensureVoter(app.activeVoter);
+      var v = app.voters[app.activeVoter] || {{ votes: {{}}, multiPicks: {{}} }};
       document.querySelectorAll('#vote-form input[data-qid]').forEach(function (inp) {{
         var qid = inp.getAttribute('data-qid');
         var mode = inp.getAttribute('data-mode');
         var mkey = inp.getAttribute('data-mkey');
-        if (mode === 'single') inp.checked = (v.votes && v.votes[qid] === inp.value);
+        if (mode === 'single') inp.checked = Boolean(v.votes && v.votes[qid] === inp.value);
         else {{
           var arr = (v.multiPicks && v.multiPicks[mkey]) ? v.multiPicks[mkey] : [];
           inp.checked = arr.indexOf(inp.value) !== -1;
@@ -3961,20 +4469,46 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       updateVoteProgress(v);
     }}
 
+    function renderLineSummary(activeList, topLeaders) {{
+      var outEl = document.getElementById('summary-output');
+      if (!outEl) return;
+      var base = location.href.split('?')[0].split('#')[0];
+      var p = syncMgr.buildSyncParams();
+      var shareUrl = base + (p ? '?' + p : '');
+      var w = DATA.windows.find(function (x) {{ return x.id === app.calc.windowId; }}) || DATA.windows[0];
+      var durTxt = app.calc.duration === '3d2n' ? '3天2夜' : '4天3夜';
+      var heroBudgetEl = document.getElementById('hero-budget-chip');
+      var budgetStr = heroBudgetEl ? heroBudgetEl.textContent : '';
+      var lines = ['🏝️ 【2027 寒假澎湖慢旅】揪團表態進度'];
+      if (!activeList || !activeList.length) {{
+        lines.push('目前還沒有人填表態（時間與人數都還很彈性，歡迎 5 秒先卡意願！）');
+      }} else {{
+        var names = activeList.map(function (vid) {{ return getVoterDisplayName(vid); }});
+        lines.push('👥 已表態（' + activeList.length + ' 人）：' + names.join('、'));
+        if (topLeaders) {{
+          if (topLeaders.q_window) lines.push('📅 最夯梯次：' + topLeaders.q_window);
+          if (topLeaders.q_duration) lines.push('⏱️ 天數傾向：' + topLeaders.q_duration);
+          if (topLeaders.q_stay) lines.push('🏡 住宿偏好：' + topLeaders.q_stay);
+        }}
+      }}
+      lines.push('💰 試算參考（' + app.calc.size + '人・' + durTxt + '・' + w.label + '）：' + budgetStr);
+      lines.push('👉 點開 5 秒加入表態＆看地圖：' + shareUrl);
+      outEl.value = lines.join('\\n');
+    }}
+
     function renderConsensus() {{
-      var activeList = VOTER_IDS.filter(function (vid) {{
-        var v = app.voters[vid];
-        if (!v) return false;
-        var hasSingle = v.votes && Object.keys(v.votes).length > 0;
-        var hasMulti = v.multiPicks && Object.keys(v.multiPicks).some(function (k) {{ return (v.multiPicks[k] || []).length > 0; }});
-        return hasSingle || hasMulti;
-      }});
+      var activeList = getSubmittedVoterIds();
+      var heroCountChip = document.getElementById('hero-count-chip');
+      if (heroCountChip) heroCountChip.textContent = '目前 ' + activeList.length + ' 人已表態';
+      var tabBadge = document.getElementById('tab-count-badge');
+      if (tabBadge) tabBadge.textContent = activeList.length + '人';
 
       var sumEl = document.getElementById('consensus-voters-summary');
       if (!activeList.length) {{
-        sumEl.innerHTML = '<div class="alert-box" style="grid-column:1/-1">尚無成員提交投票，請先到「3. 我要投票」勾選你的選項。</div>';
+        sumEl.innerHTML = '<div class="alert-box" style="grid-column:1/-1">尚無成員提交投票，請先到「3. 我要參加」輸入名字並勾選你的選項。</div>';
         document.getElementById('consensus-leaderboard').innerHTML = '';
         document.getElementById('consensus-diet-alert').hidden = true;
+        renderLineSummary([], null);
         return;
       }}
 
@@ -3984,22 +4518,22 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         return o ? o.label.split('（')[0].split('｜')[0] : oid;
       }}
 
-      sumEl.innerHTML = activeList.map(function (vid) {{
+      sumEl.innerHTML = activeList.map(function (vid, idx) {{
         var v = app.voters[vid];
-        var name = v.nickname || DEFAULT_NAMES[vid];
+        var name = getVoterDisplayName(vid);
+        var color = getVoterColor(vid, idx);
         var wins = (v.multiPicks && v.multiPicks.window && v.multiPicks.window.length)
           ? v.multiPicks.window.map(function (wid) {{ return optLabel('q_window', wid); }}).join('、')
           : '未選梯次';
         var pTxt = (v.votes && v.votes.q_party) ? optLabel('q_party', v.votes.q_party) : '未選';
         var dTxt = (v.votes && v.votes.q_duration) ? optLabel('q_duration', v.votes.q_duration) : '未選';
-        return '<div class="voter-summary-card"><strong>' + escapeUi(name) + '</strong><div>人數偏好：' + escapeUi(pTxt) +
+        return '<div class="voter-summary-card"><div class="voter-summary-head"><span class="voter-dot" style="background:' + color + '"></span><strong>' + escapeUi(name) + '</strong></div><div>人數偏好：' + escapeUi(pTxt) +
           '</div><div>天數：' + escapeUi(dTxt) + '</div><div>可配合梯次：' + escapeUi(wins) + '</div></div>';
       }}).join('');
 
-      // Check dietary warnings across all voters
       var dietAlerts = [];
       activeList.forEach(function (vid) {{
-        var v = app.voters[vid], name = v.nickname || DEFAULT_NAMES[vid];
+        var v = app.voters[vid], name = getVoterDisplayName(vid);
         var d = (v.multiPicks && v.multiPicks.diet) || [];
         if (d.indexOf('no_raw') !== -1) dietAlerts.push(name + '：不吃生食');
         if (d.indexOf('no_beef') !== -1) dietAlerts.push(name + '：不吃牛');
@@ -4012,31 +4546,51 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         dietBox.innerHTML = '<strong>🍽️ 全團飲食忌口交集提醒：</strong>' + dietAlerts.join(' ｜ ');
       }} else dietBox.hidden = true;
 
+      var topLeaders = {{}};
       var lbHtml = [];
       DATA.voteQuestions.forEach(function (q) {{
         if (q.id === 'q_dietary') return;
         var counts = {{}};
-        q.options.forEach(function (o) {{ counts[o.id] = 0; }});
-        activeList.forEach(function (vid) {{
+        var votersByOpt = {{}};
+        q.options.forEach(function (o) {{ counts[o.id] = 0; votersByOpt[o.id] = []; }});
+        activeList.forEach(function (vid, idx) {{
           var v = app.voters[vid];
+          var voterMeta = {{ name: getVoterDisplayName(vid), color: getVoterColor(vid, idx) }};
           if (q.mode === 'single') {{
             var picked = v.votes && v.votes[q.id];
-            if (picked && counts.hasOwnProperty(picked)) counts[picked] += 1;
+            if (picked && counts.hasOwnProperty(picked)) {{
+              counts[picked] += 1;
+              votersByOpt[picked].push(voterMeta);
+            }}
           }} else {{
             var arr = (v.multiPicks && v.multiPicks[q.multiKey]) || [];
-            arr.forEach(function (oid) {{ if (counts.hasOwnProperty(oid)) counts[oid] += 1; }});
+            arr.forEach(function (oid) {{
+              if (counts.hasOwnProperty(oid)) {{
+                counts[oid] += 1;
+                votersByOpt[oid].push(voterMeta);
+              }}
+            }});
           }}
         }});
         var ranked = q.options.slice().sort(function (a, b) {{ return counts[b.id] - counts[a.id]; }}).slice(0, 3);
+        if (ranked.length && counts[ranked[0].id] > 0) {{
+          topLeaders[q.id] = optLabel(q.id, ranked[0].id) + '（' + counts[ranked[0].id] + '票）';
+        }}
         lbHtml.push('<div class="consensus-q-block"><strong>' + escapeUi(q.title) + '</strong>' +
           ranked.map(function (o, rIdx) {{
             var c = counts[o.id], pct = Math.round((c / activeList.length) * 100);
             var isLeader = (rIdx === 0 && c > 0);
+            var chips = votersByOpt[o.id].length
+              ? '<div class="voter-chip-list">' + votersByOpt[o.id].map(function (vp) {{
+                  return '<span class="voter-chip"><span class="voter-dot" style="background:' + vp.color + '"></span>' + escapeUi(vp.name) + '</span>';
+                }}).join('') + '</div>'
+              : '';
             return '<div class="consensus-row' + (isLeader ? ' is-leader' : '') + '"><div class="consensus-row-head"><span>' + escapeUi(o.label) + '</span><strong>' + c + '/' + activeList.length + ' 票</strong></div>' +
-              '<div class="consensus-bar"><div class="consensus-fill" style="width:' + pct + '%"></div></div></div>';
+              '<div class="consensus-bar"><div class="consensus-fill" style="width:' + pct + '%"></div></div>' + chips + '</div>';
           }}).join('') + '</div>');
       }});
       document.getElementById('consensus-leaderboard').innerHTML = lbHtml.join('');
+      renderLineSummary(activeList, topLeaders);
     }}
 
     function renderChecklist() {{
@@ -4067,7 +4621,17 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       ind.style.transform = 'translate3d(' + left + 'px, 0, 0) scaleX(' + width + ')';
     }}
 
-    function switchTab(tabId, scrollTargetId) {{
+    var toastTimer = null;
+    function showToast(msg) {{
+      var el = document.getElementById('toast');
+      if (!el || !msg) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {{ el.classList.remove('show'); }}, 2200);
+    }}
+
+    function switchTab(tabId, scrollTargetId, openDetailsId) {{
       app.activeTab = tabId;
       document.querySelectorAll('.tab-btn').forEach(function (b) {{
         b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === tabId));
@@ -4084,6 +4648,10 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       }});
       if (tabId === 'tides') {{
         setTimeout(function () {{ routeMapCtrl.invalidateSize(); }}, 50);
+      }}
+      if (openDetailsId) {{
+        var det = document.getElementById(openDetailsId);
+        if (det) det.open = true;
       }}
       if (scrollTargetId) {{
         setTimeout(function () {{
@@ -4119,13 +4687,16 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         navigator.clipboard.writeText(txt).then(function () {{
           if (fb) fb.textContent = msg;
           flashCopyBtn(btn, btnLabel);
+          showToast(msg);
         }}).catch(function () {{
           if (fb) fb.textContent = txt;
           flashCopyBtn(btn, btnLabel);
+          showToast(msg);
         }});
       }} else {{
         if (fb) fb.textContent = msg + '：' + txt;
         flashCopyBtn(btn, btnLabel);
+        showToast(msg);
       }}
     }}
 
@@ -4140,7 +4711,8 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       b.addEventListener('click', function () {{
         var t = b.getAttribute('data-jump-tab');
         var target = b.getAttribute('data-jump-target');
-        switchTab(t, target ? target : null);
+        var openDet = b.getAttribute('data-open-details');
+        switchTab(t, target ? target : null, openDet || '');
       }});
     }});
     document.querySelectorAll('[data-calc-size]').forEach(function (b) {{
@@ -4212,18 +4784,27 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       saveLocal(); renderCalculator();
       window.scrollTo({{ top: 0, behavior: 'smooth' }});
     }});
-    document.getElementById('voter-selector-bar').addEventListener('click', function (e) {{
+    document.getElementById('color-swatches').addEventListener('click', function (e) {{
+      var sw = e.target.closest('[data-swatch-idx]');
+      if (!sw) return;
+      app.selectedColorIdx = Number(sw.getAttribute('data-swatch-idx')) || 0;
+      renderColorSwatches();
+    }});
+    document.getElementById('join-friend-btn').addEventListener('click', joinOrUpdateFriend);
+    document.getElementById('new-friend-nick').addEventListener('keydown', function (e) {{
+      if (e.key === 'Enter') {{ e.preventDefault(); joinOrUpdateFriend(); }}
+    }});
+    document.getElementById('voter-tabs-container').addEventListener('click', function (e) {{
       var btn = e.target.closest('[data-voter]');
       if (!btn) return;
       app.activeVoter = btn.getAttribute('data-voter');
       saveLocal(); renderVoteForm();
     }});
-    document.getElementById('voter-nickname-input').addEventListener('input', function (e) {{
-      var v = ensureVoter(app.activeVoter);
-      v.nickname = e.target.value.trim().slice(0, 20) || DEFAULT_NAMES[app.activeVoter];
-      v.updatedAt = Date.now();
-      saveLocal(); renderVoterBar(); renderConsensus(); updateVoteProgress(v);
-      syncMgr.schedulePush(app.activeVoter, v);
+    document.getElementById('tools-toggle-btn').addEventListener('click', function () {{
+      var drawer = document.getElementById('voter-tools-drawer');
+      if (!drawer) return;
+      var open = drawer.classList.toggle('is-open');
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
     }});
     document.getElementById('vote-form').addEventListener('change', function (e) {{
       var inp = e.target;
@@ -4247,11 +4828,15 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     }});
     document.getElementById('reset-active-voter-btn').addEventListener('click', function () {{
       var cur = ensureVoter(app.activeVoter);
-      var name = cur.nickname || DEFAULT_NAMES[app.activeVoter];
+      var name = getVoterDisplayName(app.activeVoter);
       if (!window.confirm('確定要清空「' + name + '」的所有投票選擇嗎？（不會影響其他成員）')) return;
-      app.voters[app.activeVoter] = {{ votes: {{}}, multiPicks: {{}}, nickname: name, updatedAt: Date.now() }};
+      var keepColor = cur && cur.votes && cur.votes._color ? cur.votes._color : undefined;
+      var nextVotes = {{}};
+      if (keepColor !== undefined) nextVotes._color = keepColor;
+      app.voters[app.activeVoter] = {{ votes: nextVotes, multiPicks: {{}}, nickname: name, updatedAt: Date.now() }};
       saveLocal(); renderVoteForm(); renderConsensus();
       syncMgr.schedulePush(app.activeVoter, app.voters[app.activeVoter]);
+      showToast('已清空「' + name + '」的投票');
     }});
     document.getElementById('manual-sync-btn').addEventListener('click', function () {{ syncMgr.pullNow(true); }});
     document.getElementById('apply-sync-cfg-btn').addEventListener('click', function () {{
@@ -4282,6 +4867,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
           navigator.clipboard.writeText(url).then(function () {{
             if (hfb) hfb.textContent = '已複製共用網址！';
             flashCopyBtn(heroShareBtn, '已複製網址');
+            showToast('已複製共用網址，可直接貼到群組！');
           }}).catch(function () {{
             if (hfb) hfb.textContent = url;
             flashCopyBtn(heroShareBtn, '已複製網址');
@@ -4290,6 +4876,23 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
           if (hfb) hfb.textContent = url;
           flashCopyBtn(heroShareBtn, '已複製網址');
         }}
+      }});
+    }}
+    var copySummaryBtn = document.getElementById('copy-summary-btn');
+    if (copySummaryBtn) {{
+      copySummaryBtn.addEventListener('click', function () {{
+        var outEl = document.getElementById('summary-output');
+        var txt = outEl ? outEl.value : '';
+        copyText(txt, '已複製 LINE 群組摘要！', this, '已複製摘要');
+      }});
+    }}
+    var shareSummaryBtn = document.getElementById('share-summary-btn');
+    if (shareSummaryBtn && navigator.share) {{
+      shareSummaryBtn.hidden = false;
+      shareSummaryBtn.addEventListener('click', function () {{
+        var outEl = document.getElementById('summary-output');
+        var txt = outEl ? outEl.value : '';
+        navigator.share({{ title: '2027 寒假澎湖慢旅揪團進度', text: txt }}).catch(function () {{}});
       }});
     }}
     document.getElementById('copy-room-url-btn').addEventListener('click', function () {{
@@ -4301,7 +4904,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       var base = location.href.split('?')[0].split('#')[0];
       var p = syncMgr.buildSyncParams();
       var url = base + '?as=' + encodeURIComponent(app.activeVoter) + (p ? '&' + p : '');
-      copyText(url, '已複製「' + (ensureVoter(app.activeVoter).nickname || app.activeVoter) + '」專屬網址', this, '已複製成員直連');
+      copyText(url, '已複製「' + getVoterDisplayName(app.activeVoter) + '」專屬網址', this, '已複製成員直連');
     }});
     document.getElementById('copy-relay-url-btn').addEventListener('click', function () {{
       var base = location.href.split('?')[0].split('#')[0];
