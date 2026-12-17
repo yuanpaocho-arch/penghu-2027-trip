@@ -503,6 +503,8 @@
       color: #721E1E;
     }
 
+    .vote-lock-notice { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #FFF4E5; color: #7A4A12; border: 1px solid #F0C48A; font-weight: 600; font-size: 0.92rem; }
+    #vote-form.is-locked .vote-opt { opacity: 0.55; cursor: not-allowed; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
 
@@ -1866,6 +1868,7 @@
           <div class="consensus-bar"><div class="consensus-fill" id="vote-progress-fill" style="width:0%"></div></div>
         </div>
 
+        <p id="vote-lock-notice" class="vote-lock-notice" hidden>🔒 請先在上方輸入你的名字並按「加入／開始填寫」，選項才會開放勾選（避免改到別人的答案）。</p>
         <form id="vote-form">
           <fieldset class="vote-q" data-qid="q_party"><legend>1. 你希望最終同行人數與用車配置？</legend><div class="vote-opts"><label class="vote-opt" for="vote_q_party_p4_suv"><input id="vote_q_party_p4_suv" type="radio" name="q_q_party" value="p4_suv" data-qid="q_party" data-mode="single" data-mkey=""><span>4 人團｜1 台 5 人座 SUV（每人車資最省、停車最靈活）</span></label><label class="vote-opt" for="vote_q_party_p5_mpv"><input id="vote_q_party_p5_mpv" type="radio" name="q_q_party" value="p5_mpv" data-qid="q_party" data-mode="single" data-mkey=""><span>5 人團｜1 台 9 人座商旅（Starex/Staria 一車熱鬧不擠行李）</span></label><label class="vote-opt" for="vote_q_party_p6_mpv"><input id="vote_q_party_p6_mpv" type="radio" name="q_q_party" value="p6_mpv" data-qid="q_party" data-mode="single" data-mkey=""><span>6 人團｜1 台 9 人座商旅（滿編包棟人均最划算）</span></label><label class="vote-opt" for="vote_q_party_p6_2car"><input id="vote_q_party_p6_2car" type="radio" name="q_q_party" value="p6_2car" data-qid="q_party" data-mode="single" data-mkey=""><span>5–6 人團｜2 台 5 人座雙車（自由分組買咖啡不綁死）</span></label><label class="vote-opt" for="vote_q_party_p_flex"><input id="vote_q_party_p_flex" type="radio" name="q_q_party" value="p_flex" data-qid="q_party" data-mode="single" data-mkey=""><span>都可以／看最後有幾位成行（以租汽車保暖為主）</span></label><label class="vote-opt" for="vote_q_party_scooter_budget"><input id="vote_q_party_scooter_budget" type="radio" name="q_q_party" value="scooter_budget" data-qid="q_party" data-mode="single" data-mkey=""><span>⚠️ 改租機車省車資（雙載 2–3 台｜冬風側風強不建議跨海、體感 10–12°C、行李須另找接駁寄放，每人僅省約 NT$450–600）</span></label></div><div id="vote-scooter-warning" class="alert-box alert-danger" style="margin:10px 0 0" hidden><strong>⚠️ 選擇「改租機車」前請先確認這 4 件事：</strong><ul style="margin:6px 0 0;padding-left:20px"><li><strong>強側風風險：</strong>1–2 月東北季風常態 4–6 級、陣風 7–9 級，騎經<strong>跨海大橋、白沙海堤、西嶼、風櫃洞</strong>側風極強，雙載易飄移。</li><li><strong>風寒體感僅 10–12°C：</strong>馬公→西嶼單程 45–50 分鐘，寒風吹拂手腳易凍僵，遇冷雨也無法像汽車直接進暖氣車內。</li><li><strong>行李無處載＋5 人須 1 人獨騎：</strong>4–6 人冬衣行李箱無法用機車載，機場往返＆退房後必須另找民宿接駁寄放；5 人團第 3 台機車須有 1 人單獨騎乘。</li><li><strong>整趟其實沒省多少：</strong>雙載 2–3 台每人整趟約 NT$400–600，只比租汽車（約 NT$988–1,008/人）省約 <strong>NT$450–600</strong>；僅建議「只待馬公市區＋湖西近郊」時考慮。</li></ul></div></fieldset><fieldset class="vote-q" data-qid="q_duration"><legend>2. 天數偏好（3 天 2 夜 vs 4 天 3 夜）？</legend><div class="vote-opts"><label class="vote-opt" for="vote_q_duration_d_3d2n"><input id="vote_q_duration_d_3d2n" type="radio" name="q_q_duration" value="d_3d2n" data-qid="q_duration" data-mode="single" data-mkey=""><span>3 天 2 夜（黃金主案｜配合 CYI 每日 1 班剛剛好、請假最少）</span></label><label class="vote-opt" for="vote_q_duration_d_4d3n"><input id="vote_q_duration_d_4d3n" type="radio" name="q_q_duration" value="d_4d3n" data-qid="q_duration" data-mode="single" data-mkey=""><span>4 天 3 夜（慢活放空｜多 1 整天看海＋防冬風延誤緩衝）</span></label><label class="vote-opt" for="vote_q_duration_d_any"><input id="vote_q_duration_d_any" type="radio" name="q_q_duration" value="d_any" data-qid="q_duration" data-mode="single" data-mkey=""><span>都可以（看大家有空的時間再決定）</span></label></div></fieldset><fieldset class="vote-q" data-qid="q_window"><legend>3. 我可以配合的寒假出發梯次（可複選，會連動下方日期與公休表）</legend><div class="vote-opts"><label class="vote-opt" for="vote_q_window_winA"><input id="vote_q_window_winA" type="checkbox" name="q_q_window" value="winA" data-qid="q_window" data-mode="multi" data-mkey="window"><span>梯次 A（寒假首週）｜01/19(二)–01/21(四) 或至 01/22(五)</span></label><label class="vote-opt" for="vote_q_window_winC"><input id="vote_q_window_winC" type="checkbox" name="q_q_window" value="winC" data-qid="q_window" data-mode="multi" data-mkey="window"><span>梯次 C（首週末）｜01/22(五)–01/24(日) 或至 01/25(一)</span></label><label class="vote-opt" for="vote_q_window_winE"><input id="vote_q_window_winE" type="checkbox" name="q_q_window" value="winE" data-qid="q_window" data-mode="multi" data-mkey="window"><span>梯次 E（1月底平日）｜01/26(二)–01/28(四) 或至 01/29(五)</span></label><label class="vote-opt" for="vote_q_window_winF"><input id="vote_q_window_winF" type="checkbox" name="q_q_window" value="winF" data-qid="q_window" data-mode="multi" data-mkey="window"><span>梯次 F（1月底黃金週末・超推）｜01/29(五)–01/31(日) 或至 02/01(一)</span></label><label class="vote-opt" for="vote_q_window_winD"><input id="vote_q_window_winD" type="checkbox" name="q_q_window" value="winD" data-qid="q_window" data-mode="multi" data-mkey="window"><span>梯次 D（初七年後）｜02/12(五)–02/14(日) 或至 02/15(一)</span></label><label class="vote-opt" for="vote_q_window_winB"><input id="vote_q_window_winB" type="checkbox" name="q_q_window" value="winB" data-qid="q_window" data-mode="multi" data-mkey="window"><span>梯次 B（年後開學前）｜02/15(一)–02/17(三) 或至 02/18(四)</span></label><label class="vote-opt" for="vote_q_window_win_tbd"><input id="vote_q_window_win_tbd" type="checkbox" name="q_q_window" value="win_tbd" data-qid="q_window" data-mode="multi" data-mkey="window"><span>目前日期還不確定（先保留彈性，等之後有空再回來改）</span></label></div></fieldset><fieldset class="vote-q" data-qid="q_stay_track"><legend>4. 住宿賽道與心儀旅宿（可複選「我也可以」）</legend><div class="vote-opts"><label class="vote-opt" for="vote_q_stay_track_S01"><input id="vote_q_stay_track_S01" type="checkbox" name="q_q_stay_track" value="S01" data-qid="q_stay_track" data-mode="multi" data-mkey="stay"><span>【市區高規】澎澄飯店（免稅商場共構＋恆溫暖氣，約 NT$1,750/人/晚）</span></label><label class="vote-opt" for="vote_q_stay_track_S02"><input id="vote_q_stay_track_S02" type="checkbox" name="q_q_stay_track" value="S02" data-qid="q_stay_track" data-mode="multi" data-mkey="stay"><span>【市區五星】福朋喜來登（海港百匯＋恆溫暖氣，約 NT$1,650–2,000/人/晚）</span></label><label class="vote-opt" for="vote_q_stay_track_S03"><input id="vote_q_stay_track_S03" type="checkbox" name="q_q_stay_track" value="S03" data-qid="q_stay_track" data-mode="multi" data-mkey="stay"><span>【市區平價】沐光之居（大金冷暖＋有電梯，約 NT$850–1,020/人/晚）</span></label><label class="vote-opt" for="vote_q_stay_track_S05"><input id="vote_q_stay_track_S05" type="checkbox" name="q_q_stay_track" value="S05" data-qid="q_stay_track" data-mode="multi" data-mkey="stay"><span>【4–6人包棟】好漫行旅（客廳廚房遊戲機防風聚會，約 NT$1,033–1,550/人/晚）</span></label><label class="vote-opt" for="vote_q_stay_track_S06"><input id="vote_q_stay_track_S06" type="checkbox" name="q_q_stay_track" value="S06" data-qid="q_stay_track" data-mode="multi" data-mkey="stay"><span>【山水設計】朗朗山水（清水模＋免治馬桶，約 NT$1,167–1,400/人/晚）</span></label><label class="vote-opt" for="vote_q_stay_track_S07"><input id="vote_q_stay_track_S07" type="checkbox" name="q_q_stay_track" value="S07" data-qid="q_stay_track" data-mode="multi" data-mkey="stay"><span>【山水省錢】沙灘城堡（11–3月 6 折＋沙灘第一排，約 NT$900–1,260/人/晚）</span></label><label class="vote-opt" for="vote_q_stay_track_S09"><input id="vote_q_stay_track_S09" type="checkbox" name="q_q_stay_track" value="S09" data-qid="q_stay_track" data-mode="multi" data-mkey="stay"><span>【湖西美學】緣民宿 ENISHI（11–4月淡季價＋近機場奎壁山，約 NT$1,450/人/晚）</span></label><label class="vote-opt" for="vote_q_stay_track_S10"><input id="vote_q_stay_track_S10" type="checkbox" name="q_q_stay_track" value="S10" data-qid="q_stay_track" data-mode="multi" data-mkey="stay"><span>【北環安靜】遇見祕境／23.5蔚藍（白沙西嶼看海放空，約 NT$1,067–1,400/人/晚）</span></label></div></fieldset>
           <details class="vote-optional-details" id="vote-optional-details">
@@ -3522,7 +3525,7 @@
 
     var app = {
       activeTab: 'overview',
-      activeVoter: 'v1',
+      activeVoter: '',
       selectedColorIdx: 0,
       calc: { size: 4, duration: '3d2n', flightId: 'cyi', carId: 'c1_suv4', stayId: 'S03', windowId: 'winA' },
       voters: {},
@@ -3618,7 +3621,11 @@
             if (p.calc) Object.assign(app.calc, p.calc);
             if (p.voters) app.voters = p.voters;
             if (p.checklist) app.checklist = p.checklist;
-            if (p.activeVoter && VOTER_ID_RE.test(p.activeVoter)) app.activeVoter = p.activeVoter;
+            // 舊版會把預設的 v1 存進來；只還原本機真的選過的身分，避免新訪客蓋掉「成員 1」
+            if (p.activeVoter && VOTER_ID_RE.test(p.activeVoter) &&
+                (p.activeVoterChosen || PRESET_VOTER_IDS.indexOf(p.activeVoter) === -1)) {
+              app.activeVoter = p.activeVoter;
+            }
           }
         }
       } catch (e) {}
@@ -3642,7 +3649,8 @@
     function saveLocal() {
       try {
         localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify({
-          activeVoter: app.activeVoter, calc: app.calc, voters: app.voters, checklist: app.checklist
+          activeVoter: app.activeVoter, activeVoterChosen: hasActiveVoter(),
+          calc: app.calc, voters: app.voters, checklist: app.checklist
         }));
       } catch (e) {}
     }
@@ -3986,6 +3994,8 @@
       if (hintEl) {
         if (!roster.length) {
           hintEl.textContent = '尚未有朋友加入：先輸入名字、選代表色並點「加入／開始填寫」';
+        } else if (!hasActiveVoter()) {
+          hintEl.textContent = '請先輸入你的名字並按「加入／開始填寫」；如果你已經填過，點上方自己的名字即可修改';
         } else if (roster.indexOf(app.activeVoter) !== -1) {
           hintEl.textContent = '目前正在幫「' + getVoterDisplayName(app.activeVoter) + '」填寫（每次勾選自動雲端同步）';
         } else {
@@ -4073,13 +4083,32 @@
       }
     }
 
+    function hasActiveVoter() {
+      return Boolean(app.activeVoter && VOTER_ID_RE.test(app.activeVoter));
+    }
+
+    function promptJoinFirst() {
+      var nickInput = document.getElementById('new-friend-nick');
+      if (nickInput) {
+        nickInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        nickInput.focus();
+      }
+      showToast('請先輸入你的名字並按「加入／開始填寫」，再開始投票！');
+    }
+
     function renderVoteForm() {
       renderVoterBar();
-      var v = app.voters[app.activeVoter] || { votes: {}, multiPicks: {} };
+      var locked = !hasActiveVoter();
+      var formEl = document.getElementById('vote-form');
+      if (formEl) formEl.classList.toggle('is-locked', locked);
+      var lockEl = document.getElementById('vote-lock-notice');
+      if (lockEl) lockEl.hidden = !locked;
+      var v = (!locked && app.voters[app.activeVoter]) || { votes: {}, multiPicks: {} };
       document.querySelectorAll('#vote-form input[data-qid]').forEach(function (inp) {
         var qid = inp.getAttribute('data-qid');
         var mode = inp.getAttribute('data-mode');
         var mkey = inp.getAttribute('data-mkey');
+        inp.disabled = locked;
         if (mode === 'single') inp.checked = Boolean(v.votes && v.votes[qid] === inp.value);
         else {
           var arr = (v.multiPicks && v.multiPicks[mkey]) ? v.multiPicks[mkey] : [];
@@ -4429,6 +4458,11 @@
     document.getElementById('vote-form').addEventListener('change', function (e) {
       var inp = e.target;
       if (!inp || !inp.getAttribute('data-qid')) return;
+      if (!hasActiveVoter()) {
+        renderVoteForm();
+        promptJoinFirst();
+        return;
+      }
       var v = ensureVoter(app.activeVoter);
       var qid = inp.getAttribute('data-qid');
       var mode = inp.getAttribute('data-mode');
@@ -4446,7 +4480,15 @@
       saveLocal(); renderVoterBar(); renderConsensus(); updateVoteProgress(v);
       syncMgr.schedulePush(app.activeVoter, v);
     });
+    document.getElementById('vote-form').addEventListener('click', function (e) {
+      if (hasActiveVoter()) return;
+      if (e.target && e.target.closest && e.target.closest('.vote-opt, input[data-qid]')) {
+        e.preventDefault();
+        promptJoinFirst();
+      }
+    });
     document.getElementById('reset-active-voter-btn').addEventListener('click', function () {
+      if (!hasActiveVoter()) { promptJoinFirst(); return; }
       var cur = ensureVoter(app.activeVoter);
       var name = getVoterDisplayName(app.activeVoter);
       if (!window.confirm('確定要清空「' + name + '」的所有投票選擇嗎？（不會影響其他成員）')) return;
@@ -4521,6 +4563,7 @@
       copyText(base + (p ? '?' + p : ''), '已複製共用同步網址，可直接貼到群組', this, '已複製共用網址');
     });
     document.getElementById('copy-voter-url-btn').addEventListener('click', function () {
+      if (!hasActiveVoter()) { promptJoinFirst(); return; }
       var base = location.href.split('?')[0].split('#')[0];
       var p = syncMgr.buildSyncParams();
       var url = base + '?as=' + encodeURIComponent(app.activeVoter) + (p ? '&' + p : '');
