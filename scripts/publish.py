@@ -283,6 +283,10 @@ def sync_to_drive(repo_dir: Path, args: argparse.Namespace) -> None:
     print(f"[4/4] 同步成品、研究檔與工具至 Google Drive（帳號：{args.account}）...")
     project_root = repo_dir.parent
     draft_dir = project_root / "preplan-draft"
+    if not draft_dir.is_dir():
+        sync_draft = project_root / "penghu-project-sync" / "preplan-draft"
+        if sync_draft.is_dir():
+            draft_dir = sync_draft
 
     with tempfile.TemporaryDirectory(prefix="penghu_publish_") as td:
         tmp_dir = Path(td)
