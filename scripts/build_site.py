@@ -1527,6 +1527,8 @@ SITE_CSS_BLOCK = r"""
       color: #721E1E;
     }
 
+    .vote-lock-notice { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #FFF4E5; color: #7A4A12; border: 1px solid #F0C48A; font-weight: 600; font-size: 0.92rem; }
+    #vote-form.is-locked .vote-opt { opacity: 0.55; cursor: not-allowed; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
 
@@ -3747,6 +3749,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
           <div class="consensus-bar"><div class="consensus-fill" id="vote-progress-fill" style="width:0%"></div></div>
         </div>
 
+        <p id="vote-lock-notice" class="vote-lock-notice" hidden>🔒 請先在上方輸入你的名字並按「加入／開始填寫」，選項才會開放勾選（避免改到別人的答案）。</p>
         <form id="vote-form">
           {"".join(core_vote_blocks)}
           <details class="vote-optional-details" id="vote-optional-details">
@@ -3902,7 +3905,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
 
     var app = {{
       activeTab: 'overview',
-      activeVoter: 'v1',
+      activeVoter: '',
       selectedColorIdx: 0,
       calc: {{ size: 4, duration: '3d2n', flightId: 'cyi', carId: 'c1_suv4', stayId: 'S03', windowId: 'winA' }},
       voters: {{}},
@@ -3998,7 +4001,11 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
             if (p.calc) Object.assign(app.calc, p.calc);
             if (p.voters) app.voters = p.voters;
             if (p.checklist) app.checklist = p.checklist;
-            if (p.activeVoter && VOTER_ID_RE.test(p.activeVoter)) app.activeVoter = p.activeVoter;
+            // 舊版會把預設的 v1 存進來；只還原本機真的選過的身分，避免新訪客蓋掉「成員 1」
+            if (p.activeVoter && VOTER_ID_RE.test(p.activeVoter) &&
+                (p.activeVoterChosen || PRESET_VOTER_IDS.indexOf(p.activeVoter) === -1)) {{
+              app.activeVoter = p.activeVoter;
+            }}
           }}
         }}
       }} catch (e) {{}}
@@ -4022,7 +4029,8 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     function saveLocal() {{
       try {{
         localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify({{
-          activeVoter: app.activeVoter, calc: app.calc, voters: app.voters, checklist: app.checklist
+          activeVoter: app.activeVoter, activeVoterChosen: hasActiveVoter(),
+          calc: app.calc, voters: app.voters, checklist: app.checklist
         }}));
       }} catch (e) {{}}
     }}
@@ -4366,6 +4374,8 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       if (hintEl) {{
         if (!roster.length) {{
           hintEl.textContent = '尚未有朋友加入：先輸入名字、選代表色並點「加入／開始填寫」';
+        }} else if (!hasActiveVoter()) {{
+          hintEl.textContent = '請先輸入你的名字並按「加入／開始填寫」；如果你已經填過，點上方自己的名字即可修改';
         }} else if (roster.indexOf(app.activeVoter) !== -1) {{
           hintEl.textContent = '目前正在幫「' + getVoterDisplayName(app.activeVoter) + '」填寫（每次勾選自動雲端同步）';
         }} else {{
@@ -4453,13 +4463,32 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       }}
     }}
 
+    function hasActiveVoter() {{
+      return Boolean(app.activeVoter && VOTER_ID_RE.test(app.activeVoter));
+    }}
+
+    function promptJoinFirst() {{
+      var nickInput = document.getElementById('new-friend-nick');
+      if (nickInput) {{
+        nickInput.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+        nickInput.focus();
+      }}
+      showToast('請先輸入你的名字並按「加入／開始填寫」，再開始投票！');
+    }}
+
     function renderVoteForm() {{
       renderVoterBar();
-      var v = app.voters[app.activeVoter] || {{ votes: {{}}, multiPicks: {{}} }};
+      var locked = !hasActiveVoter();
+      var formEl = document.getElementById('vote-form');
+      if (formEl) formEl.classList.toggle('is-locked', locked);
+      var lockEl = document.getElementById('vote-lock-notice');
+      if (lockEl) lockEl.hidden = !locked;
+      var v = (!locked && app.voters[app.activeVoter]) || {{ votes: {{}}, multiPicks: {{}} }};
       document.querySelectorAll('#vote-form input[data-qid]').forEach(function (inp) {{
         var qid = inp.getAttribute('data-qid');
         var mode = inp.getAttribute('data-mode');
         var mkey = inp.getAttribute('data-mkey');
+        inp.disabled = locked;
         if (mode === 'single') inp.checked = Boolean(v.votes && v.votes[qid] === inp.value);
         else {{
           var arr = (v.multiPicks && v.multiPicks[mkey]) ? v.multiPicks[mkey] : [];
@@ -4809,6 +4838,11 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     document.getElementById('vote-form').addEventListener('change', function (e) {{
       var inp = e.target;
       if (!inp || !inp.getAttribute('data-qid')) return;
+      if (!hasActiveVoter()) {{
+        renderVoteForm();
+        promptJoinFirst();
+        return;
+      }}
       var v = ensureVoter(app.activeVoter);
       var qid = inp.getAttribute('data-qid');
       var mode = inp.getAttribute('data-mode');
@@ -4826,7 +4860,15 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       saveLocal(); renderVoterBar(); renderConsensus(); updateVoteProgress(v);
       syncMgr.schedulePush(app.activeVoter, v);
     }});
+    document.getElementById('vote-form').addEventListener('click', function (e) {{
+      if (hasActiveVoter()) return;
+      if (e.target && e.target.closest && e.target.closest('.vote-opt, input[data-qid]')) {{
+        e.preventDefault();
+        promptJoinFirst();
+      }}
+    }});
     document.getElementById('reset-active-voter-btn').addEventListener('click', function () {{
+      if (!hasActiveVoter()) {{ promptJoinFirst(); return; }}
       var cur = ensureVoter(app.activeVoter);
       var name = getVoterDisplayName(app.activeVoter);
       if (!window.confirm('確定要清空「' + name + '」的所有投票選擇嗎？（不會影響其他成員）')) return;
@@ -4901,6 +4943,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
       copyText(base + (p ? '?' + p : ''), '已複製共用同步網址，可直接貼到群組', this, '已複製共用網址');
     }});
     document.getElementById('copy-voter-url-btn').addEventListener('click', function () {{
+      if (!hasActiveVoter()) {{ promptJoinFirst(); return; }}
       var base = location.href.split('?')[0].split('#')[0];
       var p = syncMgr.buildSyncParams();
       var url = base + '?as=' + encodeURIComponent(app.activeVoter) + (p ? '&' + p : '');
