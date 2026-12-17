@@ -3236,6 +3236,33 @@ def build_static_ics(canonical: dict[str, Any], duration_id: str) -> str:
     return "\r\n".join(lines) + "\r\n"
 
 
+
+# 115 學年度國中小寒假為 2027/01/21–02/10、02/11 開學（TVBS、funjia 等整理，2026-12 查詢）。
+# 00-budget-canonical.json 不在 repo 內，這裡在建置時修正梯次標籤，重建也不會蓋回舊文字。
+# 只做「舊字串 → 新字串」替換；新字串不含舊字串，重複執行結果相同。
+CANONICAL_TEXT_FIXES = [
+    ('梯次 A｜寒假首週（最推薦）', '梯次 A｜寒假前夕（需請假・最推薦）'),
+    ('梯次 A（寒假首週）', '梯次 A（寒假前夕・需請假）'),
+    ('1 月中寒假首週人少好訂', '1 月中寒假前夕人少好訂'),
+    ('寒假第一週人潮極少', '寒假前夕人潮極少'),
+    ('梯次 D｜初七剛出春節管制', '梯次 D｜初七年後（已開學・需請假）'),
+    ('梯次 D（初七年後）', '梯次 D（初七年後・已開學）'),
+    ('梯次 B｜年後開學前（次推薦）', '梯次 B｜年後已開學（需請假・次推薦）'),
+    ('梯次 B（年後開學前）', '梯次 B（年後已開學・需請假）'),
+]
+
+
+def apply_canonical_text_fixes(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {k: apply_canonical_text_fixes(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [apply_canonical_text_fixes(v) for v in obj]
+    if isinstance(obj, str):
+        for old, new in CANONICAL_TEXT_FIXES:
+            obj = obj.replace(old, new)
+    return obj
+
+
 def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
     meta = canonical["meta"]
     site_url = html.escape(meta["siteUrl"])
@@ -3397,6 +3424,8 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
   <meta property="og:description" content="4–6 人 3天2夜／4天3夜人均試算、互動路線地圖與跨手機投票，不急著馬上決定，有空點進來看看！" />
   <meta property="og:url" content="{site_url}" />
   <meta property="og:image" content="{site_url}og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23151E27'/%3E%3Cpath d='M3 16c3-2 6 2 9 0s6-2 9 0v5H3z' fill='%230E6B64'/%3E%3Ccircle cx='17' cy='7.5' r='2.5' fill='%23F7F4EE'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -3424,7 +3453,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         <h1 class="hero-title">澎湖冬日玄武岩慢旅。</h1>
         <p class="hero-sub">人數與日期都還沒急著拍板！先看看 4 區路線、算算嘉義直飛＋包車分攤預算，有空隨時加入名單填一下你方便的時段與住宿偏好。</p>
         <div class="hero-meta-row">
-          <span class="hero-chip">嘉義 CYI 直飛 35 分 · 避開 02/03–02/11 春節</span>
+          <span class="hero-chip">嘉義 CYI 直飛 35 分 · 避開春節連假 02/04–02/10 前後</span>
           <span class="hero-chip" id="hero-budget-chip">預估 NT$ 8,900／人起（3天2夜・4人）</span>
           <span class="hero-chip" id="hero-count-chip">目前 0 人加入表態</span>
         </div>
@@ -3459,7 +3488,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         <article class="story-card">
           <span class="story-num">01 / 35 分直飛</span>
           <h3>嘉義直飛免搭船</h3>
-          <p>每年冬末布袋港客輪休航，直接從嘉義 CYI 搭立榮 35 分鐘抵馬公（台中 RMQ／高雄 KHH 皆有備援），省時又免暈船。</p>
+          <p>每年 10 月中～3 月底布袋港客輪停航，直接從嘉義 CYI 搭立榮 35 分鐘抵馬公（台中 RMQ／高雄 KHH 皆有備援），省時又免暈船。</p>
         </article>
         <article class="story-card">
           <span class="story-num">02 / 暖氣汽車與海鮮</span>
@@ -3605,7 +3634,7 @@ def render_html(canonical: dict[str, Any], route_data: dict[str, Any]) -> str:
         <div class="tide-quick-bar">
           <div class="grid-2">
             <div class="ctrl-group">
-              <label class="ctrl-label" for="tide-window-select">預覽候選梯次（皆避開 02/03–02/11 春節管制）</label>
+              <label class="ctrl-label" for="tide-window-select">預覽候選梯次（皆避開春節連假 02/04–02/10 前後）</label>
               <select id="tide-window-select" class="ui-select"></select>
             </div>
             <div class="ctrl-group">
@@ -5025,6 +5054,7 @@ def main() -> int:
         return 1
 
     canonical = json.loads(canonical_path.read_text(encoding="utf-8"))
+    canonical = apply_canonical_text_fixes(canonical)
     route_data = json.loads(route_path.read_text(encoding="utf-8"))
     (repo_dir / "index.html").write_text(render_html(canonical, route_data), encoding="utf-8")
     (repo_dir / "penghu-2027-3d2n.ics").write_text(build_static_ics(canonical, "3d2n"), encoding="utf-8")
